@@ -1,0 +1,3771 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b4b93">
+<meta name="description" content="트윈클 어학원 영어 단어 시험 대비 - 윤아(Grace)·윤서(Ryan) 통합 단어 연습 웹앱">
+<title>트윈클 단어시험 · 윤아 / 윤서</title>
+<style>
+:root{
+  --blue:#1b6fcb; --blue-d:#0b4b93; --blue-m:#2b86e6; --blue-l:#e8f2ff;
+  --pink:#ff6fa5; --green:#12a06a; --red:#e5484d; --amber:#d99400;
+  --ink:#12263f; --muted:#5d7389; --line:#dbe7f5; --card:#fff;
+  --r:18px; --shadow:0 8px 24px rgba(16,74,140,.08);
+  --topH:118px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font-size:16px;line-height:1.5;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,"Segoe UI",Roboto,sans-serif;
+  background:linear-gradient(180deg,#eaf3ff 0,#f6faff 260px,#f7fafd 100%);
+  background-attachment:fixed;
+  padding-bottom:calc(88px + env(safe-area-inset-bottom));
+  -webkit-tap-highlight-color:transparent;
+}
+h1,h2,h3,h4{margin:0}
+p{margin:0 0 10px}
+button{font-family:inherit}
+input,textarea,select{font-family:inherit}
+
+/* ---------- 윤서(Ryan) 테마 ---------- */
+body.p-ryan{
+  --blue:#0e8f7e; --blue-d:#0a5f54; --blue-m:#1aa892; --blue-l:#e4f7f3;
+  background:linear-gradient(180deg,#e6f8f5 0,#f4fcfa 260px,#f7fafd 100%);
+  background-attachment:fixed;
+}
+body.p-ryan .top{background:linear-gradient(135deg,#23b39c,#0a5f54);box-shadow:0 6px 18px rgba(10,95,84,.22)}
+body.p-ryan .hero,body.p-ryan .score-hero{background:linear-gradient(135deg,#2ec0a6 0,#0e8f7e 45%,#0a5f54 100%);
+  box-shadow:0 14px 30px rgba(10,95,84,.24)}
+body.p-ryan .btn.primary{background:linear-gradient(135deg,#1aa892,#0a6b5e);box-shadow:0 8px 18px rgba(10,107,94,.26)}
+body.p-ryan .bar > i{background:linear-gradient(90deg,#4bd6bd,#0e8f7e)}
+body.p-ryan .audio{background:linear-gradient(135deg,#3ecdb4,#0e8f7e);box-shadow:0 12px 26px rgba(10,107,94,.3)}
+body.p-ryan .bank{background:#0c6a5d}
+body.p-ryan .wordbadge{background:linear-gradient(135deg,#e9faf6,#ddf4ef);border-color:#bfe9e0}
+body.p-ryan .wordbadge .w{color:#0a5f54}
+body.p-ryan .wordbadge .pos{color:#127f6d;border-color:#bfe9e0}
+body.p-ryan .hist .sc{color:#0a5f54}
+body.p-ryan .hist .mini i{background:linear-gradient(90deg,#4bd6bd,#0e8f7e)}
+body.p-ryan .stat b{color:#0a5f54}
+body.p-ryan .section-title .dot{background:#1aa892}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:40;padding:9px 12px 10px;color:#fff;
+  background:linear-gradient(135deg,#2b86e6,#0b4b93);
+  box-shadow:0 6px 18px rgba(11,75,147,.22)}
+.toprow{display:flex;align-items:center;gap:10px}
+.top .logo{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.18);
+  display:grid;place-items:center;font-size:19px;flex:0 0 auto}
+.top .brand{display:flex;flex-direction:column;line-height:1.15;font-weight:800;font-size:15.5px;letter-spacing:.01em}
+.top .brand small{font-weight:600;font-size:10px;opacity:.88;letter-spacing:.14em}
+.top .spacer{flex:1}
+.iconbtn{width:36px;height:36px;border:0;border-radius:11px;background:rgba(255,255,255,.16);
+  color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center}
+.iconbtn:active{background:rgba(255,255,255,.3)}
+
+/* 프로필 전환 스위치 */
+.pswitch{display:flex;gap:5px;margin:8px auto 0;max-width:460px;background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:4px;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
+.pswitch button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;
+  border:0;border-radius:11px;background:transparent;color:#fff;font-weight:800;font-size:14px;cursor:pointer;
+  opacity:.82;transition:background .12s,opacity .12s}
+.pswitch button .e{font-size:17px;line-height:1}
+.pswitch button .t{display:flex;flex-direction:column;line-height:1.12;text-align:left}
+.pswitch button .t small{font-size:9px;letter-spacing:.1em;opacity:.8;font-weight:700}
+.pswitch button.on{background:#fff;color:var(--blue-d);opacity:1;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.pswitch button .tick{font-size:11px;opacity:.9}
+
+/* 좀은 화면: 상단바는 스크롤과 함께 올라가고, 문제 헤더만 상단에 고정 */
+@media(max-width:700px){
+  :root{--topH:0px}
+  .top{position:relative;padding:8px 12px 9px}
+}
+
+.wrap{max-width:820px;margin:0 auto;padding:16px 14px 4px}
+@media(min-width:900px){.wrap{max-width:880px}}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:16px;margin:0 0 14px}
+.card.tight{padding:13px 14px}
+.headline{font-size:21px;font-weight:800;letter-spacing:-.01em;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13.5px;margin:0}
+.section-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;
+  letter-spacing:.02em;margin:20px 2px 9px;color:#4a6a8c}
+.section-title .dot{width:7px;height:7px;border-radius:50%;background:var(--blue-m)}
+
+/* ---------- 풀던 시험 이어하기 배너 ---------- */
+.resume{display:flex;gap:11px;align-items:center;flex-wrap:wrap;background:#fff8e6;
+  border:1.5px solid #f0d49a;border-radius:18px;padding:12px 13px;margin:0 0 14px;
+  box-shadow:0 6px 18px rgba(170,125,20,.1)}
+.resume .ri{font-size:26px;line-height:1}
+.resume .rt{flex:1;min-width:150px;display:flex;flex-direction:column;line-height:1.3}
+.resume .rt b{font-size:14.5px;color:#8a5a00}
+.resume .rt span{font-size:12.5px;color:#a3803a;font-weight:700}
+.resume .ra{display:flex;gap:7px;flex-wrap:wrap}
+.resume .btn.small{min-height:40px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:20px 18px;color:#fff;
+  background:linear-gradient(135deg,#2f8ff0 0,#1b6fcb 45%,#0b4b93 100%);
+  box-shadow:0 14px 30px rgba(16,74,140,.26);margin:0 0 14px}
+.hero:after{content:"✨";position:absolute;right:10px;top:2px;font-size:62px;opacity:.16;transform:rotate(8deg)}
+.hero .eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;opacity:.85;margin-bottom:6px}
+.hero h1{font-size:24px;line-height:1.28;letter-spacing:-.02em;margin:0 0 6px}
+.hero p{font-size:13.5px;opacity:.92;margin:0 0 14px}
+.hero .setname{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700}
+.hero .btn{position:relative;z-index:1}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+  padding:0 18px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);
+  font-size:15.5px;font-weight:800;cursor:pointer;text-decoration:none;transition:transform .06s ease}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:linear-gradient(135deg,#2b86e6,#1458a8);color:#fff;border:0;
+  box-shadow:0 8px 18px rgba(23,90,170,.28)}
+.btn.pink{background:linear-gradient(135deg,#ff8fbb,#f0508a);color:#fff;border:0;
+  box-shadow:0 8px 18px rgba(240,80,138,.28)}
+.btn.block{display:flex;width:100%}
+.btn.small{min-height:38px;padding:0 12px;font-size:13.5px;border-radius:11px;font-weight:700}
+.btn.tiny{min-height:32px;padding:0 10px;font-size:12.5px;border-radius:9px;font-weight:700}
+.btn:disabled{opacity:.45;pointer-events:none}
+.btn.ghost{background:#f7fbff}
+
+/* ---------- quick action tiles ---------- */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px 12px;text-align:left;
+  cursor:pointer;box-shadow:0 4px 14px rgba(16,74,140,.06);display:flex;flex-direction:column;gap:4px}
+.tile .ico{font-size:22px;line-height:1}
+.tile b{font-size:14.5px;font-weight:800}
+.tile span{font-size:12px;color:var(--muted);line-height:1.35}
+.tile:active{background:#f7fbff}
+
+/* ---------- chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:38px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;
+  font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.chip.on{background:var(--blue-l);border-color:#8ec0f3;color:var(--blue-d)}
+.chip.sm{min-height:32px;font-size:12.5px;padding:0 10px}
+
+/* ---------- forms ---------- */
+.field{display:block;margin:0 0 13px}
+.field > .lab{display:block;font-size:12.5px;font-weight:800;color:#4a6a8c;margin-bottom:6px;letter-spacing:.01em}
+input[type=text],input[type=search],textarea,select{
+  width:100%;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:13px;
+  background:#fbfdff;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+input[type=text]:focus,textarea:focus,select:focus{border-color:#7fb6ef;background:#fff;
+  box-shadow:0 0 0 4px rgba(43,134,230,.12)}
+input[readonly],textarea[readonly]{background:#f4f8fd;color:#33506d}
+textarea{min-height:88px;resize:vertical;line-height:1.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+
+/* ---------- progress ---------- */
+.bar{height:10px;border-radius:999px;background:#e7eef8;overflow:hidden}
+.bar > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#45a7ff,#1b6fcb);
+  transition:width .3s ease}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:12.5px;font-weight:800;color:#4a6a8c}
+.qhead .num{background:var(--blue-l);color:var(--blue-d);border-radius:9px;padding:3px 9px;font-size:12px}
+
+/* ---------- question card ---------- */
+.qcard{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px 16px;margin:0 0 14px}
+.qtitle{font-size:18.5px;font-weight:800;letter-spacing:-.01em;margin:0 0 4px}
+.qdesc{font-size:13px;color:var(--muted);margin:0 0 14px}
+.wordbadge{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#eef7ff,#e2f0ff);
+  border:1px solid #cfe6ff;border-radius:14px;padding:11px 13px;margin:0 0 13px}
+.wordbadge .w{font-size:20px;font-weight:800;color:#0d4d90;letter-spacing:.01em}
+.wordbadge .pos{font-size:11.5px;font-weight:800;color:#3b76b5;background:#fff;border:1px solid #cfe6ff;
+  border-radius:999px;padding:2px 8px}
+.wordbadge .ko{font-size:12.5px;color:#4a6a8c;margin-left:auto;text-align:right}
+
+.audio-wrap{text-align:center;margin:4px 0 12px}
+.audio{width:92px;height:92px;border-radius:50%;border:0;color:#fff;font-size:32px;cursor:pointer;
+  background:linear-gradient(135deg,#45a7ff,#1b6fcb);box-shadow:0 12px 26px rgba(23,90,170,.32);
+  display:inline-grid;place-items:center}
+.audio:active{transform:scale(.95)}
+.audio.small{width:56px;height:56px;font-size:20px;box-shadow:0 6px 14px rgba(23,90,170,.28)}
+.audio-hint{font-size:12px;color:var(--muted);margin-top:7px}
+
+.live{font-size:12.5px;font-weight:700;min-height:18px;margin-top:6px;color:var(--muted)}
+.live.ok{color:var(--green)}
+.live.no{color:var(--red)}
+.live.warn{color:var(--amber)}
+
+.fb{margin-top:14px;border-radius:14px;padding:13px 14px;font-size:14.5px;line-height:1.55;border:1.5px dashed}
+.fb.ok{background:#eafaf2;border-color:#a9e3c5;color:#0b7a51}
+.fb.no{background:#fff2f2;border-color:#f7c5c6;color:#a92b2f}
+.fb.info{background:#f2f8ff;border-color:#bcd8f7;color:#1d5292}
+.fb b{font-weight:800}
+.fb .ansline{margin-top:6px;font-size:14px}
+.fb .ansline code{background:rgba(255,255,255,.7);border-radius:6px;padding:2px 6px;font-size:15px;font-weight:800;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.fb .model{background:rgba(255,255,255,.75);border-radius:10px;padding:9px 11px;margin-top:8px;font-size:14px}
+.d-wrong{background:#ffd9da;color:#b32025;text-decoration:underline;border-radius:3px}
+.d-miss{color:#b32025;opacity:.55;text-decoration:line-through}
+.d-extra{background:#ffe6b8;color:#8a5a00;border-radius:3px;text-decoration:line-through}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:800}
+.pill.ok{background:#dff7ea;color:#0b7a51}
+.pill.no{background:#ffe2e3;color:#b32025}
+.pill.mid{background:#fff2d6;color:#8a5a00}
+
+/* ---------- 윤서 시험지형 답안 카드 ---------- */
+.paper{background:#fcfdff;border:1.5px solid #d9e9f7;border-radius:16px;padding:14px 13px;margin:0 0 12px}
+body.p-ryan .paper{background:#fbfefd;border-color:#cfeae3}
+.prow{margin:0 0 11px}
+.prow:last-child{margin:0}
+.prow .plab{display:block;font-size:12px;font-weight:800;color:#3a6ea8;margin-bottom:5px;letter-spacing:.02em}
+body.p-ryan .prow .plab{color:#127f6d}
+.prow.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.prow.two{grid-template-columns:1fr;gap:0}}
+.paper input[type=text]{padding:10px 12px}
+.paper textarea{min-height:62px;padding:10px 12px}
+.poschips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.poschips button{min-height:32px;padding:0 10px;font-size:12.5px;border-radius:9px;border:1.5px solid var(--line);
+  background:#fff;font-weight:800;color:var(--muted);cursor:pointer}
+.poschips button.on{background:var(--blue-l);border-color:#8ec0f3;color:var(--blue-d)}
+.scorebox{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f2f8ff;
+  border:1px solid #d9e9fb;border-radius:13px;padding:10px 12px;margin:0 0 12px}
+body.p-ryan .scorebox{background:#eefaf7;border-color:#cfeae3}
+.scorebox .n{font-size:20px;font-weight:900;color:var(--blue-d)}
+.scorebox .t{font-size:12px;color:var(--muted);font-weight:700}
+.partrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #eef4fb;font-size:13.5px}
+.partrow:last-child{border-bottom:0}
+.partrow .nm{font-weight:800}
+.partrow .dt{font-size:12px;color:var(--muted);font-weight:700}
+
+/* ---------- word bank ---------- */
+.bank{display:flex;flex-wrap:wrap;gap:8px;background:#0f5aa5;border-radius:14px;padding:12px;margin:0 0 14px}
+.bank span{background:#fff;color:#0d4d90;border-radius:9px;padding:6px 11px;font-weight:800;font-size:15px}
+.clue{display:flex;gap:12px;align-items:center;background:#f7fbff;border:1px solid #d9e9fb;border-radius:14px;padding:12px;margin:0 0 14px}
+.clue .emoji{font-size:40px;line-height:1}
+.clue .txt{font-size:15px;font-weight:700;color:#20456b}
+.clue .txt em{font-style:normal;font-weight:800;color:#b32025;letter-spacing:.06em}
+
+/* ---------- results ---------- */
+.score-hero{text-align:center;padding:20px 16px;border-radius:20px;color:#fff;
+  background:linear-gradient(135deg,#2f8ff0,#0b4b93);box-shadow:0 14px 30px rgba(16,74,140,.26);margin:0 0 14px}
+.score-hero .big{font-size:46px;font-weight:900;line-height:1.05;letter-spacing:-.03em}
+.score-hero .pct{font-size:17px;font-weight:800;opacity:.95;margin-top:4px}
+.score-hero .cap{font-size:12.5px;opacity:.8;margin-top:8px}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 14px}
+.stat{background:#f7fbff;border:1px solid #e2effc;border-radius:14px;padding:11px 8px;text-align:center}
+.stat b{display:block;font-size:19px;font-weight:900;color:#0d4d90}
+.stat span{font-size:11.5px;color:var(--muted);font-weight:700}
+
+/* ---------- list rows / words ---------- */
+.wrow{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid #eef4fb}
+.wrow:last-child{border-bottom:0}
+.wrow .main{flex:1;min-width:0}
+.wrow .w{font-size:15.5px;font-weight:800}
+.wrow .w .pos{font-size:10.5px;font-weight:800;color:#3b76b5;background:#eaf4ff;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:middle}
+.wrow .d{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wrow .acts{display:flex;gap:6px;flex:0 0 auto}
+
+.hist{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eef4fb;font-size:13px}
+.hist:last-child{border-bottom:0}
+.hist .when{color:var(--muted);font-size:12px;flex:0 0 auto}
+.hist .sc{font-weight:900;color:#0d4d90;font-size:15px}
+.hist .meta{color:var(--muted);font-size:11.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist .mini{width:56px;height:7px;border-radius:99px;background:#e7eef8;overflow:hidden;flex:0 0 auto}
+.hist .mini i{display:block;height:100%;background:linear-gradient(90deg,#45a7ff,#1b6fcb)}
+
+.empty{text-align:center;color:var(--muted);font-size:13.5px;padding:22px 8px}
+.empty .ico{font-size:34px;display:block;margin-bottom:8px;opacity:.75}
+
+/* ---------- tab bar ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+  box-shadow:0 -6px 20px rgba(16,74,140,.06);backdrop-filter:blur(8px)}
+.tabbar button{flex:1;background:0;border:0;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-size:10.5px;font-weight:800;color:#8298ad;cursor:pointer}
+.tabbar button i{font-style:normal;font-size:20px;line-height:1.15}
+.tabbar button.on{color:var(--blue)}
+.tabbar .badge{position:relative}
+.tabbar .badge b{position:absolute;top:-2px;right:2px;background:var(--pink);color:#fff;font-size:9.5px;
+  border-radius:999px;padding:1px 5px;font-weight:900}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(9,31,54,.48);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:660px;max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;
+  padding:18px 16px calc(22px + env(safe-area-inset-bottom))}
+@media(min-width:720px){.modal{align-items:center;padding:22px}.sheet{border-radius:22px;max-height:86vh}}
+.sheet h3{font-size:18px;font-weight:800;margin:0 0 4px}
+.sheet .desc{font-size:13px;color:var(--muted);margin:0 0 14px}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  background:rgba(18,38,63,.94);color:#fff;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:12px;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100;max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+kbd{background:#eef4fb;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12px;font-weight:700}
+
+/* ---------- fold helpers ---------- */
+.fold{background:#f7fbff;border:1px dashed #cfe2f7;border-radius:13px;padding:12px 13px;font-size:13px;color:#3c5f83;line-height:1.6}
+.fold b{color:#0d4d90}
+.hr{height:1px;background:#eef4fb;margin:13px 0;border:0}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row.nowrap{flex-wrap:nowrap}
+.badge-set{display:inline-block;background:#eaf4ff;color:#2b6cb0;border-radius:999px;padding:2px 9px;
+  font-size:11px;font-weight:800;margin-left:6px;vertical-align:middle}
+/* ---------- 윤아 세션 4 테스트 (2 Top · Week 10 Extra Practice) ---------- */
+.s4badge{display:inline-flex;align-items:center;gap:6px;background:#eef4ff;color:#3355c9;border:1px solid #d6e2ff;
+  border-radius:999px;padding:3px 10px;font-size:10.5px;font-weight:800;letter-spacing:.05em}
+body.p-ryan .s4badge{background:#e9f8f4;color:#0a6b5e;border-color:#c8ebe3}
+.s4head{padding:15px 14px}
+.s4toprow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0 3px}
+.s4head .headline{margin:0;font-size:20px;line-height:1.25}
+.s4head .pill{flex:0 0 auto;white-space:nowrap}
+.s4tabs{display:flex;gap:6px;overflow-x:auto;margin:12px -3px 0;padding:2px 3px 3px;scrollbar-width:none}
+.s4tabs::-webkit-scrollbar{display:none}
+.s4tabs button{flex:1 1 auto;min-height:38px;padding:0 10px;border-radius:11px;border:1.5px solid var(--line);
+  background:#fff;color:var(--muted);font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.s4tabs button.on{background:var(--blue-l);border-color:#8ec0f3;color:var(--blue-d)}
+.s4summaryline{margin-top:10px;font-size:13px;font-weight:800;color:var(--blue-d);background:var(--blue-l);
+  border-radius:11px;padding:8px 11px;text-align:center}
+.s4sec{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+  padding:15px 14px;margin:0 0 14px}
+.s4sec h2{font-size:16px;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
+.s4sec .lead{font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.s4setgrid{display:grid;gap:10px}
+@media(min-width:760px){.s4setgrid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start}}
+.s4defs{background:#f7fbff;border:1px solid #e3effc;border-radius:12px;padding:10px 11px;font-size:12.5px;line-height:1.45}
+.s4defs .dr{display:flex;gap:6px;padding:2px 0}
+.s4defs .k{font-weight:900;color:var(--blue-d);min-width:14px;flex:0 0 auto}
+body.p-ryan .s4defs{background:#f6fdfb;border-color:#d6efe9}
+.s4item{padding:9px 0;border-top:1px dashed #e5eefb}
+.s4words .s4item:first-child,.s4grp .s4item:first-of-type{border-top:0}
+.s4item.hide,.s4grp.hide{display:none}
+.s4grp{padding:2px 0 4px;border-top:1px dashed #e5eefb}
+.s4grp:first-child{border-top:0}
+.s4q{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;font-weight:700;line-height:1.42;
+  margin:0 0 8px;color:var(--ink)}
+.s4q .no{color:var(--blue-d);font-weight:900;font-size:12px;background:var(--blue-l);border-radius:7px;
+  padding:2px 6px;flex:0 0 auto;margin-top:1px}
+.s4q .ins{display:block;font-size:11.5px;color:var(--muted);font-weight:800;margin-bottom:2px;letter-spacing:.01em}
+.s4slab{font-size:13.5px;font-weight:700;color:#33506d;margin:0 0 6px;line-height:1.42}
+.s4row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+select.s4sel{width:84px;flex:0 0 auto;padding:9px 6px;font-size:15px;font-weight:900;text-align:center;
+  border:1.5px solid var(--line);border-radius:11px;background:#fbfdff;color:var(--ink);outline:none}
+select.s4sel.wide{width:100%;max-width:300px;text-align:left;font-weight:700;font-size:14px;padding:10px 12px}
+input.s4in{width:100%;font-size:15px;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;
+  background:#fbfdff;color:var(--ink);outline:none}
+input.s4in:focus,select.s4sel:focus{border-color:#7fb6ef;background:#fff;box-shadow:0 0 0 4px rgba(43,134,230,.12)}
+select.s4sel.ok,input.s4in.ok{border-color:#79d1a3;background:#f0fbf5}
+select.s4sel.no,input.s4in.no{border-color:#f2a2a6;background:#fff6f6}
+.s4chs{display:flex;flex-wrap:wrap;gap:7px}
+.s4chs.col{flex-direction:column;align-items:stretch}
+.s4chs button{min-height:38px;padding:8px 12px;border-radius:11px;border:1.5px solid var(--line);background:#fff;
+  font-size:13.5px;font-weight:800;color:#33506d;cursor:pointer;text-align:left;font-family:inherit;line-height:1.35}
+.s4chs button.on{background:var(--blue-l);border-color:#8ec0f3;color:var(--blue-d)}
+.s4chs button.ok{background:#e9f9f0;border-color:#79d1a3;color:#0b7a51}
+.s4chs button.no{background:#ffeced;border-color:#f2a2a6;color:#b32025}
+.s4chs button.ans{background:#f3fbf6;border-color:#79d1a3;border-style:dashed;color:#0b7a51}
+.s4exp{display:none;margin-top:8px;border-radius:11px;padding:9px 11px;font-size:12.5px;line-height:1.55;
+  background:#f2f8ff;border:1px dashed #bcd8f7;color:#1d5292}
+.s4exp b{color:#0b4b93;font-weight:900}
+.s4item.ok .s4exp{display:block;background:#f1fbf5;border-color:#a9e3c5;color:#0b7a51}
+.s4item.ok .s4exp b{color:#0b7a51}
+.s4item.no .s4exp{display:block;background:#fff5f5;border-color:#f7c5c6;color:#a92b2f}
+.s4item.no .s4exp b{color:#a92b2f}
+.s4bank{display:flex;flex-wrap:wrap;gap:6px;background:#f7fbff;border:1px solid #e3effc;
+  border-radius:12px;padding:10px;margin:0 0 12px}
+.s4bank span{background:#fff;border:1px solid #dbe7f5;border-radius:8px;padding:4px 9px;
+  font-size:12px;font-weight:800;color:#33506d}
+.s4parabox{background:#f7fbff;border:1px solid #e3effc;border-radius:12px;padding:11px 12px;
+  font-size:13px;margin:0 0 12px;line-height:1.6}
+.s4parabox p{margin:3px 0}
+.s4parabox b{color:var(--blue-d)}
+.s4card{display:flex;gap:11px;align-items:center;background:linear-gradient(135deg,#f1f7ff,#e9f0ff);
+  border:1.5px solid #cddffb;border-radius:18px;padding:13px 14px;margin:0 0 14px;cursor:pointer;
+  box-shadow:0 6px 18px rgba(23,90,170,.08)}
+.s4card:active{transform:scale(.995)}
+.s4card .s4card-i{font-size:26px;line-height:1;flex:0 0 auto}
+.s4card .s4card-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.35}
+.s4card .s4card-k{font-size:9.5px;font-weight:900;letter-spacing:.12em;color:#5b7fb0}
+.s4card .s4card-t b{font-size:15px;font-weight:900;color:#0b4b93}
+.s4card .s4card-t span{font-size:12px;color:#5d7389;font-weight:600}
+.s4card .s4card-p{font-weight:800;color:#3355c9;font-size:11.5px}
+.s4card .s4card-go{font-size:12.5px;font-weight:900;color:var(--blue-d);background:#fff;
+  border:1.5px solid #cddffb;border-radius:999px;padding:6px 11px;flex:0 0 auto;white-space:nowrap}
+.s4wrong{display:flex;gap:8px;align-items:baseline;padding:7px 0;border-top:1px dashed #e5eefb;font-size:12.5px}
+.s4wrong:first-child{border-top:0}
+.s4wrong .wk{font-weight:800;color:var(--ink);flex:0 0 auto;max-width:50%;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.s4wrong .wv{color:var(--muted);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s4wrong .wa{color:#0b7a51;font-weight:900;flex:0 0 auto;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="toprow">
+    <div class="logo">⭐</div>
+    <div class="brand">트윈클 단어시험<small>TWINKLE VOCABULARY</small></div>
+    <div class="spacer"></div>
+    <button class="iconbtn" data-act="openSettings" aria-label="설정" title="설정">⚙️</button>
+  </div>
+  <div class="pswitch" role="tablist" aria-label="프로필 전환">
+    <button data-act="setProfile" data-val="yuna" id="pswYuna" role="tab" aria-selected="true">
+      <span class="e">👧</span><span class="t">윤아<small>GRACE</small></span>
+    </button>
+    <button data-act="setProfile" data-val="ryan" id="pswRyan" role="tab" aria-selected="false">
+      <span class="e">🧑</span><span class="t">윤서<small>RYAN</small></span>
+    </button>
+  </div>
+</div>
+
+<div id="app"></div>
+<div id="modalRoot"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+
+/* 새로고침해도 항상 맨 위(이어하기 배너)부터 보이도록 */
+try{ if('scrollRestoration' in history) history.scrollRestoration = 'manual'; }catch(e){}
+
+/* =====================================================================
+   트윈클 단어시험 · 윤아(Grace) / 윤서(Ryan) 통합
+   - 단일 HTML / 오프라인 동작
+   - 프로필마다 단어장·기록·오답노트·설정을 localStorage에 분리 저장
+   ===================================================================== */
+
+/* ------------------------------ 프로필 ------------------------------ */
+const PROFILES = {
+  yuna:{ id:'yuna', name:'윤아', en:'Grace', emoji:'👧', prefix:'twinkle.',       examKind:'grace', theme:'' },
+  ryan:{ id:'ryan', name:'윤서', en:'Ryan',  emoji:'🧑', prefix:'twinkle.ryan.',  examKind:'ryan',  theme:'p-ryan' }
+};
+const PROFILE_KEY = 'twinkle.profile.v1';
+const PROFILE_ORDER = ['yuna','ryan'];
+
+function readProfileId(){
+  try{
+    const raw = localStorage.getItem(PROFILE_KEY);
+    const v = raw ? JSON.parse(raw) : null;
+    return (v && PROFILES[v]) ? v : 'yuna';
+  }catch(e){ return 'yuna'; }
+}
+function writeProfileId(id){
+  try{ localStorage.setItem(PROFILE_KEY, JSON.stringify(id)); }catch(e){}
+}
+/* 윤아 프로필은 기존 버전과 같은 저장 키를 그대로 씁니다(기존 기록 보존). */
+function keysFor(id){
+  const p = PROFILES[id] || PROFILES.yuna;
+  return { data:p.prefix+'data.v1', results:p.prefix+'results.v1', wrong:p.prefix+'wrong.v1', prefs:p.prefix+'prefs.v1', run:p.prefix+'run.v1', s4:p.prefix+'s4.v1' };
+}
+
+/* ------------------------------ 기본 데이터 ------------------------------ */
+function W(word, pos, def, example, ko, emoji, conj){
+  return { id:'w_' + Math.random().toString(36).slice(2,9), word, pos, def, example, ko, emoji:emoji||'', conj:conj?[{s:conj[0], a:conj[1]}]:[] };
+}
+
+/* ---------- 윤아(Grace) 기본 3세트 ---------- */
+function seedDB(){
+  const wk9 = {
+    id:'set_wk9',
+    name:'Session 4 Week 9 (Week 10 시험 대비)',
+    note:'영단어장 · Noun / Verb / Adverb / Adjective',
+    words:[
+      W("booster","Noun","an engine on a spacecraft that gives extra power for the first part of a flight",
+        "The booster rocket provided enough power to send the spacecraft into orbit.",
+        "보조 추진 엔진, 부스터 로켓","🚀",
+        ["Two powerful ____ (booster) helped the rocket lift off.","boosters"]),
+      W("accompany","Verb","to join someone",
+        "Let me accompany you to your car.",
+        "동행하다, 같이 가다","🚶",
+        ["My dad ____ (accompany) me to the dentist yesterday.","accompanied"]),
+      W("disagree","Verb","to have a different opinion",
+        "I'm sorry to say that I disagree. Let me explain why.",
+        "의견이 다르다, 동의하지 않다","🙅",
+        ["He ____ (disagree) with my idea, so we talked about it.","disagrees"]),
+      W("elongate","Verb","to become or make something become longer and thinner",
+        "He stretched the pizza dough, elongating and making it bigger.",
+        "길게 늘이다, 길어지다","🍕",
+        ["He stretched the pizza dough, ____ (elongate) it and making it bigger.","elongating"]),
+      W("race","Verb","to move somewhere very quickly",
+        "The kids raced all the way to the playground.",
+        "매우 빠르게 달리다, 질주하다","🏃",
+        ["The kids ____ (race) all the way to the playground.","raced"]),
+      W("intently","Adverb","in a way that gives all your attention to something",
+        "He listened intently to every word of the class, taking detailed notes.",
+        "집중해서, 열심히","👂",
+        ["He listened ____ (intent) to every word of the class.","intently"]),
+      W("dynamic","Adjective","lively, fresh; full of energy",
+        "She has a dynamic personality and makes everyone feel excited.",
+        "역동적인, 활기찬","⚡",
+        ["She has a ____ (dynamic) personality and makes everyone feel excited.","dynamic"]),
+      W("hostile","Adjective","unfriendly",
+        "The two brothers were hostile to each other, after having a fight many years ago.",
+        "적대적인, 불친절한","😠",
+        ["The two brothers were ____ (hostile) to each other after their fight.","hostile"]),
+      W("ignorant","Adjective","lacking knowledge or awareness; uneducated",
+        "He was ignorant of the basic rules of the game and couldn't understand how to play.",
+        "무지한, 잘 모르는","🤷",
+        ["He was ____ (ignorant) of the basic rules of the game.","ignorant"]),
+      W("spiteful","Adjective","to not be forgiving, to want revenge",
+        "Her spiteful comments were meant to hurt him after their argument.",
+        "악의적인, 앙심을 품은","😈",
+        ["She smiled ____ (spiteful) after their argument.","spitefully"])
+    ]
+  };
+
+  const wk7a = {
+    id:'set_wk7a',
+    name:'Session 4 Week 7 - Part A',
+    note:'Twinkle Vocabulary Quiz 앞면',
+    words:[
+      W("can't stand","Phrase","to hate something or someone",
+        "She can't stand the smell of coffee; it makes her sick.",
+        "정말 싫어하다, 참을 수 없다","😖",
+        ["She ____ (can't stand) the smell of coffee; it makes her sick.","can't stand"]),
+      W("bristly","Adjective","with short, sharp hairs",
+        "My dad's beard is very bristly.",
+        "뻣뻣한, 까칠까칠한","🧔",
+        ["My dad's beard is very ____ (bristly).","bristly"]),
+      W("flap","Verb","to wave something, such as wings, up and down",
+        "The bird began to flap its wings rapidly before taking off into the sky.",
+        "퍼덕거리다, 날개를 치다","🐦",
+        ["The bird began to ____ (flap) its wings rapidly before taking off.","flap"]),
+      W("biscuit","Noun","a thin cookie that is usually sweet",
+        "She enjoyed having a biscuit with her tea every afternoon.",
+        "비스킷","🍪",
+        ["She enjoyed having a ____ (biscuit) with her tea every afternoon.","biscuit"]),
+      W("peep","Verb","to look secretly at something",
+        "She tried to peep through the keyhole to see what was happening inside the room.",
+        "몰래 엿보다","👀",
+        ["She tried to ____ (peep) through the keyhole to see what was happening.","peep"])
+    ]
+  };
+
+  const wk7b = {
+    id:'set_wk7b',
+    name:'Session 4 Week 7 - Part B',
+    note:'Word Bank · 뒷면',
+    words:[
+      W("see red","Phrase","to be angry",
+        "When he saw the broken window, he saw red.",
+        "화가 머리끝까지 나다","😡",
+        ["When he saw the broken window, he ____ (see red).","saw red"]),
+      W("disgusting","Adjective","very unpleasant; making you feel sick",
+        "The food had gone bad so it smelled disgusting.",
+        "역겨운, 불쾌한","🤢",
+        ["The food had gone bad so it smelled ____ (disgusting).","disgusting"]),
+      W("smash","Verb","to break something",
+        "He smashed the window with a baseball.",
+        "부수다, 박살내다","💥",
+        ["He ____ (smash) the window with a baseball.","smashed"]),
+      W("slug","Noun","a snail with no shell",
+        "I see a slug on the stairs.",
+        "민달팽이","🐌",
+        ["Two ____ (slug) were crawling on the wet sidewalk.","slugs"]),
+      W("whisker","Noun","a long hair that grows on an animal's face",
+        "The cat had cute little whiskers on its face.",
+        "수염, 더듬이","🐱",
+        ["The cat had cute little ____ (whisker) on its face.","whiskers"])
+    ]
+  };
+
+  return { v:1, sets:[wk9, wk7a, wk7b] };
+}
+
+/* ---------- 윤서(Ryan) 기본 2세트 ---------- */
+function seedDBRyan(){
+  /* 1) 이번 주 실제 시험 범위 — Vocabulary S4W9 (10단어) : 기본 선택 */
+  const s4w9 = {
+    id:'set_ryan_s4w9',
+    name:'Vocabulary S4W9 · Week 10 시험 대비',
+    note:'twin.kle 단어장 · 10단어 · Word 8 + Bonus 1 출제',
+    words:[
+      W("consciousness","Noun","the state of being awake, understanding and realizing something",
+        "He regained consciousness after the accident but didn't understand where he was.",
+        "의식, 자각","🧠"),
+      W("careen","Verb","to go forward quickly while moving from side to side",
+        "The car careened down the hillside, getting faster and faster.",
+        "좌우로 흔들리며 질주하다","🚗"),
+      W("retaliate","Verb","to hurt someone or do something harmful to someone because they have done or said something harmful to you",
+        "The boy refused to retaliate and get revenge on his sister after her mean prank.",
+        "보복하다, 앙갚음하다","😠"),
+      W("berate","Verb","to criticize",
+        "The coach berated the team for their weak performance in the competition.",
+        "질책하다, 심하게 꾸짖다","🗣️"),
+      W("vouch for","Phrasal Verb","to say that something is true, honest, or good",
+        "I can vouch for his honesty and integrity; he's always been trustworthy.",
+        "보증하다, 장담하다","🤝"),
+      W("sulfur","Noun","a yellow stinky chemical, often found in volcanoes",
+        "The air smelled of sulfur near the volcano.",
+        "황, 유황","🌋"),
+      W("reprisal","Noun","activity against another person, especially as a punishment",
+        "The attack on the village was a reprisal for their betrayal of the king.",
+        "보복, 응징","⚔️"),
+      W("draw a blank","Phrasal Verb","to get no response; to not know something",
+        "During the exam, he drew a blank on the last question and couldn't remember the answer.",
+        "기억나지 않다, 허탕치다","😶"),
+      W("hysterical","Adjective","unable to control your feelings or behavior",
+        "She became hysterical when she heard the news of the accident.",
+        "감정을 주체 못 하는","😱"),
+      W("ceaselessly","Adverb","without stopping",
+        "The factory operates ceaselessly, day and night.",
+        "끊임없이","♾️")
+    ]
+  };
+
+  /* 2) 2026/11/30 실제 기출 9단어 (마지막 단어 foil = Bonus) */
+  const ex1130 = {
+    id:'set_ryan_1130',
+    name:'2026/11/30 기출 9단어',
+    note:'twin.kle Vocabulary Quiz · Final 103.7% · 마지막 foil은 Bonus',
+    words:[
+      W("physician","Noun","a doctor",
+        "There are lots of physicians in the hospital.",
+        "의사","🩺"),
+      W("trend","Noun","popular thing, new thing",
+        "This mechanical pencil is a popular trend right now.",
+        "유행, 추세","📈"),
+      W("mobile","Adjective","able to move",
+        "This robot is mobile, so it can go front, back, left, and right.",
+        "움직이는, 이동식의","🤖"),
+      W("tally","Verb","to count",
+        "We need to tally the votes to check who was selected for the new president.",
+        "세다, 집계하다","🗳️"),
+      W("vanish","Verb","to disappear quickly",
+        "The man standing over 10 yards away from us just vanished!",
+        "사라지다, 없어지다","💨"),
+      W("skyrocket","Verb","to increase a lot",
+        "My scores are skyrocketing because I study hard every day.",
+        "급등하다, 치솟다","🚀"),
+      W("stellar","Adjective","excellent, very good",
+        "\"You're stellar, keep doing your best!\" our parents always say.",
+        "훌륭한, 별 같은","⭐"),
+      W("obliterate","Verb","to destroy completely",
+        "The huge wave obliterated the sandcastle on the beach.",
+        "완전히 파괴하다, 지워버리다","💥"),
+      W("foil","Verb","to stop a plan",
+        "The police foiled the robbery's plan so that the robbers couldn't steal anything.",
+        "계획을 좌절시키다","🚫")
+    ]
+  };
+  ex1130.words[ex1130.words.length-1].bonus = true;
+
+  return { v:1, sets:[s4w9, ex1130] };
+}
+
+/* ------------------------------ 보너스 문법 문제 은행 (24문항 · 윤아 모드) ------------------------------ */
+const BONUS_BANK = [
+  {q:'Look! Did you ______ (saw / see) the little bird?', a:'see', opts:['saw','see'],
+   tip:'did 뒤에는 항상 동사원형이 와요. Did you see ~?'},
+  {q:'I think that leaf is ______ (move / moving)!', a:'moving', opts:['move','moving'],
+   tip:'지금 움직이고 있으니 be동사 + -ing (진행형)이에요.'},
+  {q:'Jenny and Mark ______ (run / runs) to the park.', a:'run', opts:['run','runs'],
+   tip:'주어가 두 명(Jenny and Mark)이라 복수 주어 → 동사원형 run.'},
+  {q:'He ______ (don\'t / doesn\'t) like carrots.', a:'doesn\'t', opts:['don\'t','doesn\'t'],
+   tip:'3인칭 단수 주어 he 뒤에는 doesn\'t.'},
+  {q:'They ______ (was / were) at the library yesterday.', a:'were', opts:['was','were'],
+   tip:'they는 복수 주어라서 be동사 과거형은 were.'},
+  {q:'She ______ (have / has) two brothers.', a:'has', opts:['have','has'],
+   tip:'3인칭 단수 she 뒤에는 has.'},
+  {q:'The dogs ______ (bark / barks) at night.', a:'bark', opts:['bark','barks'],
+   tip:'The dogs는 복수 주어 → bark.'},
+  {q:'I ______ (am / is) going to the beach.', a:'am', opts:['am','is'],
+   tip:'I 뒤에는 am.'},
+  {q:'We ______ (didn\'t / doesn\'t) see the movie yesterday.', a:'didn\'t', opts:['didn\'t','doesn\'t'],
+   tip:'과거 시제(yesterday)라서 didn\'t.'},
+  {q:'My sister ______ (watch / watches) TV every evening.', a:'watches', opts:['watch','watches'],
+   tip:'3인칭 단수 주어 + 습관(every evening) → watches.'},
+  {q:'The children ______ (is / are) playing outside.', a:'are', opts:['is','are'],
+   tip:'The children은 복수 주어 → are.'},
+  {q:'Sam ______ (can / cans) swim very fast.', a:'can', opts:['can','cans'],
+   tip:'조동사 can은 주어에 상관없이 항상 can.'},
+  {q:'Did she ______ (finished / finish) her homework?', a:'finish', opts:['finished','finish'],
+   tip:'Did로 시작한 의문문은 동사원형 finish.'},
+  {q:'The cat ______ (is / are) sleeping on the sofa.', a:'is', opts:['is','are'],
+   tip:'The cat은 단수 주어 → is.'},
+  {q:'Tom and I ______ (am / are) good friends.', a:'are', opts:['am','are'],
+   tip:'Tom and I는 복수 → are.'},
+  {q:'There ______ (is / are) many books on the shelf.', a:'are', opts:['is','are'],
+   tip:'many books(복수) → There are ~.'},
+  {q:'He ______ (go / goes) to school by bus.', a:'goes', opts:['go','goes'],
+   tip:'3인칭 단수 he → goes.'},
+  {q:'Look! The baby ______ (cry / is crying).', a:'is crying', opts:['cry','is crying'],
+   tip:'Look!은 지금 일어나는 일 → be동사 + -ing.'},
+  {q:'I ______ (don\'t / doesn\'t) have a pencil.', a:'don\'t', opts:['don\'t','doesn\'t'],
+   tip:'I 뒤에는 don\'t.'},
+  {q:'The bird ______ (fly / flies) high in the sky.', a:'flies', opts:['fly','flies'],
+   tip:'3인칭 단수 The bird → flies (자음 + y → ies).'},
+  {q:'She ______ (do / does) her homework after dinner.', a:'does', opts:['do','does'],
+   tip:'3인칭 단수 she → does.'},
+  {q:'We ______ (wasn\'t / weren\'t) at home last night.', a:'weren\'t', opts:['wasn\'t','weren\'t'],
+   tip:'we는 복수 → weren\'t.'},
+  {q:'My mom ______ (cook / cooks) dinner every day.', a:'cooks', opts:['cook','cooks'],
+   tip:'3인칭 단수 My mom → cooks.'},
+  {q:'The boys ______ (play / plays) soccer on Saturdays.', a:'play', opts:['play','plays'],
+   tip:'The boys는 복수 → play.'}
+];
+
+/* ------------------------------ 저장소 ------------------------------ */
+function lsGet(key, fallback){
+  try{ const raw = localStorage.getItem(key); if(!raw) return fallback; const v = JSON.parse(raw); return (v===null||v===undefined)?fallback:v; }
+  catch(e){ return fallback; }
+}
+function lsSet(key, value){
+  try{ localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch(e){ toast('이 브라우저에서는 자동 저장이 안 돼요. Chrome·Safari에서 열어 주세요.'); return false; }
+}
+
+/* 현재 프로필 상태 (프로필 전환 시 loadState()가 통째로 바꿔 끼웁니다) */
+let CUR = readProfileId();
+let K = keysFor(CUR);
+let db = null;
+let results = [];
+let wrongbook = [];
+let prefs = {};
+
+function prof(){ return PROFILES[CUR] || PROFILES.yuna; }
+
+function defaultPrefs(id){
+  const p = PROFILES[id] || PROFILES.yuna;
+  return { rate:1, defMode:(p.id==='ryan'?'self':'auto'), lastSet:null, profile:p.id };
+}
+
+function normalizeDB(obj){
+  if(!obj || !Array.isArray(obj.sets)) return false;
+  obj.sets.forEach(s=>{
+    s.words = s.words || [];
+    s.words.forEach(w=>{ if(!w.id) w.id = 'w_'+Math.random().toString(36).slice(2,9); if(!Array.isArray(w.conj)) w.conj=[]; });
+  });
+  return true;
+}
+
+function loadState(){
+  K = keysFor(CUR);
+  const seed = (CUR==='ryan') ? seedDBRyan() : seedDB();
+  let loaded = lsGet(K.data, null);
+  if(!normalizeDB(loaded) || !loaded.sets.length) loaded = seed;
+  db = loaded;
+
+  results = lsGet(K.results, []);
+  if(!Array.isArray(results)) results = [];
+  wrongbook = lsGet(K.wrong, []);
+  if(!Array.isArray(wrongbook)) wrongbook = [];
+
+  prefs = Object.assign(defaultPrefs(CUR), lsGet(K.prefs, {}) || {});
+  if(prefs.rate!==1 && prefs.rate!==0.8) prefs.rate = 1;
+  if(!prefs.defMode) prefs.defMode = (CUR==='ryan' ? 'self' : 'auto');
+  if(!GETSET(prefs.lastSet)) prefs.lastSet = db.sets[0] ? db.sets[0].id : null;
+
+  s4Load();
+}
+
+const STORAGE_OK = (function(){
+  try{ localStorage.setItem('__twinkle_t','1'); const v = localStorage.getItem('__twinkle_t'); localStorage.removeItem('__twinkle_t'); return v==='1'; }
+  catch(e){ return false; }
+})();
+
+function saveDB(){ lsSet(K.data, db); }
+function saveResults(){ lsSet(K.results, results.slice(0,40)); }
+function saveWrong(){ lsSet(K.wrong, wrongbook.slice(0,300)); }
+function savePrefs(){ lsSet(K.prefs, prefs); }
+
+/* ------------------------------ 공통 유틸 ------------------------------ */
+const $ = (sel, root)=> (root||document).querySelector(sel);
+const $$ = (sel, root)=> Array.prototype.slice.call((root||document).querySelectorAll(sel));
+
+function esc(s){
+  return String(s===null||s===undefined?'':s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function norm(s){
+  return String(s||'')
+    .replace(/[\u2018\u2019\u02BC`]/g,"'")
+    .replace(/[.,!?;:"“”]/g,'')
+    .replace(/\s+/g,' ')
+    .trim()
+    .toLowerCase();
+}
+function normLoose(s){ return norm(s).replace(/['\-]/g,''); }
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function uid(p){ return (p||'id')+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function round1(n){ return Math.round(n*10)/10; }
+function fmtPts(n){ return (Math.round(n*10)/10).toString().replace(/\.0$/,''); }
+
+function toast(msg){
+  const t = $('#toast');
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>t.classList.remove('show'), 2100);
+}
+
+/* 글자 단위 비교 표시 (오타 즉시 확인) */
+function diffHTML(target, given){
+  const t = String(target||''), g = String(given||'');
+  let out = '';
+  const n = Math.max(t.length, g.length);
+  for(let i=0;i<n;i++){
+    const tc = t[i], gc = g[i];
+    if(gc===undefined) out += '<span class="d-miss">'+esc(tc)+'</span>';
+    else if(tc===undefined) out += '<span class="d-extra">'+esc(gc)+'</span>';
+    else if(tc===gc) out += esc(tc);
+    else out += '<span class="d-wrong">'+esc(tc)+'</span>';
+  }
+  return out;
+}
+
+/* 영영 뜻 핵심 키워드 */
+const STOP = new Set(('a an the to of in on at for with or and that is are be been being someone something somebody very your you it its from by all not no way this these those as such out off into when what who how can could make makes making become becomes becoming some more most so but if than then there their they he she we i us them his her have has do does did one thing things other another usually always etc especially because done said get got gets doing will would should may might must also just even still about over through between during without within against').split(' '));
+
+function keywords(def){
+  return norm(def).split(' ').filter(w=>w && !STOP.has(w) && w.length>1);
+}
+function kwStats(def, answer){
+  const kws = Array.from(new Set(keywords(def)));
+  const ans = norm(answer);
+  const ansTokens = ans.split(' ').filter(Boolean);
+  const used = new Set();
+  const hit = [], miss = [];
+  kws.forEach(k=>{
+    let found = false;
+    for(let i=0;i<ansTokens.length;i++){
+      if(used.has(i)) continue;
+      const a = ansTokens[i];
+      if(a===k || (a.length>=4 && k.length>=4 && (a.indexOf(k.slice(0,4))===0 || k.indexOf(a.slice(0,4))===0))){ found=true; used.add(i); break; }
+    }
+    if(found) hit.push(k); else miss.push(k);
+  });
+  return { total:kws.length, hit:hit, miss:miss, ratio: kws.length? hit.length/kws.length : 0 };
+}
+/* 뜻 자동 판정: 짧은 정의(1~2 키워드)는 하나만 맞아도 인정 */
+function defAuto(def, answer){
+  const st = kwStats(def, answer);
+  let ok = false;
+  if(!st.total) ok = !!norm(answer);
+  else ok = (st.ratio>=0.6) || (st.total<=2 && st.ratio>=0.5);
+  return { ok:ok, st:st };
+}
+
+/* 품사 판정 — n./noun, v./verb, adj./adjective, adv./adverb, phr.v/phrasal verb/phrase 모두 허용 */
+const POS_ALIAS = {
+  'noun':        ['n','noun','명사','n.'],
+  'verb':        ['v','verb','동사','v.'],
+  'adjective':   ['adj','adjective','형용사','adj.'],
+  'adverb':      ['adv','adverb','부사','adv.'],
+  'phrasal verb':['phrasal verb','phr v','phr.v','phrv','pv','phrase','phr','구동사','구'],
+  'phrase':      ['phrase','phr','phr.','구','phrasal verb','phr v','phr.v']
+};
+function posKey(s){
+  return norm(s).replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+}
+function posOk(given, target){
+  const g = posKey(given), t = posKey(target);
+  if(!g) return false;
+  if(g===t) return true;
+  for(const canon in POS_ALIAS){
+    const list = POS_ALIAS[canon].map(posKey);
+    const gHit = (posKey(canon)===g) || list.indexOf(g)>=0;
+    const tHit = (posKey(canon)===t) || list.indexOf(t)>=0;
+    if(gHit && tHit) return true;
+  }
+  return false;
+}
+
+/* 어형 변화 자동 생성 (사용자가 직접 넣지 않은 단어용) */
+function cvc(w){
+  if(w.length<3) return false;
+  const v='aeiou';
+  const a=w[w.length-3], b=w[w.length-2], c=w[w.length-1];
+  if(v.indexOf(a)>=0 || v.indexOf(b)<0 || v.indexOf(c)>=0) return false;
+  if('wxy'.indexOf(c)>=0) return false;
+  return true;
+}
+/* 불규칙 동사 과거형 (문장에서 활용형을 찾아낼 때 사용) */
+const IRREG_PAST = {
+  draw:'drew', see:'saw', go:'went', take:'took', get:'got', make:'made', find:'found', hold:'held',
+  keep:'kept', leave:'left', lose:'lost', mean:'meant', meet:'met', pay:'paid', run:'ran', say:'said',
+  sell:'sold', send:'sent', sit:'sat', speak:'spoke', spend:'spent', stand:'stood', teach:'taught',
+  tell:'told', think:'thought', understand:'understood', write:'wrote', break:'broke', buy:'bought',
+  catch:'caught', come:'came', do:'did', drink:'drank', drive:'drove', eat:'ate', fall:'fell', feel:'felt',
+  fight:'fought', fly:'flew', forget:'forgot', give:'gave', grow:'grew', hear:'heard', hide:'hid', hit:'hit',
+  know:'knew', lead:'led', let:'let', lie:'lay', put:'put', read:'read', ride:'rode', ring:'rang', rise:'rose',
+  shake:'shook', shoot:'shot', show:'showed', sing:'sang', sleep:'slept', steal:'stole', swim:'swam',
+  throw:'threw', wake:'woke', wear:'wore', win:'won', flee:'fled', hang:'hung', shoot:'shot'
+};
+function inflect(word){
+  const w = String(word||'').toLowerCase().trim();
+  const out = {plural:'', third:'', past:'', ing:''};
+  if(!/^[a-z'\- ]+$/.test(w) || w.indexOf(' ')>=0) return out;
+  if(/(s|x|z|ch|sh)$/.test(w)) out.plural = w+'es';
+  else if(/[^aeiou]y$/.test(w)) out.plural = w.slice(0,-1)+'ies';
+  else out.plural = w+'s';
+  out.third = out.plural;
+  if(IRREG_PAST[w]) out.past = IRREG_PAST[w];
+  else if(/e$/.test(w)) out.past = w+'d';
+  else if(/[^aeiou]y$/.test(w)) out.past = w.slice(0,-1)+'ied';
+  else if(cvc(w)) out.past = w + w.slice(-1) + 'ed';
+  else out.past = w+'ed';
+  if(/ie$/.test(w)) out.ing = w.slice(0,-2)+'ying';
+  else if(/e$/.test(w) && !/ee$/.test(w)) out.ing = w.slice(0,-1)+'ing';
+  else if(cvc(w)) out.ing = w + w.slice(-1) + 'ing';
+  else out.ing = w+'ing';
+  return out;
+}
+function escapeReg(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+
+function findFormInSentence(word, sentence){
+  const forms = [word];
+  const f = inflect(word);
+  Object.keys(f).forEach(k=>{ if(f[k]) forms.push(f[k]); });
+  const cands = forms.filter(Boolean).sort((a,b)=>b.length-a.length);
+  for(let i=0;i<cands.length;i++){
+    const re = new RegExp('\\b'+escapeReg(cands[i])+'\\b','i');
+    const m = String(sentence||'').match(re);
+    if(m) return { text:m[0], index:m.index };
+  }
+  return null;
+}
+/* 구동사(vouch for / draw a blank)는 활용형이 따로 없으니 본동사만 확인 */
+function containsTarget(word, text){
+  if(findFormInSentence(word, text)) return true;
+  const parts = String(word||'').split(/\s+/);
+  if(parts.length>1){
+    const head = inflect(parts[0]);
+    const headForms = [parts[0], head.third, head.past, head.ing].filter(Boolean);
+    const t = String(text||'').toLowerCase();
+    const rest = parts.slice(1).join(' ').toLowerCase();
+    if(headForms.some(h=>new RegExp('\\b'+escapeReg(h)+'\\b','i').test(t)) && t.indexOf(rest)>=0) return true;
+  }
+  return false;
+}
+function blankSentence(word, sentence){
+  const hit = findFormInSentence(word, sentence);
+  if(!hit) return esc(sentence||'');
+  const s = String(sentence);
+  return esc(s.slice(0,hit.index)) + '<em>______</em>' + esc(s.slice(hit.index + hit.text.length));
+}
+function conjItemsFor(w){
+  if(w.conj && w.conj.length && w.conj[0].s && w.conj[0].a) return w.conj;
+  const hit = findFormInSentence(w.word, w.example);
+  if(hit){
+    const s = String(w.example);
+    return [{ s: s.slice(0,hit.index) + '____ (' + w.word + ')' + s.slice(hit.index + hit.text.length), a: hit.text }];
+  }
+  return [{ s: 'Write the correct form of the word in the blank: ____ (' + (w.word||'') + ')', a: w.word||'' }];
+}
+
+/* 문장 채점 (단어 포함 · 5단어 이상 · 문맥 단서) */
+function sentenceCheck(word, text){
+  const t = String(text||'').trim();
+  const words = t.split(/\s+/).filter(Boolean);
+  const has = containsTarget(word, t);
+  const hasContext = /(because|so|when|while|after|before|but|and|if|until|although|since|,)/i.test(t) || words.length>=8;
+  return { has:has, n:words.length, hasContext:hasContext, endsPunct:/[.!?]$/.test(t) };
+}
+
+/* ------------------------------ 음성 (Web Speech API) ------------------------------ */
+const Speech = {
+  ok: !!(window.speechSynthesis && window.SpeechSynthesisUtterance),
+  voices: [], voice:null,
+  load(){
+    if(!this.ok) return;
+    try{
+      const list = window.speechSynthesis.getVoices() || [];
+      this.voices = list.filter(v=>/^en(-|_)?/i.test(v.lang));
+      const prefer = ['Google US English','Samantha','Microsoft Aria','Microsoft Zira','Karen','Daniel','Alex'];
+      this.voice = null;
+      for(let i=0;i<prefer.length && !this.voice;i++){
+        this.voice = this.voices.find(v=>v.name.indexOf(prefer[i])===0) || null;
+      }
+      if(!this.voice) this.voice = this.voices.find(v=>/en-US/i.test(v.lang)) || this.voices[0] || null;
+    }catch(e){ this.voice = null; }
+  },
+  say(text, rate){
+    if(!this.ok) return false;
+    try{
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(text));
+      u.lang = 'en-US';
+      u.rate = rate || 1;
+      u.pitch = 1;
+      if(this.voices.length===0) this.load();
+      if(this.voice) u.voice = this.voice;
+      window.speechSynthesis.speak(u);
+      return true;
+    }catch(e){ return false; }
+  }
+};
+if(Speech.ok){
+  Speech.load();
+  try{ window.speechSynthesis.onvoiceschanged = ()=>Speech.load(); }catch(e){}
+}
+
+/* ------------------------------ 세트/단어 조회 ------------------------------ */
+function GETSET(id){ return (db && db.sets) ? (db.sets.find(s=>s.id===id) || null) : null; }
+function getSet(id){ return GETSET(id); }
+function allSetsWords(setIds){
+  const out = [];
+  (setIds||[]).forEach(id=>{
+    const s = getSet(id);
+    if(s) s.words.forEach(w=>out.push(Object.assign({}, w, {setId:s.id, setName:s.name})));
+  });
+  return out;
+}
+function wordById(id){
+  for(let i=0;i<db.sets.length;i++){
+    const w = db.sets[i].words.find(x=>x.id===id);
+    if(w) return Object.assign({}, w, {setId:db.sets[i].id, setName:db.sets[i].name});
+  }
+  return null;
+}
+const SET_EMOJI = ['📘','📗','📙','📕','📒','📓','🗂️'];
+/* =====================================================================
+   윤아 세션 4 테스트 (2 Top · Week 10 Extra Practice)
+   원본: TWINKLE / FICTION · 2 Top · SESSION 4, 2026 — WEEK 10 EXTRA PRACTICE 1~3p
+   구성: A 단어 매칭 30 · B 문법 B1~B14 (31문항) · C 에세이 C1~C3 (17문항) = 78문항
+   기록: 프로필별 localStorage(twinkle.s4.v1)에 답안·채점 상태 자동 저장
+   ===================================================================== */
+const S4_TITLE = "세션 4 테스트 (2 Top)";
+
+const S4_VOCAB = [
+  {
+    id:"set1", title:"SET 1 · WORDS 1–10",
+    defs:{
+      A:"a container used for boiling water",
+      B:"unfriendly or threatening",
+      C:"a small animal like a snail without a shell",
+      D:"a grassy field, often with flowers",
+      E:"a stiff, sensitive hair near an animal's nose or mouth",
+      F:"full of energy and activity",
+      G:"a thick, flat piece of stone or other material",
+      H:"very unpleasant or disgusting",
+      I:"a small fish often eaten as food",
+      J:"a low channel beside a road that carries rainwater"
+    },
+    items:[
+      {id:"v1",  num:1,  word:"hostile",   ans:"B", ko:"적대적인, 비우호적인"},
+      {id:"v2",  num:2,  word:"meadow",    ans:"D", ko:"목초지, 풀밭"},
+      {id:"v3",  num:3,  word:"dynamic",   ans:"F", ko:"역동적인, 활기찬"},
+      {id:"v4",  num:4,  word:"sardine",   ans:"I", ko:"정어리"},
+      {id:"v5",  num:5,  word:"slug",      ans:"C", ko:"민달팽이"},
+      {id:"v6",  num:6,  word:"slab",      ans:"G", ko:"두껍고 평평한 판(돌판 등)"},
+      {id:"v7",  num:7,  word:"gutter",    ans:"J", ko:"배수로, 도랑"},
+      {id:"v8",  num:8,  word:"kettle",    ans:"A", ko:"주전자"},
+      {id:"v9",  num:9,  word:"repulsive", ans:"H", ko:"역겨운, 혐오스러운"},
+      {id:"v10", num:10, word:"whisker",   ans:"E", ko:"(동물의) 수염"}
+    ]
+  },
+  {
+    id:"set2", title:"SET 2 · WORDS 11–20",
+    defs:{
+      A:"a barrier across a river that controls its flow",
+      B:"wish very much for something",
+      C:"silly or slightly crazy",
+      D:"a person who sells fish",
+      E:"amuse people or help them have fun",
+      F:"fully grown and ready to eat",
+      G:"covered in dirt and needing a good clean",
+      H:"covered with short stiff hairs",
+      I:"die or be destroyed",
+      J:"stretch or grow longer and thinner"
+    },
+    items:[
+      {id:"v11", num:11, word:"dotty",      ans:"C", ko:"괴짜 같은, 엉뚱한"},
+      {id:"v12", num:12, word:"elongate",   ans:"J", ko:"길게 늘이다"},
+      {id:"v13", num:13, word:"ripe",       ans:"F", ko:"잘 익은"},
+      {id:"v14", num:14, word:"filthy",     ans:"G", ko:"아주 더러운"},
+      {id:"v15", num:15, word:"perish",     ans:"I", ko:"죽다, 소멸하다"},
+      {id:"v16", num:16, word:"long for",   ans:"B", ko:"~을 간절히 바라다"},
+      {id:"v17", num:17, word:"dam",        ans:"A", ko:"댐, 둑"},
+      {id:"v18", num:18, word:"entertain",  ans:"E", ko:"즐겁게 해 주다"},
+      {id:"v19", num:19, word:"bristly",    ans:"H", ko:"뻣뻣한 털이 난"},
+      {id:"v20", num:20, word:"fishmonger", ans:"D", ko:"생선 장수"}
+    ]
+  },
+  {
+    id:"set3", title:"SET 3 · WORDS 21–30",
+    defs:{
+      A:"slowly over time",
+      B:"huge in size",
+      C:"fight by holding and pushing against someone",
+      D:"a small baked cookie",
+      E:"the title of a news story",
+      F:"look quickly without wanting to be noticed",
+      G:"a cloth spread over a table",
+      H:"feel a powerful desire for something, such as a particular food",
+      I:"have enough money or time for something",
+      J:"mix by moving a spoon or other tool"
+    },
+    items:[
+      {id:"v21", num:21, word:"wrestle",    ans:"C", ko:"레슬링하다, 씨름하다"},
+      {id:"v22", num:22, word:"biscuit",    ans:"D", ko:"비스킷, 작은 쿠키"},
+      {id:"v23", num:23, word:"stir",       ans:"J", ko:"(숟가락 등으로) 젓다"},
+      {id:"v24", num:24, word:"tablecloth", ans:"G", ko:"식탁보"},
+      {id:"v25", num:25, word:"crave",      ans:"H", ko:"갈망하다, 몹시 먹고 싶다"},
+      {id:"v26", num:26, word:"afford",     ans:"I", ko:"~할 여유(돈·시간)가 되다"},
+      {id:"v27", num:27, word:"headline",   ans:"E", ko:"신문 기사 제목, 헤드라인"},
+      {id:"v28", num:28, word:"peep",       ans:"F", ko:"몰래 엿보다"},
+      {id:"v29", num:29, word:"colossal",   ans:"B", ko:"거대한"},
+      {id:"v30", num:30, word:"gradually",  ans:"A", ko:"점차, 서서히"}
+    ]
+  }
+];
+
+const S4_GRAMMAR = [
+  {
+    id:"b1", no:"B1", unit:"U9", inst:"Write who or which",
+    prompt:"The coach ______ helped us was kind.",
+    type:"choice", options:["who","which"], ans:"who",
+    exp:"선행사 The coach(코치)가 사람이므로 관계대명사 who를 씁니다."
+  },
+  {
+    id:"b2", no:"B2", unit:"U3", inst:"Choose the right expression",
+    subs:[
+      {id:"b2a", tag:"a", label:"a) Take a torch ( in case / as if ) the lights go out.", type:"choice", options:["in case","as if"], ans:"in case",
+        exp:"'불이 나갈 경우에 대비해'라는 뜻이므로 in case."},
+      {id:"b2b", tag:"b", label:"b) He acts ( as if / in case ) he owns the shop.", type:"choice", options:["as if","in case"], ans:"as if",
+        exp:"'마치 가게 주인인 것처럼'이라는 뜻이므로 as if."},
+      {id:"b2c", tag:"c", label:"c) ( Suppose / Would ) you could pause time: what would you do?", type:"choice", options:["Suppose","Would"], ans:"Suppose",
+        exp:"'만약 ~라고 가정해 보자'는 가정 구문이므로 Suppose."}
+    ]
+  },
+  {
+    id:"b3", no:"B3", unit:"U6", inst:"Write this time using digits and p.m.",
+    prompt:"half past two in the afternoon",
+    type:"text", placeholder:"예: 2:30 p.m.", ansLabel:"2:30 p.m.",
+    check:function(v){ return s4flat(v)==="2:30pm"; },
+    exp:"half past two는 2시 30분이고 오후(in the afternoon)이므로 2:30 p.m."
+  },
+  {
+    id:"b4", no:"B4", unit:"U1", inst:"Write exaggeration or generalization",
+    prompt:"That suitcase weighs a million tons!",
+    type:"choice", options:["exaggeration","generalization"], ans:"exaggeration",
+    exp:"가방이 백만 톤이라니, 실제보다 크게 부풀린 과장(exaggeration)입니다."
+  },
+  {
+    id:"b5", no:"B5", unit:"U9", inst:"Write that or which",
+    prompt:"My bicycle, ______ is blue, needs a repair.",
+    type:"choice", options:["that","which"], ans:"which",
+    exp:"콤마(,) 뒤의 계속적 용법에는 that을 쓸 수 없고 which만 씁니다."
+  },
+  {
+    id:"b6", no:"B6", unit:"U8", inst:"Write this, that, these, or those",
+    subs:[
+      {id:"b6a", tag:"a", label:"a) Several cards in your hand: \"______ are mine.\"", type:"choice", options:["this","that","these","those"], ans:"these",
+        exp:"손에 든 가까운 카드 여러 장(복수)이므로 these."},
+      {id:"b6b", tag:"b", label:"b) One boat far away: \"______ is fast.\"", type:"choice", options:["this","that","these","those"], ans:"that",
+        exp:"멀리 있는 배 한 척(단수)이므로 that."}
+    ]
+  },
+  {
+    id:"b7", no:"B7", unit:"U10", inst:"Write whom or which in each blank",
+    subs:[
+      {id:"b7a", tag:"a", label:"a) I met three singers, two of ______ were from Busan.", type:"choice", options:["whom","which"], ans:"whom",
+        exp:"선행사 three singers(사람)이고 전치사 of 뒤이므로 whom."},
+      {id:"b7b", tag:"b", label:"b) I bought three books, one of ______ was about space.", type:"choice", options:["whom","which"], ans:"which",
+        exp:"선행사 three books(사물)이므로 which."}
+    ]
+  },
+  {
+    id:"b8", no:"B8", unit:"U8", inst:"Write this, that, these, or those",
+    subs:[
+      {id:"b8a", tag:"a", label:"a) One shell in your hand: \"Look at ______.\"", type:"choice", options:["this","that","these","those"], ans:"this",
+        exp:"손에 쥔 가까운 조개 1개(단수)이므로 this."},
+      {id:"b8b", tag:"b", label:"b) Several birds far away: \"Look at ______.\"", type:"choice", options:["this","that","these","those"], ans:"those",
+        exp:"멀리 있는 새 여러 마리(복수)이므로 those."}
+    ]
+  },
+  {
+    id:"b9", no:"B9", unit:"U4", inst:"Match each transition to its job",
+    prompt:"1 topic change · 2 concession · 3 comparison · 4 contrast · 5 result · 6 condition",
+    subs:[
+      {id:"b9a", tag:"a", label:"a) Similarly", type:"select", options:["1","2","3","4","5","6"], ans:"3", exp:"Similarly(마찬가지로) = 3 comparison(비교)."},
+      {id:"b9b", tag:"b", label:"b) However", type:"select", options:["1","2","3","4","5","6"], ans:"4", exp:"However(하지만) = 4 contrast(대조)."},
+      {id:"b9c", tag:"c", label:"c) If", type:"select", options:["1","2","3","4","5","6"], ans:"6", exp:"If(만약 ~라면) = 6 condition(조건)."},
+      {id:"b9d", tag:"d", label:"d) Even though", type:"select", options:["1","2","3","4","5","6"], ans:"2", exp:"Even though(비록 ~일지라도) = 2 concession(양보)."},
+      {id:"b9e", tag:"e", label:"e) By the way", type:"select", options:["1","2","3","4","5","6"], ans:"1", exp:"By the way(그런데) = 1 topic change(화제 전환)."},
+      {id:"b9f", tag:"f", label:"f) Therefore", type:"select", options:["1","2","3","4","5","6"], ans:"5", exp:"Therefore(그러므로) = 5 result(결과)."}
+    ]
+  },
+  {
+    id:"b10", no:"B10", unit:"U2", inst:"Write exaggeration or generalization",
+    prompt:"Many dogs enjoy playing.",
+    type:"choice", options:["exaggeration","generalization"], ans:"generalization",
+    exp:"많은 개들에게 두루 해당하는 일반적인 경향이므로 일반화(generalization)입니다."
+  },
+  {
+    id:"b11", no:"B11", unit:"U6", inst:"Date & Ordinal",
+    subs:[
+      {id:"b11a", tag:"a", label:"a) Use Month Day, Year: 5 / March / 2026 →", type:"text", placeholder:"예: March 5, 2026", ansLabel:"March 5, 2026",
+        check:function(v){ const t=s4flat(v); return t==="march52026"||t==="march5th2026"; },
+        exp:"미국식 날짜 표기 '월 일, 연도' 순서로 March 5, 2026."},
+      {id:"b11b", tag:"b", label:"b) Write fifth place using an ordinal digit form:", type:"text", placeholder:"예: 5th place", ansLabel:"5th place",
+        check:function(v){ const t=s4flat(v); return t==="5thplace"||t==="5th"; },
+        exp:"서수 숫자 표기 5th를 써서 5th place."}
+    ]
+  },
+  {
+    id:"b12", no:"B12", unit:"U3", inst:"Circle the right verb",
+    prompt:"If I had wings, I ( ______ ) fly above the city.",
+    type:"choice", options:["would","will"], ans:"would",
+    exp:"현재 사실과 반대되는 가정법 과거(If + 과거동사)의 주절에는 would를 씁니다."
+  },
+  {
+    id:"b13", no:"B13", unit:"U5", inst:"Match each transition to its job",
+    prompt:"1 addition · 2 sequence · 3 explanation · 4 example · 5 emphasis · 6 purpose · 7 conclusion",
+    subs:[
+      {id:"b13a", tag:"a", label:"a) In other words", type:"select", options:["1","2","3","4","5","6","7"], ans:"3", exp:"In other words(다시 말해) = 3 explanation(설명)."},
+      {id:"b13b", tag:"b", label:"b) Next", type:"select", options:["1","2","3","4","5","6","7"], ans:"2", exp:"Next(다음으로) = 2 sequence(순서)."},
+      {id:"b13c", tag:"c", label:"c) For instance", type:"select", options:["1","2","3","4","5","6","7"], ans:"4", exp:"For instance(예를 들어) = 4 example(예시)."},
+      {id:"b13d", tag:"d", label:"d) Also", type:"select", options:["1","2","3","4","5","6","7"], ans:"1", exp:"Also(또한) = 1 addition(추가)."},
+      {id:"b13e", tag:"e", label:"e) In conclusion", type:"select", options:["1","2","3","4","5","6","7"], ans:"7", exp:"In conclusion(결론적으로) = 7 conclusion(결론)."},
+      {id:"b13f", tag:"f", label:"f) Above all", type:"select", options:["1","2","3","4","5","6","7"], ans:"5", exp:"Above all(무엇보다도) = 5 emphasis(강조)."},
+      {id:"b13g", tag:"g", label:"g) In order to", type:"select", options:["1","2","3","4","5","6","7"], ans:"6", exp:"In order to(~하기 위해서) = 6 purpose(목적)."}
+    ]
+  },
+  {
+    id:"b14", no:"B14", unit:"U6", inst:"Rewrite using your book's number style",
+    prompt:"I bought 4 pens and twelve stickers.",
+    type:"text", placeholder:"문장 전체를 다시 써 보세요", ansLabel:"I bought four pens and 12 stickers.",
+    check:function(v){ return s4flat(v)==="iboughtfourpensand12stickers"; },
+    exp:"10 미만(1~9)은 영단어 four, 10 이상은 숫자 12로 씁니다."
+  }
+];
+
+const S4_C1_NAMES = ["Hook","Background","Thesis","Topic sentence","Explanation","Example","Conclusion sentence","Restatement","Minor opinion","Closer"];
+
+const S4_C1 = [
+  {id:"c1_1",  n:1,  where:"Introduction", desc:"Gets the reader's attention.", ans:"Hook",
+    exp:"독자의 관심을 끄는 도입 첫 문장은 Hook입니다."},
+  {id:"c1_2",  n:2,  where:"Introduction", desc:"Gives general information about the topic.", ans:"Background",
+    exp:"주제에 대한 일반적인 배경 설명은 Background입니다."},
+  {id:"c1_3",  n:3,  where:"Introduction", desc:"Answers the essay question and gives the main reason(s).", ans:"Thesis",
+    exp:"에세이 질문에 답하고 핵심 이유를 제시하는 문장은 Thesis입니다."},
+  {id:"c1_4",  n:4,  where:"Body", desc:"States this paragraph's main point and reason.", ans:"Topic sentence",
+    exp:"본론 문단의 핵심 주장과 이유를 밝히는 첫 문장은 Topic sentence입니다."},
+  {id:"c1_5",  n:5,  where:"Body", desc:"Explains how or why the reason supports the main point.", ans:"Explanation",
+    exp:"이유가 주장을 어떻게 뒷받침하는지 풀어 쓰는 부분은 Explanation입니다."},
+  {id:"c1_6",  n:6,  where:"Body", desc:"Gives a specific situation that supports the reason.", ans:"Example",
+    exp:"구체적인 사례나 상황을 드는 부분은 Example입니다."},
+  {id:"c1_7",  n:7,  where:"Body", desc:"Wraps up this paragraph's main point.", ans:"Conclusion sentence",
+    exp:"본론 문단을 마무리하는 문장은 Conclusion sentence입니다."},
+  {id:"c1_8",  n:8,  where:"Conclusion", desc:"Restates the main ideas in different words.", ans:"Restatement",
+    exp:"핵심 주장을 다른 말로 다시 쓰는 부분은 Restatement입니다."},
+  {id:"c1_9",  n:9,  where:"Conclusion", desc:"Adds a smaller, related opinion.", ans:"Minor opinion",
+    exp:"관련된 작은 의견을 덧붙이는 부분은 Minor opinion입니다."},
+  {id:"c1_10", n:10, where:"Conclusion", desc:"Ends with a hope or wish for the future.", ans:"Closer",
+    exp:"미래에 대한 희망이나 바람으로 끝맺는 문장은 Closer입니다."}
+];
+
+const S4_C2_PARAS = [
+  {k:"A", t:"Reading a story is a good way to relax after school."},
+  {k:"B", t:"An enjoyable book gives the mind a break from a busy day."},
+  {k:"C", t:"For example, Mina reads a funny chapter after her homework and feels calmer."},
+  {k:"D", t:"Therefore, reading can help students relax."}
+];
+
+const S4_C2 = [
+  {id:"c2_topic", label:"Topic sentence", ans:"A", exp:"문단 전체의 핵심 주장이므로 A."},
+  {id:"c2_exp",   label:"Explanation", ans:"B", exp:"왜 휴식이 되는지 설명하는 문장이므로 B."},
+  {id:"c2_ex",    label:"Example", ans:"C", exp:"For example로 시작하는 구체적인 사례므로 C."},
+  {id:"c2_conc",  label:"Conclusion sentence", ans:"D", exp:"Therefore로 마무리하는 결론 문장이므로 D."}
+];
+
+const S4_C3 = [
+  {id:"c3_1", label:"C3-1",
+    q:"1. Which thesis answers the question and gives one reason?",
+    options:[
+      {k:"A", t:"A. Reading is a good way to relax because an enjoyable story can calm the mind."},
+      {k:"B", t:"B. There are many different books in our school."}
+    ],
+    ans:"A",
+    exp:"질문(방과 후 긴장을 푸는 좋은 방법)에 답하면서 이유(because ~ calm the mind)까지 담은 A."},
+  {id:"c3_2", label:"C3-2",
+    q:"2. Which example supports the reason in the paragraph above?",
+    options:[
+      {k:"A", t:"A. For example, Mina has three books in her schoolbag."},
+      {k:"B", t:"B. For example, Mina forgets her worries while reading a funny chapter."}
+    ],
+    ans:"B",
+    exp:"책이 마음을 진정시켜 준다는 이유와 이어지는 구체적인 사례는 B."},
+  {id:"c3_3", label:"C3-3",
+    q:"3. Which closer fits this essay?",
+    options:[
+      {k:"A", t:"A. I hope more children discover a story that helps them unwind."},
+      {k:"B", t:"B. I hope our school buys more footballs."}
+    ],
+    ans:"A",
+    exp:"독서로 마음을 편히 쉬게 한다는 주제와 어울리는 희망 문장은 A."}
+];
+
+/* ------------------------------ 정규화 / 문항 목록 ------------------------------ */
+function s4norm(s){
+  return String(s===null||s===undefined?'':s)
+    .replace(/[\u2018\u2019\u02BC`]/g,"'")
+    .replace(/\s+/g,' ').trim().toLowerCase();
+}
+/* 공백·마침표·쉼표를 모두 지운 비교용 문자열 (2:30 p.m. = 2:30pm 등) */
+function s4flat(s){
+  return s4norm(s).replace(/[.,;!?'"]/g,'').replace(/\s+/g,'');
+}
+
+let S4_ALL = null, S4_MAP = null;
+function s4All(){
+  if(S4_ALL) return S4_ALL;
+  const list = [];
+  S4_VOCAB.forEach(function(set){
+    set.items.forEach(function(it){
+      list.push({
+        id:it.id, sec:"A", label:it.num+". "+it.word, group:set.title, ans:it.ans,
+        exp:"정답 <b>"+it.ans+"</b> · "+esc(it.ko)+"<br>"+esc(set.defs[it.ans]),
+        check:function(v){ return String(v||'').toUpperCase()===it.ans; }
+      });
+    });
+  });
+  S4_GRAMMAR.forEach(function(q){
+    if(q.subs){
+      q.subs.forEach(function(s){
+        list.push({
+          id:s.id, sec:"B", label:q.no+" "+s.tag, group:q.no, ans:(s.ansLabel||s.ans),
+          exp:"정답 <b>"+esc(s.ansLabel||s.ans)+"</b> · "+s.exp,
+          check:s.check || function(v){ return s4flat(v)===s4flat(s.ans); }
+        });
+      });
+    }else{
+      list.push({
+        id:q.id, sec:"B", label:q.no, group:q.no, ans:(q.ansLabel||q.ans),
+        exp:"정답 <b>"+esc(q.ansLabel||q.ans)+"</b> · "+q.exp,
+        check:q.check || function(v){ return s4flat(v)===s4flat(q.ans); }
+      });
+    }
+  });
+  S4_C1.forEach(function(it){
+    list.push({id:it.id, sec:"C", label:"C1 "+it.n, group:"C1", ans:it.ans,
+      exp:"정답 <b>"+esc(it.ans)+"</b> · "+it.exp,
+      check:function(v){ return v===it.ans; }});
+  });
+  S4_C2.forEach(function(it){
+    list.push({id:it.id, sec:"C", label:"C2 "+it.label, group:"C2", ans:it.ans,
+      exp:"정답 <b>"+esc(it.ans)+"</b> · "+it.exp,
+      check:function(v){ return v===it.ans; }});
+  });
+  S4_C3.forEach(function(it){
+    list.push({id:it.id, sec:"C", label:it.label, group:"C3", ans:it.ans,
+      exp:"정답 <b>"+esc(it.ans)+"</b> · "+it.exp,
+      check:function(v){ return v===it.ans; }});
+  });
+  S4_ALL = list;
+  return list;
+}
+function s4Map(){
+  if(S4_MAP) return S4_MAP;
+  const m = {};
+  s4All().forEach(function(x){ m[x.id]=x; });
+  S4_MAP = m;
+  return m;
+}
+function s4AnsOf(id){ const it = s4Map()[id]; return it ? it.ans : ''; }
+function s4ItemOk(id){
+  const it = s4Map()[id];
+  if(!it) return false;
+  const v = s4val(id);
+  return v!=='' && !!it.check(v);
+}
+
+/* ------------------------------ 상태 / 저장 ------------------------------ */
+let S4 = { answers:{}, graded:false, filter:false, tab:"A", at:0 };
+
+function s4Load(){
+  const raw = lsGet(K.s4, null);
+  S4 = { answers:{}, graded:false, filter:false, tab:"A", at:0 };
+  if(raw && typeof raw==='object'){
+    if(raw.answers && typeof raw.answers==='object'){
+      Object.keys(raw.answers).forEach(function(k){
+        const v = raw.answers[k];
+        if(typeof v==='string' && v!=='') S4.answers[k]=v;
+      });
+    }
+    S4.graded = !!raw.graded;
+    S4.filter = !!raw.filter;
+    S4.tab = (raw.tab==='B'||raw.tab==='C'||raw.tab==='R') ? raw.tab : 'A';
+    S4.at = raw.at || 0;
+  }
+  if(S4.tab==='R' && !S4.graded) S4.tab = 'A';
+}
+function s4SaveNow(){
+  S4.at = Date.now();
+  lsSet(K.s4, { v:1, answers:S4.answers, graded:S4.graded, filter:S4.filter, tab:S4.tab, at:S4.at });
+}
+let s4SaveT = null;
+function s4SaveSoon(){
+  clearTimeout(s4SaveT);
+  s4SaveT = setTimeout(s4SaveNow, 250);
+}
+
+function s4val(id){
+  const v = S4.answers[id];
+  return (v===undefined||v===null) ? '' : v;
+}
+function s4Set(id, val){
+  const v = (val===undefined||val===null) ? '' : String(val);
+  if(v==='') delete S4.answers[id]; else S4.answers[id]=v;
+  s4SaveSoon();
+  if(S4.graded) s4PaintItem(id);
+  s4PaintProgress();
+}
+
+function s4Progress(){
+  let done = 0;
+  s4All().forEach(function(x){ if(s4val(x.id)!=='') done++; });
+  return { done:done, total:s4All().length };
+}
+function s4Stats(){
+  const st = { A:[0,0], B:[0,0], C:[0,0] };
+  s4All().forEach(function(x){
+    st[x.sec][1]++;
+    if(s4ItemOk(x.id)) st[x.sec][0]++;
+  });
+  return st;
+}
+function s4Score(){
+  const st = s4Stats();
+  const ok = st.A[0]+st.B[0]+st.C[0];
+  const total = st.A[1]+st.B[1]+st.C[1];
+  return { ok:ok, total:total, pct:(total ? Math.round(ok/total*100) : 0), st:st };
+}
+
+/* ------------------------------ 다시 그리기(부분 갱신) ------------------------------ */
+function s4PaintProgress(){
+  const p = s4Progress();
+  const pill = document.getElementById("s4Pill");
+  if(pill) pill.textContent = "진행 "+p.done+" / "+p.total;
+  if(S4.graded){
+    const sc = s4Score();
+    const line = document.getElementById("s4Summary");
+    if(line) line.textContent = "정답 "+sc.ok+" / "+sc.total+" ("+sc.pct+"점)";
+    const host = document.getElementById("s4ResultHost");
+    if(host) host.innerHTML = s4ResultHTML();
+  }
+}
+function s4PaintItem(id){
+  const el = document.querySelector('.s4item[data-q="'+id+'"]');
+  if(!el) return;
+  const ok = s4ItemOk(id);
+  const st = S4.graded ? (ok ? "ok" : "no") : "";
+  el.classList.remove("ok","no");
+  if(st) el.classList.add(st);
+  el.classList.toggle("hide", !!(S4.graded && S4.filter && ok));
+  const sel = el.querySelector('select[data-s4q]');
+  if(sel){ sel.classList.remove("ok","no"); if(st) sel.classList.add(st); }
+  const inp = el.querySelector('input[data-s4q]');
+  if(inp){ inp.classList.remove("ok","no"); if(st) inp.classList.add(st); }
+  const boxes = el.querySelectorAll(".s4chs");
+  Array.prototype.forEach.call(boxes, function(box){ s4PaintChoice(box, id); });
+}
+function s4PaintChoice(box, id){
+  const v = s4val(id), ans = s4AnsOf(id);
+  Array.prototype.forEach.call(box.querySelectorAll("button[data-s4]"), function(b){
+    const val = b.dataset.val;
+    let cls = "";
+    if(S4.graded){
+      if(v && v===val) cls = s4ItemOk(id) ? "ok" : "no";
+      else if(val===ans) cls = "ans";
+    }else if(v===val){
+      cls = "on";
+    }
+    b.className = cls;
+  });
+}
+
+/* ------------------------------ 화면 조각 ------------------------------ */
+function s4QHead(no, inst, unit, prompt){
+  return '<div class="s4q"><span class="no">'+esc(no)+'</span><span>'+
+    (inst ? '<span class="ins">'+esc(inst)+(unit ? ' · '+esc(unit) : '')+'</span>' : '')+
+    (prompt ? esc(prompt) : '')+'</span></div>';
+}
+function s4ItemWrap(id, sec, inner, expHtml){
+  const ok = s4ItemOk(id);
+  const st = S4.graded ? (ok ? "ok" : "no") : "";
+  const hide = (S4.graded && S4.filter && ok) ? " hide" : "";
+  return '<div class="s4item '+st+hide+'" data-q="'+id+'" data-sec="'+sec+'">'+
+    inner + '<div class="s4exp">'+expHtml+'</div></div>';
+}
+function s4VocabSelect(id){
+  const v = s4val(id);
+  const st = S4.graded ? (s4ItemOk(id) ? " ok" : " no") : "";
+  let opts = '<option value=""'+(v===''?' selected':'')+'>—</option>';
+  "ABCDEFGHIJ".split("").forEach(function(ch){
+    opts += '<option value="'+ch+'"'+(v===ch?' selected':'')+'>'+ch+'</option>';
+  });
+  return '<select class="s4sel'+st+'" data-s4q="'+id+'" aria-label="답 선택">'+opts+'</select>';
+}
+function s4Select(id, options, placeholder, extra){
+  const v = s4val(id);
+  const st = S4.graded ? (s4ItemOk(id) ? " ok" : " no") : "";
+  let opts = '<option value="">'+esc(placeholder||'선택')+'</option>';
+  options.forEach(function(o){
+    opts += '<option value="'+esc(o)+'"'+(v===o?' selected':'')+'>'+esc(o)+'</option>';
+  });
+  return '<select class="s4sel'+(extra?' '+extra:'')+st+'" data-s4q="'+id+'">'+opts+'</select>';
+}
+function s4Text(id, ph){
+  const v = s4val(id);
+  const st = S4.graded ? (s4ItemOk(id) ? " ok" : " no") : "";
+  return '<input type="text" class="s4in'+st+'" data-s4q="'+id+'" value="'+esc(v)+'" placeholder="'+esc(ph||'')+'" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">';
+}
+function s4Choices(id, options, col){
+  const v = s4val(id), ans = s4AnsOf(id);
+  const btns = options.map(function(o){
+    const val = (typeof o === "string") ? o : o.k;
+    const txt = (typeof o === "string") ? o : o.t;
+    let cls = "";
+    if(S4.graded){
+      if(v && v===val) cls = s4ItemOk(id) ? "ok" : "no";
+      else if(val===ans) cls = "ans";
+    }else if(v===val){
+      cls = "on";
+    }
+    return '<button type="button" class="'+cls+'" data-s4="'+id+'" data-val="'+esc(val)+'">'+esc(txt)+'</button>';
+  }).join("");
+  return '<div class="s4chs'+(col?' col':'')+'" data-s4g="'+id+'">'+btns+'</div>';
+}
+function s4Control(o){
+  if(o.type==="choice") return s4Choices(o.id, o.options, false);
+  if(o.type==="select") return s4Select(o.id, o.options, "번호");
+  return s4Text(o.id, o.placeholder);
+}
+
+/* ------------------------------ A. 단어 매칭 ------------------------------ */
+function s4ViewA(){
+  return S4_VOCAB.map(function(set){
+    const defs = Object.keys(set.defs).map(function(k){
+      return '<div class="dr"><span class="k">'+k+'</span><span>'+esc(set.defs[k])+'</span></div>';
+    }).join("");
+    const rows = set.items.map(function(it){
+      const inner = '<div class="s4row">'+
+        '<div class="s4q" style="margin:0"><span class="no">'+it.num+'</span><b>'+esc(it.word)+'</b></div>'+
+        s4VocabSelect(it.id)+'</div>';
+      return s4ItemWrap(it.id, "A", inner,
+        "정답 <b>"+it.ans+"</b> · "+esc(it.ko)+"<br>"+esc(set.defs[it.ans]));
+    }).join("");
+    return '<div class="s4sec"><h2>'+esc(set.title)+'</h2>'+
+      '<p class="lead">단어 뜻에 맞는 알파벳(A–J)을 고르세요. 한 세트 안에서 A–J를 한 번씩만 씁니다.</p>'+
+      '<div class="s4setgrid"><div class="s4defs">'+defs+'</div><div class="s4words">'+rows+'</div></div>'+
+      '</div>';
+  }).join("");
+}
+
+/* ------------------------------ B. 문법 ------------------------------ */
+function s4ViewB(){
+  const groups = S4_GRAMMAR.map(function(q){
+    if(q.subs){
+      const allOk = S4.graded && q.subs.every(function(s){ return s4ItemOk(s.id); });
+      const hide = (S4.graded && S4.filter && allOk) ? " hide" : "";
+      const subs = q.subs.map(function(s){
+        const inner = '<div class="s4slab">'+esc(s.label)+'</div>'+s4Control(s);
+        return s4ItemWrap(s.id, "B", inner, "정답 <b>"+esc(s.ansLabel||s.ans)+"</b> · "+s.exp);
+      }).join("");
+      return '<div class="s4grp'+hide+'">'+s4QHead(q.no, q.inst, q.unit, q.prompt)+subs+'</div>';
+    }
+    const inner = s4QHead(q.no, q.inst, q.unit, q.prompt)+s4Control(q);
+    return s4ItemWrap(q.id, "B", inner, "정답 <b>"+esc(q.ansLabel||q.ans)+"</b> · "+q.exp);
+  }).join("");
+  return '<div class="s4sec"><h2>B. SENTENCE &amp; GRAMMAR PRACTICE</h2>'+
+    '<p class="lead">Grammar Hammer 3 · Volume 4 (Units 1–10) · 보기 중 하나를 탭하거나, 빈칸·줄에 직접 써 넣으세요.</p>'+
+    groups+'</div>';
+}
+
+/* ------------------------------ C. 에세이 ------------------------------ */
+function s4ViewC(){
+  const bank = '<div class="s4bank">'+S4_C1_NAMES.map(function(n){ return '<span>'+esc(n)+'</span>'; }).join("")+'</div>';
+  const c1 = S4_C1.map(function(it){
+    const inner = '<div class="s4row">'+
+      '<div class="s4q" style="margin:0;flex:1 1 190px"><span class="no">'+it.n+'</span><span>'+
+        '<span class="ins">'+esc(it.where)+'</span>'+esc(it.desc)+'</span></div>'+
+      s4Select(it.id, S4_C1_NAMES, "파트 선택", "wide")+'</div>';
+    return s4ItemWrap(it.id, "C", inner, "정답 <b>"+esc(it.ans)+"</b> · "+it.exp);
+  }).join("");
+
+  const paras = S4_C2_PARAS.map(function(p){
+    return '<p><b>'+p.k+'.</b> '+esc(p.t)+'</p>';
+  }).join("");
+  const c2 = S4_C2.map(function(it){
+    const inner = '<div class="s4row">'+
+      '<div class="s4q" style="margin:0;flex:1 1 160px"><span class="no">'+esc(it.label)+'</span></div></div>'+
+      s4Choices(it.id, ["A","B","C","D"], false);
+    return s4ItemWrap(it.id, "C", inner, "정답 <b>"+esc(it.ans)+"</b> · "+it.exp);
+  }).join("");
+
+  const c3 = S4_C3.map(function(it){
+    const inner = '<div class="s4q" style="margin:0 0 8px"><span class="no">'+esc(it.label.replace('C3-',''))+'</span><span>'+esc(it.q)+'</span></div>'+
+      s4Choices(it.id, it.options, true);
+    return s4ItemWrap(it.id, "C", inner, "정답 <b>"+esc(it.ans)+"</b> · "+it.exp);
+  }).join("");
+
+  return '<div class="s4sec"><h2>C1. Name the ten essay parts</h2>'+
+      '<p class="lead">에세이 문단 순서에 맞는 파트 이름을 고르세요. (보기 10개)</p>'+
+      bank + c1 + '</div>'+
+    '<div class="s4sec"><h2>C2. Find the parts of this body paragraph</h2>'+
+      '<div class="s4parabox">'+paras+'</div>'+
+      '<p class="lead">문단의 각 부분이 A–D 중 어디인지 고르세요.</p>'+ c2 + '</div>'+
+    '<div class="s4sec"><h2>C3. Choose the stronger essay component</h2>'+
+      '<p class="lead">Practice question: What is a good way to relax after school?</p>'+ c3 + '</div>';
+}
+
+/* ------------------------------ 채점 결과 ------------------------------ */
+function s4ResultHTML(){
+  if(!S4.graded){
+    return '<div class="s4sec"><h2>채점 결과</h2>'+
+      '<p class="lead">아직 채점 전이에요. A·B·C를 다 풀고 <b>채점하기</b>를 누르면 점수와 오답 해설을 볼 수 있어요.</p></div>';
+  }
+  const sc = s4Score(), st = sc.st;
+  const wrongs = s4All().filter(function(x){ return !s4ItemOk(x.id); });
+  const setRows = S4_VOCAB.map(function(set){
+    let ok = 0;
+    set.items.forEach(function(it){ if(s4ItemOk(it.id)) ok++; });
+    return '<div class="partrow"><span class="nm">'+esc(set.title)+'</span><span class="dt">'+ok+' / '+set.items.length+'</span></div>';
+  }).join("");
+  const wrongList = wrongs.length ? wrongs.map(function(x){
+    const given = s4val(x.id);
+    return '<div class="s4wrong"><span class="wk">'+esc(x.label)+'</span>'+
+      '<span class="wv">내 답 <b>'+esc(given || '—')+'</b></span>'+
+      '<span class="wa">정답 <b>'+esc(x.ans)+'</b></span></div>';
+  }).join("") : '<p class="lead">틀린 문제가 없어요. 전부 맞았어요! 🎉</p>';
+
+  const stamp = S4.at ? new Date(S4.at) : null;
+  const when = stamp ? (stamp.getMonth()+1)+'/'+stamp.getDate()+' '+
+      String(stamp.getHours()).padStart(2,'0')+':'+String(stamp.getMinutes()).padStart(2,'0') : '';
+
+  return '<div class="score-hero">'+
+      '<div class="big">'+sc.pct+'</div>'+
+      '<div class="pct">'+sc.pct+'점 · 정답 '+sc.ok+' / '+sc.total+'</div>'+
+      '<div class="cap">틀린 '+wrongs.length+'문항'+(when?' · '+esc(when)+' 채점':'')+'</div>'+
+    '</div>'+
+    '<div class="statrow">'+
+      '<div class="stat"><b>'+st.A[0]+'/'+st.A[1]+'</b><span>A 단어</span></div>'+
+      '<div class="stat"><b>'+st.B[0]+'/'+st.B[1]+'</b><span>B 문법</span></div>'+
+      '<div class="stat"><b>'+st.C[0]+'/'+st.C[1]+'</b><span>C 에세이</span></div>'+
+    '</div>'+
+    '<div class="s4sec"><h2>파트별 점수</h2>'+setRows+
+      '<div class="partrow"><span class="nm">B. 문법 (B1–B14)</span><span class="dt">'+st.B[0]+' / '+st.B[1]+'</span></div>'+
+      '<div class="partrow"><span class="nm">C. 에세이 (C1–C3)</span><span class="dt">'+st.C[0]+' / '+st.C[1]+'</span></div>'+
+    '</div>'+
+    '<div class="s4sec"><h2>틀린 문제 '+wrongs.length+'개</h2>'+wrongList+'</div>';
+}
+
+/* ------------------------------ 메인 화면 ------------------------------ */
+function s4FooterNav(){
+  const order = ["A","B","C"];
+  const i = order.indexOf(S4.tab);
+  const nextLabel = { A:"B. 문법으로", B:"C. 에세이로" }[S4.tab] || "";
+  return '<div class="card tight" style="text-align:center">'+
+    '<div class="sub" style="margin-bottom:10px">'+
+      (S4.tab==='R' ? '각 탭으로 돌아가면 틀린 문제의 정답과 해설을 볼 수 있어요.'
+                    : '다 풀었으면 채점해 보세요. 답은 자동으로 저장돼요.')+'</div>'+
+    '<button class="btn primary block" data-act="s4Grade">'+(S4.graded?'다시 채점하기':'채점하기')+'</button>'+
+    (nextLabel ? '<div style="height:8px"></div><button class="btn block ghost" data-act="s4Tab" data-val="'+order[i+1]+'">다음 · '+nextLabel+'</button>' : '')+
+  '</div>';
+}
+
+function viewS4(){
+  if(CUR!=='yuna'){
+    return '<h1 class="headline">세션 4 테스트</h1>'+
+      '<p class="sub" style="margin-bottom:14px">윤아(Grace) 프로필에서 여는 시험이에요.</p>'+
+      '<div class="card"><button class="btn primary block" data-act="setProfile" data-val="yuna">👧 윤아 프로필로 바꾸기</button></div>';
+  }
+  if(S4.tab==='R' && !S4.graded) S4.tab = 'A';
+  const p = s4Progress();
+  const sc = S4.graded ? s4Score() : null;
+  const tabs = [
+    {v:"A", t:"A 단어"},
+    {v:"B", t:"B 문법"},
+    {v:"C", t:"C 에세이"},
+    {v:"R", t:"결과"}
+  ];
+  const head = '<div class="s4head card">'+
+      '<span class="s4badge">TWINKLE / FICTION · 2 TOP · SESSION 4, 2026</span>'+
+      '<div class="s4toprow">'+
+        '<h1 class="headline">세션 4 테스트</h1>'+
+        '<span class="pill mid" id="s4Pill">진행 '+p.done+' / '+p.total+'</span>'+
+      '</div>'+
+      '<p class="sub">Week 10 · Extra Practice — 단어 30 · 문법 31 · 에세이 17</p>'+
+      '<div class="s4tabs">'+tabs.map(function(t){
+        return '<button class="'+(S4.tab===t.v?'on':'')+'" data-act="s4Tab" data-val="'+t.v+'">'+t.t+'</button>';
+      }).join("")+'</div>'+
+      '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:nowrap">'+
+        '<button class="btn primary small" data-act="s4Grade" style="flex:1">'+(S4.graded?'다시 채점하기':'채점하기')+'</button>'+
+        (S4.graded ? '<button class="btn small '+(S4.filter?'pink':'ghost')+'" data-act="s4Filter">'+(S4.filter?'틀린 것만':'틀린 문제만')+'</button>' : '')+
+        '<button class="btn small ghost" data-act="s4Reset">초기화</button>'+
+      '</div>'+
+      (sc ? '<div class="s4summaryline" id="s4Summary">정답 '+sc.ok+' / '+sc.total+' ('+sc.pct+'점)</div>' : '')+
+    '</div>';
+
+  let body = "";
+  if(S4.tab==='B') body = s4ViewB();
+  else if(S4.tab==='C') body = s4ViewC();
+  else if(S4.tab==='R') body = '<div id="s4ResultHost">'+s4ResultHTML()+'</div>';
+  else body = s4ViewA();
+
+  return head + body + s4FooterNav();
+}
+
+/* ------------------------------ 채점 / 초기화 ------------------------------ */
+function s4Grade(){
+  const p = s4Progress();
+  if(!p.done){ toast('먼저 문제를 풀어 주세요.'); return; }
+  S4.graded = true;
+  S4.tab = 'R';
+  s4SaveNow();
+  render();
+  window.scrollTo(0,0);
+  const sc = s4Score();
+  toast('채점했어요 · 정답 '+sc.ok+'/'+sc.total+' ('+sc.pct+'점)');
+}
+function s4ResetAsk(){
+  confirmModal('세션 4 테스트 초기화', '답한 78문항과 채점 결과를 모두 지웁니다. 되돌릴 수 없어요.', '초기화', function(){
+    S4 = { answers:{}, graded:false, filter:false, tab:'A', at:0 };
+    s4SaveNow();
+    render();
+    toast('초기화했어요.');
+  }, true);
+}
+
+/* 모의고사 설정 화면에 붙는 진입 카드 */
+function s4EntryCard(){
+  const p = s4Progress();
+  return '<div class="card tight" style="display:flex;gap:11px;align-items:center">'+
+    '<div style="font-size:22px;line-height:1">🧪</div>'+
+    '<div style="flex:1;min-width:0"><b style="font-size:14px">세션 4 테스트 (2 Top)</b>'+
+      '<div class="sub">실제 시험지 3장 그대로 · 단어 30 · 문법 31 · 에세이 17</div>'+
+      '<div class="sub" style="font-weight:800;color:#3355c9">'+(p.done ? ('진행 '+p.done+' / '+p.total) : '78문항')+'</div></div>'+
+    '<button class="btn small primary" data-act="s4Open">풀기</button>'+
+  '</div>';
+}
+
+/* 홈에 보이는 진입 카드 */
+function s4HomeCard(){
+  const p = s4Progress();
+  const sc = S4.graded ? s4Score() : null;
+  const line = (p.done===0)
+    ? '아직 안 풀었어요 · 78문항'
+    : (sc ? '지난 기록 정답 '+sc.ok+'/'+sc.total+' ('+sc.pct+'점)'
+          : '이어서 풀기 · '+p.done+'/'+p.total+' 답함');
+  return '<div class="s4card" data-act="s4Open" role="button" tabindex="0">'+
+    '<div class="s4card-i">🧪</div>'+
+    '<div class="s4card-t">'+
+      '<span class="s4card-k">WEEK 10 · EXTRA PRACTICE</span>'+
+      '<b>세션 4 테스트 (2 Top)</b>'+
+      '<span>단어 매칭 30 · 문법 31 · 에세이 17 — 학교 시험지 그대로</span>'+
+      '<span class="s4card-p">'+line+'</span>'+
+    '</div>'+
+    '<span class="s4card-go">'+(p.done?'이어서':'시작')+' →</span>'+
+  '</div>';
+}
+
+/* ------------------------------ 앱 상태 / 라우팅 ------------------------------ */
+const S = {
+  route:{ name:'home' },
+  sel: [],
+  examMode:'full',
+  examBonus:true,
+  prMode:'spelling',
+  prCount:20,
+  lastResult:null
+};
+
+const TABS = [
+  {id:'home', ico:'🏠', label:'홈'},
+  {id:'exam', ico:'📝', label:'모의고사'},
+  {id:'practice', ico:'🎯', label:'집중연습'},
+  {id:'wrong', ico:'📕', label:'오답노트'},
+  {id:'manage', ico:'📚', label:'단어장'}
+];
+
+function route(r){ S.route = r; window.scrollTo(0,0); render(); }
+
+function syncHeader(){
+  const p = prof();
+  const y = $('#pswYuna'), r = $('#pswRyan');
+  if(y){ y.classList.toggle('on', CUR==='yuna'); y.setAttribute('aria-selected', CUR==='yuna'?'true':'false'); }
+  if(r){ r.classList.toggle('on', CUR==='ryan'); r.setAttribute('aria-selected', CUR==='ryan'?'true':'false'); }
+  document.body.classList.toggle('p-ryan', CUR==='ryan');
+  document.body.classList.toggle('p-yuna', CUR==='yuna');
+  const theme = document.querySelector('meta[name="theme-color"]');
+  if(theme) theme.setAttribute('content', CUR==='ryan' ? '#0a5f54' : '#0b4b93');
+  document.body.dataset.profile = p.id;
+}
+
+function render(){
+  let html = '';
+  const r = S.route;
+  if(r.name==='home') html = viewHome();
+  else if(r.name==='exam') html = viewExamSetup();
+  else if(r.name==='examRun') html = viewExamRun();
+  else if(r.name==='result') html = viewResult();
+  else if(r.name==='practice') html = viewPracticeSetup();
+  else if(r.name==='practiceRun') html = viewPracticeRun();
+  else if(r.name==='practiceDone') html = viewPracticeDone();
+  else if(r.name==='wrong') html = viewWrong();
+  else if(r.name==='manage') html = viewManage();
+  else if(r.name==='set') html = viewSet(r.id);
+  else if(r.name==='s4') html = viewS4();
+  else html = viewHome();
+
+  syncHeader();
+  const app = $('#app');
+  app.innerHTML = '<div class="wrap">' + html + '</div>' + viewTabbar();
+  afterRender();
+}
+
+function viewTabbar(){
+  const cur = S.route.name;
+  const map = {home:'home', exam:'exam', examRun:'exam', result:'exam', practice:'practice', practiceRun:'practice', practiceDone:'practice', wrong:'wrong', manage:'manage', set:'manage', s4:'exam'};
+  const active = map[cur] || 'home';
+  const wcount = wrongbook.length;
+  return '<nav class="tabbar">' + TABS.map(t=>{
+    const badge = (t.id==='wrong' && wcount) ? '<b>'+wcount+'</b>' : '';
+    return '<button class="'+(t.id===active?'on':'')+'" data-act="tab" data-tab="'+t.id+'">'+
+      '<i class="'+(badge?'badge':'')+'">'+t.ico+badge+'</i>'+t.label+'</button>';
+  }).join('') + '</nav>';
+}
+
+const TAB_ROUTE = {home:{name:'home'}, exam:{name:'exam'}, practice:{name:'practice'}, wrong:{name:'wrong'}, manage:{name:'manage'}};
+
+function afterRender(){
+  const r = S.route;
+  if(r.name==='examRun') afterExamCard();
+  if(r.name==='practiceRun') afterPracticeCard();
+}
+
+function shortName(n){
+  return String(n||'').replace(/\s*-\s*Part/,' Part').replace('Session 4 ','S4 ');
+}
+
+/* ------------------------------ 홈 ------------------------------ */
+function viewHome(){
+  const p = prof();
+  const isRyan = p.examKind==='ryan';
+  const setsHtml = db.sets.map(s=>{
+    const on = S.sel.indexOf(s.id)>=0;
+    return '<button class="chip '+(on?'on':'')+'" data-act="toggleSet" data-id="'+s.id+'">'+
+      esc(s.name)+(on?' ✓':'')+'</button>';
+  }).join('');
+
+  const hist = results.slice(0,5).map(r=>{
+    const base = r.baseMax || round1(r.max - (r.bonusMax||0)) || 20;
+    const pct = (r.pct!==undefined && r.pct!==null) ? r.pct : Math.round(r.total/20*100);
+    return '<div class="hist">'+
+      '<span class="when">'+esc(r.whenShort||'')+'</span>'+
+      '<span class="sc">'+fmtPts(r.total)+'/'+fmtPts(base)+'</span>'+
+      '<span class="meta">'+esc(r.setName||'')+'</span>'+
+      '<span class="mini"><i style="width:'+Math.min(100,pct)+'%"></i></span>'+
+      '</div>';
+  }).join('') || '<div class="empty"><span class="ico">🌱</span>아직 기록이 없어요. 첫 시험을 볼까요?</div>';
+
+  const defSet = getSet(S.sel[0]) || db.sets[0];
+  const defCount = defSet ? defSet.words.length : 0;
+
+  const heroTitle = isRyan
+    ? '윤서, 이번 주 시험<br>준비 완료했어! 💪'
+    : '윤아, 이번 주 시험<br>준비 완료했어! 💙';
+  const heroSub = isRyan
+    ? 'twin.kle 시험지 그대로 — Word 8 + Bonus 1 · 최대 21/20 (105%)'
+    : '실제 시험지 그대로 — 발음 받아쓰기부터 보너스 문법까지';
+  const setNote = isRyan
+    ? '기본은 이번 주 범위 <b>Vocabulary S4W9</b> 세트예요. 10단어 중 매번 랜덤으로 8단어 + 보너스 1단어가 출제됩니다.'
+    : '선택한 세트의 단어로 모의고사를 봅니다. 기본은 이번 주 <b>Week 9</b> 세트예요.';
+
+  return ''+
+  (function(){
+    const info = resumeInfo();
+    if(!info) return '';
+    return '<div class="resume">'+
+      '<div class="ri">'+(info.kind==='exam'?'📝':'🎯')+'</div>'+
+      '<div class="rt"><b>'+(info.kind==='exam'?'풀던 시험이 있어요':'하던 연습이 있어요')+'</b>'+
+        '<span>'+esc(p.name)+' · '+esc(info.label)+' · '+esc(agoText(info.at))+'</span></div>'+
+      '<div class="ra">'+
+        '<button class="btn small primary" data-act="resumeRun">이어서 풀기</button>'+
+        '<button class="btn tiny ghost" data-act="discardRun">버리고 새로</button>'+
+      '</div>'+
+    '</div>';
+  })()+
+  '<section class="hero">'+
+    '<div class="eyebrow">TWINKLE · VOCABULARY QUIZ</div>'+
+    '<h1>'+heroTitle+'</h1>'+
+    '<p>'+esc(heroSub)+'</p>'+
+    '<div class="setname">'+p.emoji+' '+esc(defSet?defSet.name:'')+' · '+defCount+'단어</div>'+
+    '<div style="height:14px"></div>'+
+    '<button class="btn block" data-act="quickExam" style="background:#fff;color:var(--blue-d);border:0">📝 실전 모의고사 바로 시작</button>'+
+  '</section>'+
+  (!isRyan ? s4HomeCard() : '')+
+
+  '<div class="tiles" style="margin-bottom:6px">'+
+    '<button class="tile" data-act="tab" data-tab="practice" data-mode="spelling"><span class="ico">🔊</span><b>스펠링 받아쓰기</b><span>발음만 듣고 철자 연습</span></button>'+
+    '<button class="tile" data-act="tab" data-tab="practice" data-mode="wordclass"><span class="ico">🧩</span><b>품사 · 빈칸 변형</b><span>뜻→단어·품사, 어형 변화</span></button>'+
+    '<button class="tile" data-act="tab" data-tab="wrong"><span class="ico">📕</span><b>오답노트</b><span>'+(wrongbook.length?wrongbook.length+'개 다시 풀기':'틀린 문제 모아보기')+'</span></button>'+
+    '<button class="tile" data-act="tab" data-tab="manage"><span class="ico">📚</span><b>단어장 관리</b><span>매주 새 단어 추가</span></button>'+
+  '</div>'+
+
+  '<div class="section-title"><span class="dot"></span>시험 볼 단어 세트</div>'+
+  '<div class="card tight"><div class="chips">'+setsHtml+'</div>'+
+    '<div class="sub" style="margin-top:10px">'+setNote+'</div>'+
+  '</div>'+
+
+  '<div class="section-title"><span class="dot"></span>최근 시험 기록 · '+esc(p.name)+'</div>'+
+  '<div class="card tight">'+ hist +'</div>'+
+  (results.length ? '<div style="text-align:center;margin:-4px 0 10px"><button class="btn tiny ghost" data-act="clearResults">기록 모두 지우기</button></div>' : '');
+}
+
+/* ------------------------------ 모의고사 설정 ------------------------------ */
+function viewExamSetup(){
+  if(prof().examKind==='ryan') return viewRyanExamSetup();
+  const pool = allSetsWords(S.sel);
+  const setsHtml = db.sets.map(s=>{
+    const on = S.sel.indexOf(s.id)>=0;
+    return '<button class="chip '+(on?'on':'')+'" data-act="toggleSet" data-id="'+s.id+'">'+esc(s.name)+(on?' ✓':'')+'</button>';
+  }).join('');
+  const modes = [
+    {id:'full', t:'전체 (앞면+뒷면)', d:'20점 + 보너스 3점 = 최대 115%'},
+    {id:'front', t:'앞면만', d:'스펠링·정의·예문 10점'},
+    {id:'back', t:'뒷면만', d:'Word Bank · 변형 · 보너스 13점'}
+  ];
+  const modeHtml = modes.map(m=>
+    '<button class="chip '+(S.examMode===m.id?'on':'')+'" data-act="setExamMode" data-val="'+m.id+'" style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 13px;border-radius:14px;text-align:left;width:100%;min-height:auto">'+
+      '<b style="font-size:14px">'+m.t+'</b><span style="font-size:11.5px;color:#5d7389;font-weight:700">'+m.d+'</span>'+
+    '</button>').join('');
+
+  const nWords = pool.length;
+  const nQ = (S.examMode==='back'?0:Math.min(5,nWords)*3) + (S.examMode==='front'?0:6) + ((S.examMode!=='front'&&S.examBonus)?3:0);
+
+  return ''+
+  '<h1 class="headline">실전 모의고사 📝</h1>'+
+  '<p class="sub" style="margin-bottom:14px">트윈클 시험지와 같은 순서로 출제됩니다.</p>'+
+
+  '<div class="card">'+
+    '<div class="field"><span class="lab">1. 단어 세트</span><div class="chips">'+setsHtml+'</div></div>'+
+    '<div class="field"><span class="lab">2. 응시 범위</span><div style="display:flex;flex-direction:column;gap:8px">'+modeHtml+'</div></div>'+
+    '<div class="grid2">'+
+      '<div class="field"><span class="lab">3. 발음 속도</span>'+
+        '<div class="chips">'+
+          '<button class="chip '+(prefs.rate===1?'on':'')+'" data-act="setRate" data-val="1">1.0x 보통</button>'+
+          '<button class="chip '+(prefs.rate===0.8?'on':'')+'" data-act="setRate" data-val="0.8">0.8x 천천히</button>'+
+        '</div></div>'+
+      '<div class="field"><span class="lab">4. 보너스 문법 3문제</span>'+
+        '<div class="chips">'+
+          '<button class="chip '+(S.examBonus?'on':'')+'" data-act="toggleBonus" data-val="1">포함</button>'+
+          '<button class="chip '+(!S.examBonus?'on':'')+'" data-act="toggleBonus" data-val="0">빼기</button>'+
+        '</div></div>'+
+    '</div>'+
+    '<div class="fold">'+
+      '<b>출제 미리보기</b><br>'+
+      '단어 <b>'+nWords+'개</b> · 문제 <b>'+nQ+'문항</b><br>'+
+      '앞면: 발음 듣고 스펠링 → 영영 뜻 → 예문 (단어당 2점)<br>'+
+      '뒷면: Word Bank 단어+품사 / 뜻→단어+품사 / 빈칸 어형 변화 / 보너스 문법'+
+    '</div>'+
+    '<div style="height:14px"></div>'+
+    '<button class="btn primary block" data-act="startExam" '+(nWords?'':'disabled')+'>시험 시작하기</button>'+
+    (nWords? '' : '<div class="sub" style="text-align:center;margin-top:10px">단어가 있는 세트를 선택해 주세요.</div>')+
+  '</div>'+
+
+  '<div class="card tight">'+
+    '<div style="font-size:13px;color:#4a6a8c;font-weight:800;margin-bottom:6px">채점 방식</div>'+
+    '<div class="sub">스펠링·품사·빈칸·보너스는 자동 채점, 영영 뜻과 예문은 키워드 자동 채점 후 직접 고칠 수 있어요. 실제 시험처럼 채점하려면 <b>자가 채점</b>을 켜 두세요.</div>'+
+    '<div class="chips" style="margin-top:10px">'+
+      '<button class="chip '+(prefs.defMode==='auto'?'on':'')+'" data-act="setDefMode" data-val="auto">🤖 키워드 자동</button>'+
+      '<button class="chip '+(prefs.defMode==='self'?'on':'')+'" data-act="setDefMode" data-val="self">✍️ 자가 채점</button>'+
+    '</div>'+
+  '</div>'+
+  s4EntryCard();
+}
+
+/* 윤서(Ryan) 전용 모의고사 설정 */
+function viewRyanExamSetup(){
+  const pool = allSetsWords(S.sel);
+  const setsHtml = db.sets.map(s=>{
+    const on = S.sel.indexOf(s.id)>=0;
+    return '<button class="chip '+(on?'on':'')+'" data-act="toggleSet" data-id="'+s.id+'">'+esc(s.name)+(on?' ✓':'')+'</button>';
+  }).join('');
+  const n = pool.length;
+  const nW = Math.min(8, n);
+  const hasBonus = n > 8;
+  return ''+
+  '<h1 class="headline">실전 모의고사 📝</h1>'+
+  '<p class="sub" style="margin-bottom:14px">twin.kle 시험지 그대로 — Word 1~8 + Bonus 1, 최대 21/20점(105%)</p>'+
+
+  '<div class="card">'+
+    '<div class="field"><span class="lab">1. 단어 세트</span><div class="chips">'+setsHtml+'</div></div>'+
+    '<div class="field"><span class="lab">2. 발음 속도</span>'+
+      '<div class="chips">'+
+        '<button class="chip '+(prefs.rate===1?'on':'')+'" data-act="setRate" data-val="1">1.0x 보통</button>'+
+        '<button class="chip '+(prefs.rate===0.8?'on':'')+'" data-act="setRate" data-val="0.8">0.8x 천천히</button>'+
+      '</div></div>'+
+    '<div class="fold">'+
+      '<b>출제 미리보기</b><br>'+
+      (hasBonus
+        ? '단어 <b>'+n+'개</b> 중 랜덤 <b>Word '+nW+'개 + Bonus 1개</b> · 문항 <b>'+(nW+1)+'개</b><br>'
+        : '단어 <b>'+n+'개</b> 전부 출제 · 보너스 없음<br>')+
+      'Word마다 <b>Spelling 0.5 · Part of Speech 0.5 · Definition 0.5 · Sentence 1</b> = 2.5점<br>'+
+      'Bonus는 네 칸을 모두 맞혀야 <b>+1점</b> · 20점 만점에 21점이면 <b>105%</b>'+
+    '</div>'+
+    '<div style="height:14px"></div>'+
+    '<button class="btn primary block" data-act="startExam" '+(n?'':'disabled')+'>시험 시작하기</button>'+
+    (n? '' : '<div class="sub" style="text-align:center;margin-top:10px">단어가 있는 세트를 선택해 주세요.</div>')+
+  '</div>'+
+
+  '<div class="card tight">'+
+    '<div style="font-size:13px;color:#4a6a8c;font-weight:800;margin-bottom:6px">시험지 채점 기준 (Grading Rubric)</div>'+
+    '<div class="sub">Spelling = 0.5 · Part of Speech = 0.5 · Definition = 0.5 · Sentence (with context clues) = 1 · Bonus = 1<br>'+
+    '품사는 <b>n. / noun</b>, <b>v. / verb</b>, <b>adj. / adjective</b>, <b>adv. / adverb</b>, <b>phr.v / phrasal verb</b> 모두 인정돼요. 뜻·예문은 자동 채점 후 직접 고칠 수 있어요.</div>'+
+  '</div>';
+}
+
+/* ------------------------------ 시험 출제 ------------------------------ */
+const EX = {items:[], i:0, answers:[], started:0, setName:'', rate:1, mode:'full', bank:[]};
+
+/* ------------------------------ 풀던 시험 자동 저장 ------------------------------ */
+let DRAFT = {word:'', pos:'', def:'', sent:''};
+
+function blankDraft(){ return {word:'', pos:'', def:'', sent:''}; }
+
+function runStamp(it, idx, i, answers){
+  const a = answers[i];
+  return (idx+1)+'/'+it.length+(a? ' · '+fmtPts(a.got)+'/'+fmtPts(a.max)+'점' : '');
+}
+
+function saveRun(){
+  const name = S.route.name;
+  if(name!=='examRun' && name!=='practiceRun') return;
+  const payload = { v:1, profile:CUR, at:Date.now(), draft:Object.assign({}, DRAFT) };
+  if(name==='examRun'){
+    payload.kind = 'exam';
+    payload.ex = { items:EX.items, i:EX.i, answers:EX.answers, started:EX.started, setName:EX.setName, rate:EX.rate, mode:EX.mode, bank:EX.bank||[] };
+  }else{
+    payload.kind = 'practice';
+    payload.pr = { mode:PR.mode, items:PR.items, i:PR.i, ok:PR.ok, bad:PR.bad, rate:PR.rate, locked:PR.locked };
+  }
+  lsSet(K.run, payload);
+}
+function saveRunSoon(){
+  clearTimeout(saveRunSoon._t);
+  saveRunSoon._t = setTimeout(saveRun, 200);
+}
+function clearRun(){
+  try{ localStorage.removeItem(K.run); }catch(e){}
+}
+function pendingRun(){
+  const r = lsGet(K.run, null);
+  if(!r || !r.kind) return null;
+  if(r.kind==='exam' && !(r.ex && Array.isArray(r.ex.items) && r.ex.items.length)) return null;
+  if(r.kind==='practice' && !(r.pr && Array.isArray(r.pr.items) && r.pr.items.length)) return null;
+  return r;
+}
+function agoText(ts){
+  if(!ts) return '';
+  const m = Math.max(0, Math.round((Date.now()-ts)/60000));
+  if(m<1) return '방금 전';
+  if(m<60) return m+'분 전';
+  const h = Math.round(m/60);
+  if(h<24) return h+'시간 전';
+  return Math.round(h/24)+'일 전';
+}
+function resumeInfo(){
+  const r = pendingRun();
+  if(!r) return null;
+  if(r.kind==='exam'){
+    const items = r.ex.items, i = Math.min(Math.max(0, r.ex.i|0), items.length-1);
+    return { kind:'exam', label:runStamp(items, i, i, r.ex.answers||[]), count:items.length, at:r.at };
+  }
+  const items = r.pr.items, i = Math.min(Math.max(0, r.pr.i|0), items.length-1);
+  return { kind:'practice', label:(i+1)+'/'+items.length+(r.pr.ok? ' · ✓'+r.pr.ok+' ✗'+r.pr.bad:''), count:items.length, at:r.at };
+}
+function resumeRun(){
+  const r = pendingRun();
+  if(!r){ toast('이어서 풀 시험이 없어요.'); return; }
+  DRAFT = Object.assign(blankDraft(), r.draft||{});
+  if(r.kind==='exam'){
+    const ex = r.ex;
+    EX.items = ex.items;
+    EX.answers = Array.isArray(ex.answers) ? ex.answers : [];
+    EX.started = ex.started || Date.now();
+    EX.setName = ex.setName || '';
+    EX.rate = ex.rate || prefs.rate;
+    EX.mode = ex.mode || 'full';
+    EX.bank = ex.bank || [];
+    let i = Math.min(Math.max(0, ex.i|0), EX.items.length-1);
+    /* 저장 시점에 이미 채점까지 끝낸 문제면 그 다음 문제부터 이어서 */
+    while(i < EX.items.length-1 && EX.answers[i]) i++;
+    EX.i = i;
+    S.route = {name:'examRun'};
+    window.scrollTo(0,0);
+    render();
+    if(EX.answers[EX.i]){ toast('모든 문제를 푼 상태예요. 채점할게요.'); finishExam(); return; }
+    toast('📝 이어서 풀어요 · '+(EX.i+1)+' / '+EX.items.length+'번');
+  }else{
+    const pr = r.pr;
+    PR.items = pr.items;
+    PR.mode = pr.mode || 'spelling';
+    PR.ok = pr.ok|0; PR.bad = pr.bad|0;
+    PR.rate = pr.rate || prefs.rate;
+    let i = Math.min(Math.max(0, pr.i|0), PR.items.length-1);
+    if(pr.locked && i < PR.items.length-1) i++;
+    PR.i = i; PR.locked = false;
+    S.route = {name:'practiceRun'};
+    window.scrollTo(0,0);
+    render();
+    toast('🎯 이어서 연습해요 · '+(PR.i+1)+' / '+PR.items.length+'번');
+  }
+}
+function discardRun(){
+  clearRun();
+  render();
+  toast('풀던 시험을 지웠어요.');
+}
+/* 입력 중인 답안(draft) 저장 + 복원 */
+const DRAFT_FIELDS = {in_word:'word', in_pos:'pos', in_def:'def', in_sent:'sent'};
+function bindDraftSaving(){
+  Object.keys(DRAFT_FIELDS).forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el || el.dataset.draftBound) return;
+    el.dataset.draftBound = '1';
+    el.addEventListener('input', function(){ DRAFT[DRAFT_FIELDS[id]] = el.value; saveRunSoon(); });
+  });
+}
+function applyDraft(){
+  Object.keys(DRAFT_FIELDS).forEach(id=>{
+    const el = document.getElementById(id);
+    if(el && !el.readOnly && DRAFT[DRAFT_FIELDS[id]]) el.value = DRAFT[DRAFT_FIELDS[id]];
+  });
+}
+
+function buildExam(pool, opt){
+  const items = [];
+  const sh = shuffle(pool);
+  const unused = sh.slice();
+  function take(n){
+    const out = [];
+    while(out.length<n && unused.length) out.push(unused.shift());
+    while(out.length<n) out.push(pick(sh));
+    return out;
+  }
+  if(opt.mode!=='back'){
+    const front = take(Math.min(5, sh.length));
+    front.forEach((w,idx)=>{
+      items.push({type:'spelling', w:w, pts:0.5, wordNo:idx+1});
+      items.push({type:'definition', w:w, pts:0.5, wordNo:idx+1});
+      items.push({type:'sentence', w:w, pts:1, wordNo:idx+1});
+    });
+  }
+  if(opt.mode!=='front'){
+    const backStart = items.length;
+    const p1 = take(1)[0];
+    if(p1) items.push({type:'part1', w:p1, pts:5});
+    take(2).forEach(w=>items.push({type:'part2', w:w, pts:1}));
+    take(3).forEach(w=>{
+      const cs = conjItemsFor(w);
+      items.push({type:'conj', w:w, c:pick(cs), pts:1});
+    });
+    const bank = [];
+    items.slice(backStart).forEach(i=>{ if(i.w && !bank.some(b=>b.word===i.w.word)) bank.push(i.w); });
+    EX.bank = bank;
+    if(opt.bonus){
+      shuffle(BONUS_BANK).slice(0,3).forEach(b=>items.push({type:'bonus', b:b, pts:1}));
+    }
+  }
+  return items;
+}
+
+/* 윤서: 8단어 + 보너스 1단어 (세트가 9개 미만이면 있는 만큼) */
+function buildRyanExam(pool){
+  const items = [];
+  const flagged = pool.filter(w=>w.bonus);
+  let words = shuffle(pool.filter(w=>!w.bonus));
+  let bonus = flagged[0] || null;
+  if(!bonus && words.length>8) bonus = words.pop();
+  const main = words.slice(0,8);
+  main.forEach((w,i)=>items.push({type:'ryan', w:w, pts:2.5, wordNo:i+1}));
+  if(bonus) items.push({type:'ryanBonus', w:bonus, pts:1, wordNo:main.length+1});
+  EX.bank = main.concat(bonus?[bonus]:[]);
+  return items;
+}
+
+function startExam(){
+  if(prof().examKind==='ryan') return startRyanExam();
+  const pool = allSetsWords(S.sel);
+  if(!pool.length){ toast('단어 세트를 먼저 선택해 주세요.'); return; }
+  EX.items = buildExam(pool, {mode:S.examMode, bonus:S.examBonus});
+  EX.i = 0;
+  EX.answers = new Array(EX.items.length).fill(null);
+  EX.started = Date.now();
+  EX.setName = S.sel.map(id=>shortName((getSet(id)||{}).name||'')).filter(Boolean).join(' + ');
+  EX.rate = prefs.rate;
+  DRAFT = blankDraft();
+  S.route = {name:'examRun'};
+  window.scrollTo(0,0);
+  render();
+  saveRun();
+}
+
+function startRyanExam(){
+  const pool = allSetsWords(S.sel);
+  if(!pool.length){ toast('단어 세트를 먼저 선택해 주세요.'); return; }
+  EX.items = buildRyanExam(pool);
+  EX.i = 0;
+  EX.answers = new Array(EX.items.length).fill(null);
+  EX.started = Date.now();
+  EX.setName = S.sel.map(id=>shortName((getSet(id)||{}).name||'')).filter(Boolean).join(' + ');
+  EX.rate = prefs.rate;
+  DRAFT = blankDraft();
+  S.route = {name:'examRun'};
+  window.scrollTo(0,0);
+  render();
+  saveRun();
+}
+
+function isBonusItem(it){ return it && (it.type==='bonus' || it.type==='ryanBonus'); }
+function examMax(){ return EX.items.reduce((a,b)=>a+b.pts,0); }
+function examBaseMax(){ return round1(EX.items.filter(i=>!isBonusItem(i)).reduce((a,b)=>a+b.pts,0)); }
+function displayMax(){ return prof().examKind==='ryan' ? examBaseMax() : examMax(); }
+function examGot(){ return round1(EX.answers.reduce((a,b)=>a+(b?b.got:0),0)); }
+
+/* ------------------------------ 모의고사 진행 화면 ------------------------------ */
+function viewExamRun(){
+  const it = EX.items[EX.i];
+  if(!it) return viewResult();
+  const max = displayMax();
+  const got = examGot();
+  const pct = Math.round((EX.i) / EX.items.length * 100);
+
+  const head =
+  '<div class="card tight" style="position:sticky;top:var(--topH);z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(6px)">'+
+    '<div class="qhead">'+
+      '<span class="num">'+(EX.i+1)+' / '+EX.items.length+'</span>'+
+      '<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(EX.setName)+'</span>'+
+      '<span id="examScoreLine" style="color:var(--blue-d);font-weight:900">'+fmtPts(got)+' / '+fmtPts(max)+'점</span>'+
+    '</div>'+
+    '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="row" style="margin-top:9px;flex-wrap:nowrap;justify-content:space-between">'+
+      '<div class="chips" style="flex-wrap:nowrap;gap:6px">'+
+        '<span style="font-size:11.5px;font-weight:800;color:#5d7389;align-self:center">발음</span>'+
+        '<button class="chip sm '+(EX.rate===1?'on':'')+'" data-act="setExamRate" data-val="1" style="min-width:56px">1.0x</button>'+
+        '<button class="chip sm '+(EX.rate===0.8?'on':'')+'" data-act="setExamRate" data-val="0.8" style="min-width:56px">0.8x</button>'+
+      '</div>'+
+      '<button class="btn tiny ghost" data-act="examExit" style="flex:0 0 auto">그만두기</button>'+
+    '</div>'+
+  '</div>';
+
+  return head + renderExamCard(it);
+}
+
+function renderExamCard(it){
+  if(it.type==='ryan' || it.type==='ryanBonus') return renderRyanCard(it);
+
+  let inner = '';
+  const label = it.type==='bonus' ? 'BONUS' : (['spelling','definition','sentence'].indexOf(it.type)>=0 ? 'PART A' : 'PART B');
+
+  if(it.type==='spelling'){
+    inner =
+      '<div class="qhead"><span class="num">'+label+'</span><span>'+(it.wordNo||1)+'번 단어</span></div>'+
+      '<h2 class="qtitle">듣고 스펠링을 쓰세요</h2>'+
+      '<p class="qdesc">선생님이 읽어주는 발음을 듣고 철자를 정확히 적어 보세요. <b>0.5점</b></p>'+
+      audioBlock(it.w)+
+      '<input type="text" id="in_word" placeholder="영어 철자" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">'+
+      '<div class="live" id="live"></div>';
+  }
+
+  else if(it.type==='definition'){
+    inner =
+      '<div class="qhead"><span class="num">'+label+'</span><span>'+(it.wordNo||1)+'번 단어 · 영영 뜻</span></div>'+
+      '<h2 class="qtitle">영영 뜻(Definition)을 영어로 쓰세요</h2>'+
+      '<p class="qdesc">사전식 영어 뜻으로 적어 보세요. <b>0.5점</b></p>'+
+      '<div class="wordbadge">'+
+        '<span class="w">'+esc(it.w.word)+'</span>'+
+        '<span class="pos">'+esc(it.w.pos||'')+'</span>'+
+        '<button class="audio small" data-act="speak" data-text="'+esc(it.w.word)+'">🔊</button>'+
+      '</div>'+
+      '<textarea id="in_def" placeholder="예: to hate something or someone" enterkeyhint="done"></textarea>'+
+      '<div class="live" id="live"></div>';
+  }
+
+  else if(it.type==='sentence'){
+    inner =
+      '<div class="qhead"><span class="num">'+label+'</span><span>'+(it.wordNo||1)+'번 단어 · 예문</span></div>'+
+      '<h2 class="qtitle">문맥 단서(context clues)를 넣어 문장을 쓰세요</h2>'+
+      '<p class="qdesc">단어를 꼭 넣고, 뜻을 짐작할 수 있는 단서를 함께 넣어요. <b>1점</b></p>'+
+      '<div class="wordbadge">'+
+        '<span class="w">'+esc(it.w.word)+'</span>'+
+        '<span class="pos">'+esc(it.w.pos||'')+'</span>'+
+        '<span class="ko">'+esc(it.w.ko||'')+'</span>'+
+      '</div>'+
+      '<textarea id="in_sent" placeholder="예: '+esc((it.w.example||'').slice(0,40))+'..." enterkeyhint="done"></textarea>'+
+      '<div class="live" id="live"></div>';
+  }
+
+  else if(it.type==='part1'){
+    inner =
+      '<div class="qhead"><span class="num">'+label+'</span><span>Word Bank · 그림 보고 단어 쓰기</span></div>'+
+      '<h2 class="qtitle">그림과 상황에 맞는 단어를 골라 쓰세요</h2>'+
+      '<p class="qdesc">Word / Part of Speech / Definition / Sentence — 모두 <b>5점</b></p>'+
+      wordBankHTML(it.w)+
+      '<div class="clue">'+
+        '<div class="emoji">'+(it.w.emoji||'🖼️')+'</div>'+
+        '<div class="txt">'+blankSentence(it.w.word, it.w.example)+'</div>'+
+      '</div>'+
+      '<div class="field"><span class="lab">Word</span><input type="text" id="in_word" placeholder="영어 단어" autocomplete="off" autocapitalize="none" spellcheck="false"></div>'+
+      '<div class="field"><span class="lab">Part of Speech</span>'+posChips()+posHidden()+'</div>'+
+      '<div class="field"><span class="lab">Definition</span><textarea id="in_def" placeholder="영영 뜻을 영어로"></textarea></div>'+
+      '<div class="field"><span class="lab">Sentence</span><textarea id="in_sent" placeholder="그 단어로 문장을 하나 만들어 보세요"></textarea></div>';
+  }
+
+  else if(it.type==='part2'){
+    inner =
+      '<div class="qhead"><span class="num">'+label+'</span><span>뜻을 보고 단어 + 품사</span></div>'+
+      '<h2 class="qtitle">영영 뜻에 맞는 단어와 품사를 고르세요</h2>'+
+      '<p class="qdesc">단어 <b>0.5점</b> + 품사 <b>0.5점</b></p>'+
+      wordBankHTML(it.w)+
+      '<div class="clue"><div class="emoji">📖</div><div class="txt">'+esc(it.w.def)+'</div></div>'+
+      '<div class="field"><span class="lab">Word</span><input type="text" id="in_word" placeholder="Word Bank에서 고르기" autocomplete="off" autocapitalize="none" spellcheck="false"></div>'+
+      '<div class="field"><span class="lab">Part of Speech</span>'+posChips()+posHidden()+'</div>';
+  }
+
+  else if(it.type==='conj'){
+    inner =
+      '<div class="qhead"><span class="num">'+label+'</span><span>빈칸 · 어형 변화</span></div>'+
+      '<h2 class="qtitle">문장에 맞게 단어의 형태를 바꿔 쓰세요</h2>'+
+      '<p class="qdesc">복수형(-s, -es), 시제(-ed), 진행형(-ing)에 주의! <b>1점</b></p>'+
+      '<div class="clue"><div class="emoji">✏️</div><div class="txt" style="font-size:16px;line-height:1.6">'+
+        esc(it.c.s).replace('____','<em>______</em>')+'</div></div>'+
+      '<input type="text" id="in_word" placeholder="바뀐 형태만 입력" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">'+
+      '<div class="live" id="live"></div>';
+  }
+
+  else if(it.type==='bonus'){
+    const opts = shuffle(it.b.opts);
+    inner =
+      '<div class="qhead"><span class="num">'+label+'</span><span>보너스 문법 +1점</span></div>'+
+      '<h2 class="qtitle">괄호 안에서 알맞은 것을 고르세요</h2>'+
+      '<p class="qdesc">주어-동사 수 일치 · did + 동사원형 · 진행형</p>'+
+      '<div class="clue" style="background:#fff8e6;border-color:#f4dfae"><div class="emoji">⭐</div><div class="txt" style="font-size:16.5px;line-height:1.55">'+esc(it.b.q)+'</div></div>'+
+      '<div class="chips" style="flex-direction:column;gap:9px">'+
+        opts.map(o=>'<button class="chip" data-act="pickBonus" data-val="'+esc(o)+'" style="width:100%;min-height:50px;font-size:16px;border-radius:14px">'+esc(o)+'</button>').join('')+
+      '</div>';
+  }
+
+  const checkBtn = (it.type==='bonus') ? '' :
+    '<div id="checkWrap" style="margin-bottom:14px">'+
+      '<button class="btn primary block" data-act="examCheck">확인하기</button>'+
+      '<div class="sub" style="text-align:center;margin-top:8px">'+(it.type==='spelling'?'듣고 적은 뒤 눌러 주세요':'모두 적었으면 눌러 주세요')+'</div>'+
+    '</div>';
+
+  return '<div class="qcard" id="qcard">'+inner+'</div>'+
+    checkBtn+
+    '<div id="fb"></div>'+
+    '<div id="nextWrap" style="display:none;margin-bottom:18px">'+
+      '<button class="btn primary block" data-act="examNext">'+(EX.i+1>=EX.items.length?'채점하고 결과 보기 →':'다음 문제 →')+'</button>'+
+    '</div>';
+}
+
+/* 윤서(Ryan) 시험지형 카드 — Word / Part of Speech / Definition / Sentence */
+function renderRyanCard(it){
+  const isBonus = it.type==='ryanBonus';
+  const label = isBonus ? 'BONUS' : 'WORD '+(it.wordNo||1);
+  const title = isBonus ? '보너스 단어 — 네 칸을 모두 채우면 +1점' : '듣고 네 칸을 채우세요';
+
+  const inner =
+    '<div class="qhead"><span class="num">'+label+'</span><span>'+(isBonus?'Bonus · +1점':'단어 '+(it.wordNo||1)+' · 2.5점')+'</span></div>'+
+    '<h2 class="qtitle">'+title+'</h2>'+
+    '<p class="qdesc">Spelling 0.5 · Part of Speech 0.5 · Definition 0.5 · Sentence 1'+(isBonus?' → 다 맞히면 +1':'')+'</p>'+
+    audioBlock(it.w)+
+    '<div class="paper">'+
+      '<div class="prow two">'+
+        '<div><span class="plab">Word</span>'+
+          '<input type="text" id="in_word" placeholder="듣고 철자 쓰기" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="next">'+
+          '<div class="live" id="live"></div>'+
+        '</div>'+
+        '<div><span class="plab">Part of Speech</span>'+
+          '<input type="text" id="in_pos" placeholder="n. / v. / adj. / adv." autocomplete="off" autocapitalize="none" spellcheck="false">'+
+          posChipsRyan()+
+        '</div>'+
+      '</div>'+
+      '<div class="prow"><span class="plab">Definition</span>'+
+        '<textarea id="in_def" placeholder="영영 뜻을 영어로 (예: a doctor)"></textarea></div>'+
+      '<div class="prow"><span class="plab">Sentence</span>'+
+        '<textarea id="in_sent" placeholder="단어를 넣고 context clue가 있는 문장을 쓰세요"></textarea></div>'+
+    '</div>';
+
+  return '<div class="qcard" id="qcard">'+inner+'</div>'+
+    '<div id="checkWrap" style="margin-bottom:14px">'+
+      '<button class="btn primary block" data-act="examCheck">확인하기</button>'+
+      '<div class="sub" style="text-align:center;margin-top:8px">네 칸을 다 적은 뒤 눌러 주세요</div>'+
+    '</div>'+
+    '<div id="fb"></div>'+
+    '<div id="nextWrap" style="display:none;margin-bottom:18px">'+
+      '<button class="btn primary block" data-act="examNext">'+(EX.i+1>=EX.items.length?'채점하고 결과 보기 →':'다음 문제 →')+'</button>'+
+    '</div>';
+}
+
+function audioBlock(w){
+  if(!Speech.ok){
+    return '<div class="fold" style="margin-bottom:12px">🔇 이 브라우저는 발음 재생을 지원하지 않아요.<br>'+
+      '대신 뜻을 보고 써 보세요: <b>'+esc(w.ko||w.def)+'</b><br>'+
+      '첫 글자: <b>'+esc((w.word||'').charAt(0).toUpperCase())+'</b> · 글자 수: <b>'+String(w.word||'').replace(/[^A-Za-z]/g,'').length+'</b>'+
+    '</div>';
+  }
+  return '<div class="audio-wrap">'+
+    '<button class="audio" data-act="speak" data-text="'+esc(w.word)+'">🔊</button>'+
+    '<div class="audio-hint">버튼을 누르면 다시 들을 수 있어요</div>'+
+  '</div>';
+}
+
+function wordBankHTML(current){
+  const base = (EX.bank && EX.bank.length) ? EX.bank : [current];
+  const uniq = [];
+  const seen = {};
+  base.forEach(w=>{ if(!seen[w.word]){ seen[w.word]=1; uniq.push(w); } });
+  return '<div class="bank">'+uniq.map(w=>'<span>'+esc(w.word)+'</span>').join('')+'</div>';
+}
+function posChips(){
+  return '<div class="chips" id="posGroup">'+
+    ['Noun','Verb','Adjective','Adverb','Phrase'].map(p=>
+      '<button class="chip sm" data-act="setPos" data-val="'+p+'">'+p+'</button>').join('')+'</div>';
+}
+function posHidden(){ return '<input type="hidden" id="in_pos" value="">'; }
+function posChipsRyan(){
+  return '<div class="poschips" id="posGroup">'+
+    ['n.','v.','adj.','adv.','phr.v','phrasal verb'].map(p=>
+      '<button data-act="setPosRyan" data-val="'+p+'">'+p+'</button>').join('')+'</div>';
+}
+
+function afterExamCard(){
+  const it = EX.items[EX.i];
+  if(!it) return;
+  const inp = $('#in_word');
+  if(inp){
+    try{ inp.focus({preventScroll:true}); }catch(e){}
+    inp.addEventListener('input', function(){
+      const live = $('#live');
+      if(!live) return;
+      if(it.type==='spelling' || it.type==='ryan' || it.type==='ryanBonus'){
+        const v = normLoose(inp.value), t = normLoose(it.w.word);
+        if(!v){ live.className='live'; live.textContent=''; return; }
+        if(v===t){ live.className='live ok'; live.textContent='✓ 철자가 맞아요!'; }
+        else if(v.length >= t.length && t.length>0){ live.className='live no'; live.textContent='✗ 한 글자씩 다시 확인해 보세요.'; }
+        else { live.className='live'; live.textContent=''; }
+      }
+    });
+    inp.addEventListener('keydown', function(e){
+      if(e.key==='Enter' && !e.isComposing){
+        e.preventDefault();
+        const posInp = $('#in_pos');
+        if(it.type==='ryan' || it.type==='ryanBonus'){
+          if(posInp && document.activeElement === inp){ posInp.focus(); return; }
+        }
+        examCheck();
+      }
+    });
+  }
+  bindDraftSaving();
+  applyDraft();
+  const posEl = document.getElementById('in_pos');
+  if(posEl){
+    posEl.addEventListener('input', function(){
+      const v = posEl.value;
+      $$('#posGroup button').forEach(c=>c.classList.toggle('on', !!v.trim() && posOk(v, c.dataset.val)));
+    });
+  }
+  if(it.type==='spelling' || it.type==='ryan' || it.type==='ryanBonus'){
+    setTimeout(()=>{ if(Speech.ok) Speech.say(it.w.word, EX.rate); }, 220);
+  }
+}
+
+/* ------------------------------ 자동/자가 채점 ------------------------------ */
+function sameWord(a,b){ return normLoose(a) === normLoose(b); }
+
+function examCheck(){
+  const it = EX.items[EX.i];
+  if(!it) return;
+  if(EX.answers[EX.i]) return;
+  let res = null;
+
+  if(it.type==='spelling'){
+    const v = ($('#in_word')||{}).value || '';
+    const ok = sameWord(v, it.w.word);
+    res = { got: ok?it.pts:0, max:it.pts,
+      html:'<div class="fb '+(ok?'ok':'no')+'">'+
+        (ok ? '<b>정답!</b> 철자까지 완벽해요. +'+fmtPts(it.pts)+'점'
+            : '<b>아쉬워요.</b> 정답은 <code>'+esc(it.w.word)+'</code><div class="ansline">내가 쓴 답 → '+diffHTML(norm(it.w.word), norm(v))+'</div>')+
+        '<div class="model">뜻: '+esc(it.w.ko||'')+' ('+esc(it.w.def)+')</div>'+
+      '</div>' };
+  }
+
+  else if(it.type==='definition'){
+    const v = ($('#in_def')||{}).value || '';
+    const st = kwStats(it.w.def, v);
+    const auto = prefs.defMode==='auto';
+    const suggest = auto && st.ratio>=0.6 ? it.pts : (auto? 0 : null);
+    const kwHtml = '<div class="ansline">핵심 키워드: '+
+      st.hit.map(k=>'<span class="pill ok">'+esc(k)+'</span>').join(' ')+
+      (st.miss.length? ' '+st.miss.map(k=>'<span class="pill no">'+esc(k)+'</span>').join(' ') : '')+
+      '<div style="margin-top:6px;font-size:12.5px">일치율 '+Math.round(st.ratio*100)+'%</div></div>';
+    res = { got: suggest===null?0:suggest, max:it.pts, self:true,
+      html:'<div class="fb info">'+
+        '<b>모범 답안</b><div class="model">'+esc(it.w.def)+'</div>'+
+        kwHtml+
+        '<div class="ansline" style="margin-top:10px">내가 쓴 답: '+esc(v||'(비어 있음)')+'</div>'+
+        selfGradeHTML(it, EX.answers[EX.i], suggest, it.pts)+
+      '</div>' };
+  }
+
+  else if(it.type==='sentence'){
+    const v = ($('#in_sent')||{}).value || '';
+    const c = sentenceCheck(it.w.word, v);
+    const suggest = c.has && c.n>=5 ? (c.hasContext? it.pts : it.pts*0.5) : (c.has? it.pts*0.5 : 0);
+    res = { got: suggest, max:it.pts, self:true,
+      html:'<div class="fb info">'+
+        '<b>확인 포인트</b>'+
+        '<div class="ansline">'+
+          '<span class="pill '+(c.has?'ok':'no')+'">단어 포함 '+(c.has?'✓':'✗')+'</span> '+
+          '<span class="pill '+(c.n>=5?'ok':'no')+'">'+c.n+'단어 '+(c.n>=5?'✓':'✗')+'</span> '+
+          '<span class="pill '+(c.hasContext?'ok':'mid')+'">문맥 단서 '+(c.hasContext?'✓':'보통')+'</span>'+
+        '</div>'+
+        '<div class="model"><b>모범 예문</b><br>'+esc(it.w.example)+'</div>'+
+        selfGradeHTML(it, EX.answers[EX.i], suggest, it.pts, true)+
+      '</div>' };
+  }
+
+  else if(it.type==='part1'){
+    const word = (($('#in_word')||{}).value||'');
+    const pos = (($('#in_pos')||{}).value||'');
+    const def = (($('#in_def')||{}).value||'');
+    const sent = (($('#in_sent')||{}).value||'');
+    const okWord = sameWord(word, it.w.word);
+    const okPos = !!pos && posOk(pos, it.w.pos);
+    const st = kwStats(it.w.def, def);
+    const okDef = st.ratio>=0.6;
+    const c = sentenceCheck(it.w.word, sent);
+    const okSent = c.has && c.n>=5;
+    const got = (okWord?1.5:0) + (okPos?1:0) + (okDef?1.5:0) + (okSent?1:0);
+    res = { got: got, max:5, self:true,
+      html:'<div class="fb '+(got>=4?'ok':'info')+'">'+
+        '<b>채점 결과 · '+fmtPts(got)+' / 5점</b>'+
+        '<div class="ansline">'+
+          '<span class="pill '+(okWord?'ok':'no')+'">Word '+(okWord?'✓ 1.5':'✗ 0')+'</span> '+
+          '<span class="pill '+(okPos?'ok':'no')+'">품사 '+(okPos?'✓ 1':'✗ 0')+'</span> '+
+          '<span class="pill '+(okDef?'ok':'mid')+'">뜻 '+(okDef?'✓ 1.5':'△ 0')+'</span> '+
+          '<span class="pill '+(okSent?'ok':'mid')+'">예문 '+(okSent?'✓ 1':'△ 0')+'</span>'+
+        '</div>'+
+        '<div class="model">정답 단어: <b>'+esc(it.w.word)+'</b> ('+esc(it.w.pos)+')<br>'+esc(it.w.def)+'</div>'+
+        selfGradeRowHTML('part1def', EX.answers[EX.i], okDef?1.5:0, 1.5, '뜻 점수 고치기')+
+        selfGradeRowHTML('part1sent', EX.answers[EX.i], okSent?1:0, 1, '예문 점수 고치기')+
+      '</div>' };
+  }
+
+  else if(it.type==='part2'){
+    const word = (($('#in_word')||{}).value||'');
+    const pos = (($('#in_pos')||{}).value||'');
+    const okWord = sameWord(word, it.w.word);
+    const okPos = !!pos && posOk(pos, it.w.pos);
+    const got = (okWord?0.5:0)+(okPos?0.5:0);
+    res = { got: got, max:1,
+      html:'<div class="fb '+(got===1?'ok':'no')+'">'+
+        '<b>'+fmtPts(got)+' / 1점</b>'+
+        '<div class="ansline">단어 <code>'+esc(it.w.word)+'</code> · 품사 <code>'+esc(it.w.pos)+'</code></div>'+
+        '<div class="model">'+esc(it.w.def)+'</div>'+
+      '</div>' };
+  }
+
+  else if(it.type==='conj'){
+    const v = (($('#in_word')||{}).value||'');
+    const answers = String(it.c.a).split('/').map(s=>s.trim());
+    const ok = answers.some(a=>normLoose(a)===normLoose(v));
+    res = { got: ok?it.pts:0, max:it.pts,
+      html:'<div class="fb '+(ok?'ok':'no')+'">'+
+        (ok? '<b>정답!</b> 어형 변화 완벽해요. +1점'
+           : '<b>아쉬워요.</b> 정답은 <code>'+esc(it.c.a)+'</code><div class="ansline">내 답 → '+diffHTML(norm(answers[0]), norm(v))+'</div>')+
+        '<div class="model">'+esc(it.c.s.replace('____','('+it.c.a+')'))+'</div>'+
+      '</div>' };
+  }
+
+  else if(it.type==='ryan' || it.type==='ryanBonus'){
+    res = ryanCheck(it);
+  }
+
+  if(!res) return;
+  EX.answers[EX.i] = Object.assign({ got:res.got, max:res.max, self:!!res.self, type:it.type }, res.extra||{});
+  const fb = $('#fb');
+  fb.innerHTML = res.html;
+  lockCard();
+  showNext();
+  updateScoreLine();
+  saveRun();
+  window.scrollTo({ top: document.body.scrollHeight, behavior:'smooth' });
+}
+
+/* 윤서 카드 채점 — Spelling 0.5 / POS 0.5 / Definition 0.5 / Sentence 1 (Bonus는 전부 맞아야 +1) */
+function ryanCheck(it){
+  const isBonus = it.type==='ryanBonus';
+  const word = (($('#in_word')||{}).value||'');
+  const pos  = (($('#in_pos')||{}).value||'');
+  const def  = (($('#in_def')||{}).value||'');
+  const sent = (($('#in_sent')||{}).value||'');
+
+  const okWord = sameWord(word, it.w.word);
+  const okPos = !!pos && posOk(pos, it.w.pos);
+  const d = defAuto(it.w.def, def);
+  const c = sentenceCheck(it.w.word, sent);
+  const okSent = c.has && c.n>=5;
+  const sentVal = okSent ? (c.hasContext ? 1 : 0.5) : 0;
+
+  let got, rp;
+  if(isBonus){
+    const all = okWord && okPos && d.ok && okSent && c.hasContext;
+    got = all ? 1 : 0;
+    rp = { spell: okWord?1:0, pos: okPos?1:0, def: d.ok?1:0, sent: (okSent&&c.hasContext)?1:0 };
+  }else{
+    rp = { spell: okWord?0.5:0, pos: okPos?0.5:0, def: d.ok?0.5:0, sent: sentVal };
+    got = round1(rp.spell + rp.pos + rp.def + rp.sent);
+  }
+
+  const full = it.pts;
+  const pill = (ok, txt) => '<span class="pill '+(ok?'ok':'no')+'">'+txt+'</span>';
+
+  let rows = '';
+  if(isBonus){
+    rows =
+      '<div class="ansline">'+
+        pill(okWord,'Spelling '+(okWord?'✓':'✗'))+' '+
+        pill(okPos,'품사 '+(okPos?'✓':'✗'))+' '+
+        pill(d.ok,'뜻 '+(d.ok?'✓':'✗'))+' '+
+        pill(okSent&&c.hasContext,'예문 '+((okSent&&c.hasContext)?'✓':'✗'))+
+      '</div>'+
+      '<div class="model">정답: <b>'+esc(it.w.word)+'</b> ('+esc(it.w.pos)+')<br>'+esc(it.w.def)+'<br>'+esc(it.w.example)+'</div>'+
+      '<div style="margin-top:10px"><div style="font-size:12.5px;font-weight:800;margin-bottom:6px">내 채점 (눌러서 고치기)</div>'+
+      '<div class="chips">'+
+        '<button class="chip sm '+((Math.abs(got-1)<0.01)?'on':'')+'" data-act="selfGradeRyan" data-part="all" data-val="1">정답 +1</button>'+
+        '<button class="chip sm '+((got===0)?'on':'')+'" data-act="selfGradeRyan" data-part="all" data-val="0">오답 0</button>'+
+      '</div></div>';
+  }else{
+    const gradeRow = (part, label, opts) =>
+      '<div class="partrow" style="border-bottom:0;padding:6px 0 0"><span class="dt">'+label+' 채점</span><span class="chips" style="gap:5px">'+
+        opts.map(o=>'<button class="chip sm '+((Math.abs(rp[part]-o.v)<0.01)?'on':'')+'" data-act="selfGradeRyan" data-part="'+part+'" data-val="'+o.v+'">'+o.t+'</button>').join('')+
+      '</span></div>';
+    rows =
+      '<div class="partrow"><span class="nm">Spelling</span><span>'+pill(okWord, (okWord?'✓ +0.5':'✗ 0'))+'</span></div>'+
+      '<div class="partrow"><span class="nm">Part of Speech</span><span>'+pill(okPos, (okPos?'✓ +0.5':'✗ 0'))+'</span></div>'+
+      '<div class="partrow"><span class="nm">Definition</span><span>'+pill(d.ok, (d.ok?'✓ +0.5':'✗ 0'))+'</span></div>'+
+      '<div class="partrow"><span class="nm">Sentence</span><span>'+pill(sentVal>=1, (sentVal>=1?'✓ +1':(sentVal>0?'△ +0.5':'✗ 0')))+'</span></div>'+
+      '<div class="ansline" style="margin-top:8px">'+
+        '<span class="pill '+(c.has?'ok':'no')+'">단어 포함 '+(c.has?'✓':'✗')+'</span> '+
+        '<span class="pill '+(c.n>=5?'ok':'no')+'">'+c.n+'단어 '+(c.n>=5?'✓':'✗')+'</span> '+
+        '<span class="pill '+(c.hasContext?'ok':'mid')+'">문맥 단서 '+(c.hasContext?'✓':'보통')+'</span>'+
+      '</div>'+
+      '<div class="model">정답: <b>'+esc(it.w.word)+'</b> ('+esc(it.w.pos)+')<br>뜻: '+esc(it.w.def)+
+        (d.st && d.st.total? '<br><span style="font-size:12.5px">키워드: '+
+          d.st.hit.map(k=>'<span class="pill ok">'+esc(k)+'</span>').join(' ')+
+          (d.st.miss.length?' '+d.st.miss.map(k=>'<span class="pill no">'+esc(k)+'</span>').join(' '):'')+'</span>':'')+
+        '<br>모범 예문: '+esc(it.w.example)+'</div>'+
+      '<div style="margin-top:10px"><div style="font-size:12.5px;font-weight:800;margin-bottom:6px">내 채점 (눌러서 고치기)</div>'+
+        '<div style="display:flex;flex-direction:column;gap:2px">'+
+          gradeRow('def','Definition',[{v:0.5,t:'맞음 +0.5'},{v:0,t:'틀림 0'}])+
+          gradeRow('sent','Sentence',[{v:1,t:'완벽 +1'},{v:0.5,t:'부분 +0.5'},{v:0,t:'틀림 0'}])+
+        '</div>'+
+      '</div>';
+  }
+
+  const html = '<div class="fb '+(got>=full-0.001?'ok':'info')+'">'+
+    '<div id="ryanTotal"><b>'+(isBonus?'Bonus ':'Word '+it.wordNo+' · ')+fmtPts(got)+' / '+fmtPts(full)+'점</b></div>'+
+    rows +
+    '</div>';
+
+  return { got:got, max:full, self:true, html:html, extra:{ rp:rp } };
+}
+
+function selfGradeHTML(it, prev, suggest, max, allowPartial){
+  const cur = prev? prev.got : (suggest===null?0:suggest);
+  const opts = allowPartial ? [max, max/2, 0] : [max, 0];
+  return '<div style="margin-top:10px" data-selfgrade="'+EX.i+'">'+
+    '<div style="font-size:12.5px;font-weight:800;margin-bottom:6px">내 채점 (눌러서 고치기)</div>'+
+    '<div class="chips">'+opts.map(v=>
+      '<button class="chip sm '+(Math.abs(cur-v)<0.01?'on':'')+'" data-act="selfGrade" data-val="'+v+'">'+
+      (v===max?'정답 +'+fmtPts(v):(v===0?'오답 0':'부분 +'+fmtPts(v)))+'</button>').join('')+
+    '</div></div>';
+}
+function selfGradeRowHTML(kind, prev, cur, max, label){
+  const curv = prev && prev[kind]!==undefined ? prev[kind] : cur;
+  return '<div style="margin-top:8px"><div style="font-size:12.5px;font-weight:800;margin-bottom:5px">'+label+'</div>'+
+    '<div class="chips">'+
+      '<button class="chip sm '+(Math.abs(curv-max)<0.01?'on':'')+'" data-act="selfGradePart" data-kind="'+kind+'" data-val="'+max+'">맞음 +'+fmtPts(max)+'</button>'+
+      '<button class="chip sm '+(Math.abs(curv)<0.01?'on':'')+'" data-act="selfGradePart" data-kind="'+kind+'" data-val="0">틀림 0</button>'+
+    '</div></div>';
+}
+
+function lockCard(){
+  $$('#qcard input, #qcard textarea').forEach(el=>{ el.readOnly = true; });
+  $$('#qcard button.chip, #qcard .poschips button').forEach(el=>{ el.disabled = true; });
+  const cw = $('#checkWrap'); if(cw) cw.style.display = 'none';
+}
+function showNext(){
+  const nw = $('#nextWrap');
+  if(nw) nw.style.display = 'block';
+}
+
+function selfGrade(val){
+  const i = EX.i;
+  const a = EX.answers[i];
+  if(!a) return;
+  a.got = val;
+  EX.answers[i] = a;
+  const holder = $('[data-selfgrade="'+i+'"]');
+  if(holder){
+    $$('.chip', holder).forEach(c=>{
+      c.classList.toggle('on', Math.abs(parseFloat(c.dataset.val)-val)<0.01);
+    });
+  }
+  updateScoreLine();
+  saveRun();
+}
+function selfGradePart(kind, val){
+  const i = EX.i;
+  const it = EX.items[i];
+  const a = EX.answers[i];
+  if(!a) return;
+  a[kind] = val;
+  if(it.type==='part1'){
+    const word = sameWord((($('#in_word')||{}).value||''), it.w.word);
+    const pos = posOk((($('#in_pos')||{}).value||''), it.w.pos);
+    const defPart = a.part1def!==undefined? a.part1def : 0;
+    const sentPart = a.part1sent!==undefined? a.part1sent : 0;
+    a.got = (word?1.5:0)+(pos?1:0)+defPart+sentPart;
+  }
+  EX.answers[i] = a;
+  $$('[data-kind="'+kind+'"]').forEach(c=>{
+    c.classList.toggle('on', Math.abs(parseFloat(c.dataset.val)-val)<0.01);
+  });
+  updateScoreLine();
+  saveRun();
+}
+/* 윤서 카드 자가 채점 */
+function selfGradeRyan(part, val){
+  const i = EX.i;
+  const it = EX.items[i];
+  const a = EX.answers[i];
+  if(!a || !a.rp) return;
+  if(part==='all'){
+    a.got = val;
+  }else{
+    a.rp[part] = val;
+    a.got = round1((a.rp.spell||0)+(a.rp.pos||0)+(a.rp.def||0)+(a.rp.sent||0));
+  }
+  EX.answers[i] = a;
+  $$('#fb [data-part="'+part+'"]').forEach(c=>{
+    c.classList.toggle('on', Math.abs(parseFloat(c.dataset.val)-val)<0.01);
+  });
+  const t = $('#ryanTotal');
+  if(t){
+    const isBonus = it.type==='ryanBonus';
+    t.innerHTML = '<b>'+(isBonus?'Bonus ':'Word '+it.wordNo+' · ')+fmtPts(a.got)+' / '+fmtPts(it.pts)+'점</b>';
+  }
+  updateScoreLine();
+  saveRun();
+}
+function updateScoreLine(){
+  const el = $('#examScoreLine');
+  if(el) el.textContent = fmtPts(examGot())+' / '+fmtPts(displayMax())+'점';
+}
+
+function pickBonus(val){
+  const it = EX.items[EX.i];
+  if(!it || it.type!=='bonus' || EX.answers[EX.i]) return;
+  const ok = norm(val)===norm(it.b.a);
+  EX.answers[EX.i] = { got: ok?it.pts:0, max:it.pts, type:'bonus' };
+  $$('#qcard .chip').forEach(c=>{ c.disabled=true; });
+  $('#fb').innerHTML = '<div class="fb '+(ok?'ok':'no')+'>'+
+    (ok? '<b>정답!</b> +1 보너스 점수 🎉' : '<b>아쉬워요.</b> 정답은 <code>'+esc(it.b.a)+'</code>')+
+    '<div class="model">'+esc(it.b.tip||'')+'</div></div>';
+  showNext();
+  updateScoreLine();
+  saveRun();
+  window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
+}
+
+function examNext(){
+  if(EX.i+1 >= EX.items.length){ finishExam(); return; }
+  EX.i++;
+  DRAFT = blankDraft();
+  render();
+  saveRun();
+}
+
+function finishExam(){
+  const max = examMax();
+  const got = examGot();
+  const bonusMax = EX.items.filter(i=>isBonusItem(i)).reduce((a,b)=>a+b.pts,0);
+  const baseMax = round1(max - bonusMax);
+  const pct = Math.round(got/(baseMax||1)*100);
+  const when = new Date();
+  const rec = {
+    id: uid('res'),
+    at: when.getTime(),
+    profile: CUR,
+    whenShort: (when.getMonth()+1)+'/'+when.getDate()+' '+
+      String(when.getHours()).padStart(2,'0')+':'+String(when.getMinutes()).padStart(2,'0'),
+    setName: EX.setName,
+    total: round1(got),
+    max: round1(max),
+    baseMax: baseMax,
+    bonusMax: bonusMax,
+    pct: pct,
+    duration: Math.max(1, Math.round((Date.now()-EX.started)/60000)),
+    wrong: EX.items.map((it,idx)=>({it:it, a:EX.answers[idx]})).filter(x=>!x.a || x.a.got < x.it.pts - 0.001).length
+  };
+  results.unshift(rec);
+  saveResults();
+
+  /* 오답노트 저장 */
+  EX.items.forEach((it, idx)=>{
+    const a = EX.answers[idx];
+    if(!a || a.got >= it.pts - 0.001) return;
+    addWrong(it, a, 'exam');
+  });
+
+  S.lastResult = {rec:rec, items:EX.items, answers:EX.answers.slice()};
+  clearRun();
+  DRAFT = blankDraft();
+  route({name:'result'});
+}
+
+function addWrong(it, a, src){
+  let entry;
+  if(it.type==='bonus'){
+    entry = { key:'bonus|'+it.b.q, type:'bonus', w:null, prompt:it.b.q, expected:it.b.a,
+      extra:{opts:it.b.opts, tip:it.b.tip}, label:'보너스 문법' };
+  } else if(it.type==='ryan' || it.type==='ryanBonus'){
+    entry = { key:it.type+'|'+it.w.id, type:it.type, w:it.w, prompt:it.w.word, expected:it.w.word,
+      label:(it.type==='ryanBonus'?'윤서 Bonus 카드':'윤서 Word 카드') };
+  } else if(it.type==='conj'){
+    entry = { key:'conj|'+it.w.id, type:'conj', w:it.w, prompt:it.c.s, expected:it.c.a,
+      extra:{s:it.c.s, a:it.c.a}, label:'어형 변화' };
+  } else if(it.type==='part1'){
+    entry = { key:'part1|'+it.w.id, type:'part2', w:it.w, prompt:it.w.def, expected:it.w.word, label:'단어+품사' };
+  } else {
+    entry = { key:(it.type==='part2'?'part2':it.type)+'|'+it.w.id, type:(it.type==='part2'?'part2':it.type),
+      w:it.w, prompt:it.w.word, expected:(it.type==='definition'? it.w.def : it.w.word),
+      label:(it.type==='spelling'?'스펠링':(it.type==='definition'?'영영 뜻':(it.type==='sentence'?'예문':'단어+품사'))) };
+  }
+  const found = wrongbook.find(e=>e.key===entry.key);
+  if(found){ found.count = (found.count||1)+1; found.lastAt = Date.now(); }
+  else { entry.count = 1; entry.lastAt = Date.now(); entry.from = src||'exam'; wrongbook.unshift(entry); }
+  saveWrong();
+}
+
+/* ------------------------------ 결과 ------------------------------ */
+function viewResult(){
+  const R = S.lastResult;
+  if(!R) return viewExamSetup();
+  const rec = R.rec;
+  const baseMax = rec.baseMax || round1(rec.max - (rec.bonusMax||0));
+  const bonusPart = round1(rec.total - Math.min(baseMax, rec.total));
+  const wrongs = R.items.map((it,idx)=>({it:it, a:R.answers[idx]})).filter(x=>!x.a || x.a.got < x.it.pts-0.001);
+  const stars = rec.pct>=100?'🏆':(rec.pct>=90?'🌟':(rec.pct>=80?'💙':'🌱'));
+  const msg = rec.pct>=100?'완벽해요! 최고!'  :(rec.pct>=90?'아주 잘했어요!':(rec.pct>=80?'좋아요, 조금만 더!':'괜찮아요. 오답만 다시 보면 돼요.'));
+  const isRyan = prof().examKind==='ryan';
+
+  const detail = R.items.map((it,idx)=>{
+    const a = R.answers[idx];
+    const ok = a && a.got >= it.pts-0.001;
+    const part = a && a.got>0 ? (ok?'ok':'mid') : 'no';
+    const name = ({spelling:'앞면 · 스펠링', definition:'앞면 · 영영 뜻', sentence:'앞면 · 예문',
+      part1:'뒷면 · Word Bank', part2:'뒷면 · 단어+품사', conj:'뒷면 · 어형 변화', bonus:'보너스 · 문법',
+      ryan:'Word 카드 · 4칸', ryanBonus:'Bonus 카드 · 4칸'})[it.type] || '문항';
+    const q = it.type==='bonus' ? it.b.q
+      : (it.type==='ryan' ? 'Word '+it.wordNo+' · '+it.w.word
+      : (it.type==='ryanBonus' ? 'Bonus · '+it.w.word
+      : (it.w? it.w.word : '')));
+    return '<div class="wrow" style="align-items:flex-start">'+
+      '<span class="pill '+part+'" style="margin-top:2px">'+fmtPts(a?a.got:0)+'/'+fmtPts(it.pts)+'</span>'+
+      '<div class="main"><div class="w" style="font-size:14px">'+esc(q)+'</div>'+
+      '<div class="d" style="white-space:normal">'+esc(name)+'</div></div>'+
+      '</div>';
+  }).join('');
+
+  const wrongList = wrongs.length? wrongs.map(x=>{
+    const it = x.it;
+    const correct = it.type==='bonus'? it.b.a : (it.type==='definition'? it.w.def : (it.type==='conj'? it.c.a : it.w.word));
+    const label = it.type==='bonus'? it.b.q : it.w.word;
+    return '<div class="wrow"><div class="main"><div class="w" style="font-size:14.5px">'+esc(label)+'</div>'+
+      '<div class="d" style="white-space:normal;color:#0b7a51">정답: '+esc(correct)+'</div></div></div>';
+  }).join('') : '<div class="empty"><span class="ico">🎉</span>틀린 문제가 없어요!</div>';
+
+  const footnote = isRyan
+    ? 'Spelling 0.5 · Part of Speech 0.5 · Definition 0.5 · Sentence 1 · Bonus 1 (최대 21/20 = 105%)'
+    : '트윈클 환산표: 1점 = 5% · 0.5점 = 3% (최대 23/20 = 115%)';
+
+  return ''+
+  '<div class="score-hero">'+
+    '<div style="font-size:30px">'+stars+'</div>'+
+    '<div class="big">'+fmtPts(rec.total)+' <span style="font-size:22px;opacity:.8">/ '+fmtPts(baseMax)+'</span></div>'+
+    '<div class="pct">'+rec.pct+'%'+(rec.bonusMax?' · 보너스 최대 +'+fmtPts(rec.bonusMax):'')+'</div>'+
+    '<div class="cap">'+esc(rec.setName||'')+' · '+esc(msg)+'</div>'+
+  '</div>'+
+
+  '<div class="statrow">'+
+    '<div class="stat"><b>'+R.items.length+'</b><span>문항</span></div>'+
+    '<div class="stat"><b style="color:#0b7a51">'+(R.items.length-wrongs.length)+'</b><span>맞음</span></div>'+
+    '<div class="stat"><b style="color:#b32025">'+wrongs.length+'</b><span>틀림</span></div>'+
+  '</div>'+
+
+  (wrongs.length? '<div class="card"><div style="font-weight:900;margin-bottom:8px">틀린 문제 ('+wrongs.length+')</div>'+wrongList+'</div>' : '')+
+
+  '<div class="card"><div style="font-weight:900;margin-bottom:6px">문항별 점수</div>'+detail+'</div>'+
+
+  '<div class="card tight" style="display:flex;gap:8px;flex-wrap:wrap">'+
+    (wrongs.length? '<button class="btn primary small" style="flex:1;min-width:140px" data-act="redoWrongNow">오답만 다시 풀기</button>':'')+
+    '<button class="btn primary small" style="flex:1;min-width:120px" data-act="startExam">한 번 더</button>'+
+    '<button class="btn small" style="flex:1;min-width:120px" data-act="tab" data-tab="home">홈으로</button>'+
+  '</div>'+
+  '<div class="sub" style="text-align:center;margin:4px 0 18px">'+
+    (rec.bonusMax? '보너스 '+fmtPts(bonusPart)+'점 포함 · ' : '')+ footnote +'</div>';
+}
+
+function clearResults(){
+  openModal('<h3>시험 기록 지우기</h3><p class="desc">'+esc(prof().name)+' 님의 최근 시험 기록을 모두 지웁니다. 오답노트는 그대로 남아요.</p>'+
+    '<div style="display:flex;gap:8px"><button class="btn block" data-act="closeModal">취소</button>'+
+    '<button class="btn primary block" data-act="doClearResults">지우기</button></div>');
+}
+/* ------------------------------ 집중 연습 ------------------------------ */
+const PR = {mode:'spelling', items:[], i:0, ok:0, bad:0, locked:false, rate:1};
+
+function posField(){
+  if(prof().examKind==='ryan'){
+    return '<input type="text" id="in_pos" placeholder="n. / v. / adj. / adv." autocomplete="off" autocapitalize="none" spellcheck="false">'+posChipsRyan();
+  }
+  return posChips()+posHidden();
+}
+
+function viewPracticeSetup(){
+  const pool = allSetsWords(S.sel);
+  const setsHtml = db.sets.map(s=>{
+    const on = S.sel.indexOf(s.id)>=0;
+    return '<button class="chip '+(on?'on':'')+'" data-act="toggleSet" data-id="'+s.id+'">'+esc(s.name)+(on?' ✓':'')+'</button>';
+  }).join('');
+  const modes = [
+    {id:'spelling', ico:'🔊', t:'스펠링 받아쓰기', d:'발음만 듣고 철자를 빠르게'},
+    {id:'wordclass', ico:'🧩', t:'품사 · 빈칸 변형', d:'뜻→단어·품사, 어형 변화'}
+  ];
+  return ''+
+  '<h1 class="headline">집중 연습 🎯</h1>'+
+  '<p class="sub" style="margin-bottom:14px">틀린 부분만 골라서 빠르게 반복하세요.</p>'+
+  '<div class="tiles" style="margin-bottom:14px">'+
+    modes.map(m=>'<button class="tile" data-act="setPrMode" data-val="'+m.id+'" style="'+(S.prMode===m.id?'border-color:#8ec0f3;background:var(--blue-l)':'')+'">'+
+      '<span class="ico">'+m.ico+'</span><b>'+m.t+'</b><span>'+m.d+'</span>'+
+      (S.prMode===m.id?'<span style="color:var(--blue);font-weight:800">선택됨 ✓</span>':'')+
+    '</button>').join('')+
+  '</div>'+
+  '<div class="card">'+
+    '<div class="field"><span class="lab">단어 세트</span><div class="chips">'+setsHtml+'</div></div>'+
+    '<div class="field"><span class="lab">문제 수</span><div class="chips">'+
+      [10,20,999].map(n=>'<button class="chip '+(S.prCount===n?'on':'')+'" data-act="setPrCount" data-val="'+n+'">'+(n===999?'전체':n+'문제')+'</button>').join('')+
+    '</div></div>'+
+    '<div class="field"><span class="lab">발음 속도</span><div class="chips">'+
+      '<button class="chip '+(prefs.rate===1?'on':'')+'" data-act="setRate" data-val="1">1.0x</button>'+
+      '<button class="chip '+(prefs.rate===0.8?'on':'')+'" data-act="setRate" data-val="0.8">0.8x</button>'+
+    '</div></div>'+
+    '<button class="btn primary block" data-act="startPractice" '+(pool.length?'':'disabled')+'>연습 시작</button>'+
+    '<div class="sub" style="text-align:center;margin-top:9px">'+pool.length+'개 단어에서 출제됩니다.</div>'+
+  '</div>';
+}
+
+function startPractice(){
+  const pool = allSetsWords(S.sel);
+  if(!pool.length){ toast('단어 세트를 먼저 선택해 주세요.'); return; }
+  PR.mode = S.prMode;
+  PR.rate = prefs.rate;
+  const words = shuffle(pool);
+  let items = [];
+  if(PR.mode==='spelling'){
+    items = words.map(w=>({kind:'spelling', w:w}));
+  } else {
+    words.forEach(w=>{
+      items.push({kind:'def', w:w});
+      items.push({kind:'conj', w:w, c:pick(conjItemsFor(w))});
+    });
+    items = shuffle(items);
+  }
+  const n = (S.prCount===999)? items.length : Math.min(S.prCount, items.length);
+  PR.items = items.slice(0,n);
+  PR.i = 0; PR.ok = 0; PR.bad = 0; PR.locked = false;
+  DRAFT = blankDraft();
+  S.route = {name:'practiceRun'};
+  window.scrollTo(0,0);
+  render();
+  saveRun();
+}
+
+function viewPracticeRun(){
+  const it = PR.items[PR.i];
+  if(!it) return viewPracticeDone();
+  const pct = Math.round(PR.i/PR.items.length*100);
+  const title = PR.mode==='spelling'?'스펠링 받아쓰기':'품사 · 빈칸 변형';
+  const head = '<div class="card tight" style="position:sticky;top:var(--topH);z-index:20;background:rgba(255,255,255,.97)">'+
+    '<div class="qhead"><span class="num">'+(PR.i+1)+' / '+PR.items.length+'</span><span>'+title+'</span>'+
+    '<span style="margin-left:auto;color:var(--blue-d);font-weight:900">✓ '+PR.ok+' · ✗ '+PR.bad+'</span></div>'+
+    '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="row" style="margin-top:9px;justify-content:flex-end"><button class="btn tiny ghost" data-act="prExit">그만두기</button></div>'+
+  '</div>';
+
+  let inner = '';
+  if(it.kind==='spelling'){
+    inner = '<h2 class="qtitle">듣고 철자를 쓰세요</h2><p class="qdesc">'+esc(it.w.ko||'')+'</p>'+
+      audioBlock(it.w)+
+      '<input type="text" id="in_word" placeholder="영어 철자" autocomplete="off" autocapitalize="none" spellcheck="false">'+
+      '<div class="live" id="live"></div>';
+  } else if(it.kind==='def'){
+    inner = '<h2 class="qtitle">뜻에 맞는 단어와 품사를 쓰세요</h2><p class="qdesc">단어 + 품사</p>'+
+      '<div class="clue"><div class="emoji">📖</div><div class="txt">'+esc(it.w.def)+'</div></div>'+
+      '<div class="field"><span class="lab">Word</span><input type="text" id="in_word" placeholder="영어 단어" autocomplete="off" autocapitalize="none" spellcheck="false"></div>'+
+      '<div class="field"><span class="lab">Part of Speech</span>'+posField()+'</div>';
+  } else {
+    inner = '<h2 class="qtitle">빈칸에 알맞은 형태로 바꿔 쓰세요</h2><p class="qdesc">-s / -ed / -ing 변화에 주의</p>'+
+      '<div class="clue"><div class="emoji">✏️</div><div class="txt" style="font-size:16px;line-height:1.6">'+esc(it.c.s).replace('____','<em>______</em>')+'</div></div>'+
+      '<input type="text" id="in_word" placeholder="바뀐 형태" autocomplete="off" autocapitalize="none" spellcheck="false">'+
+      '<div class="live" id="live"></div>';
+  }
+
+  return head+'<div class="qcard" id="qcard">'+inner+'</div>'+
+    '<div id="checkWrap" style="margin-bottom:14px"><button class="btn primary block" data-act="prCheck">확인하기</button></div>'+
+    '<div id="fb"></div>'+
+    '<div id="nextWrap" style="display:none;margin-bottom:18px"><button class="btn primary block" data-act="prNext">'+
+    (PR.i+1>=PR.items.length?'연습 결과 보기 →':'다음 →')+'</button></div>';
+}
+
+function afterPracticeCard(){
+  const it = PR.items[PR.i];
+  if(!it) return;
+  PR.locked = false;
+  const inp = $('#in_word');
+  if(inp){
+    try{ inp.focus({preventScroll:true}); }catch(e){}
+    inp.addEventListener('input', function(){
+      const live = $('#live'); if(!live) return;
+      if(it.kind==='spelling'){
+        const v=normLoose(inp.value), t=normLoose(it.w.word);
+        if(!v){ live.className='live'; live.textContent=''; }
+        else if(v===t){ live.className='live ok'; live.textContent='✓ 맞아요!'; }
+        else if(v.length>=t.length){ live.className='live no'; live.textContent='✗ 다시 확인!'; }
+        else { live.className='live'; live.textContent=''; }
+      }
+    });
+    inp.addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.isComposing){ e.preventDefault(); practiceCheck(); } });
+  }
+  bindDraftSaving();
+  applyDraft();
+  if(it.kind==='spelling'){ setTimeout(()=>{ if(Speech.ok) Speech.say(it.w.word, PR.rate); }, 200); }
+}
+
+function practiceCheck(){
+  const it = PR.items[PR.i];
+  if(!it || PR.locked) return;
+  const fb = $('#fb');
+  let ok = false, html = '';
+
+  if(it.kind==='spelling'){
+    const v = (($('#in_word')||{}).value||'');
+    ok = sameWord(v, it.w.word);
+    html = '<div class="fb '+(ok?'ok':'no')+'">'+(ok?'<b>정답!</b> <code>'+esc(it.w.word)+'</code>': '<b>정답은</b> <code>'+esc(it.w.word)+'</code>')+
+      '<div class="model">'+esc(it.w.ko||'')+' · '+esc(it.w.def)+'</div></div>';
+  } else if(it.kind==='def'){
+    const w = (($('#in_word')||{}).value||'');
+    const p = (($('#in_pos')||{}).value||'');
+    const okW = sameWord(w, it.w.word);
+    const okP = posOk(p, it.w.pos);
+    ok = okW && okP;
+    html = '<div class="fb '+(ok?'ok':'no')+'">'+
+      '<div class="ansline"><span class="pill '+(okW?'ok':'no')+'">단어 '+(okW?'✓':'✗')+'</span> '+
+      '<span class="pill '+(okP?'ok':'no')+'">품사 '+(okP?'✓':'✗')+'</span></div>'+
+      '<div class="model"><b>'+esc(it.w.word)+'</b> ('+esc(it.w.pos)+')<br>'+esc(it.w.def)+'</div></div>';
+  } else {
+    const v = (($('#in_word')||{}).value||'');
+    const answers = String(it.c.a).split('/').map(s=>s.trim());
+    ok = answers.some(a=>normLoose(a)===normLoose(v));
+    html = '<div class="fb '+(ok?'ok':'no')+'">'+(ok?'<b>정답!</b>':'<b>정답은</b> <code>'+esc(it.c.a)+'</code>')+
+      '<div class="model">'+(ok ? '잘했어요!' : '내 답: '+esc(v||'(비어 있음)'))+'</div></div>';
+  }
+
+  PR.locked = true;
+  if(ok) PR.ok++; else PR.bad++;
+  if(!ok) recordPracticeWrong(it);
+  fb.innerHTML = html;
+  $$('#qcard input, #qcard textarea').forEach(el=>el.readOnly=true);
+  $$('#qcard button.chip, #qcard .poschips button').forEach(el=>el.disabled=true);
+  const cw = $('#checkWrap'); if(cw) cw.style.display='none';
+  const nw = $('#nextWrap'); if(nw) nw.style.display='block';
+  updatePrHead();
+  saveRun();
+  window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
+}
+
+function updatePrHead(){
+  const el = $$('.qhead span').pop();
+  if(el) el.textContent = '✓ '+PR.ok+' · ✗ '+PR.bad;
+}
+
+function recordPracticeWrong(it){
+  if(it.kind==='spelling'){
+    pushWrong({key:'spelling|'+it.w.id, type:'spelling', w:it.w, prompt:it.w.word, expected:it.w.word, label:'스펠링'}, 'practice');
+  } else if(it.kind==='def'){
+    pushWrong({key:'part2|'+it.w.id, type:'part2', w:it.w, prompt:it.w.def, expected:it.w.word, label:'단어+품사'}, 'practice');
+  } else {
+    pushWrong({key:'conj|'+it.w.id, type:'conj', w:it.w, prompt:it.c.s, expected:it.c.a, extra:{s:it.c.s,a:it.c.a}, label:'어형 변화'}, 'practice');
+  }
+}
+
+function pushWrong(entry, src){
+  const found = wrongbook.find(e=>e.key===entry.key);
+  if(found){ found.count=(found.count||1)+1; found.lastAt = Date.now(); }
+  else { entry.count = 1; entry.lastAt = Date.now(); entry.from = src||'exam'; wrongbook.unshift(entry); }
+  saveWrong();
+}
+
+function prNext(){
+  if(PR.i+1 >= PR.items.length){ clearRun(); DRAFT = blankDraft(); route({name:'practiceDone'}); return; }
+  PR.i++;
+  PR.locked = false;
+  DRAFT = blankDraft();
+  render();
+  saveRun();
+}
+
+function viewPracticeDone(){
+  const total = PR.ok + PR.bad;
+  const pct = total? Math.round(PR.ok/total*100) : 0;
+  return ''+
+  '<div class="score-hero">'+
+    '<div style="font-size:30px">'+(pct>=90?'🌟':(pct>=70?'💙':'🌱'))+'</div>'+
+    '<div class="big">'+pct+'%</div>'+
+    '<div class="pct">'+PR.ok+' / '+total+' 정답</div>'+
+    '<div class="cap">'+(PR.mode==='spelling'?'스펠링 받아쓰기':'품사 · 빈칸 변형')+'</div>'+
+  '</div>'+
+  '<div class="card tight" style="display:flex;gap:8px;flex-wrap:wrap">'+
+    '<button class="btn primary small" style="flex:1;min-width:130px" data-act="startPractice">한 번 더</button>'+
+    '<button class="btn small" style="flex:1;min-width:130px" data-act="tab" data-tab="wrong">오답노트 보기</button>'+
+    '<button class="btn small" style="flex:1;min-width:130px" data-act="tab" data-tab="home">홈으로</button>'+
+  '</div>';
+}
+
+/* ------------------------------ 오답노트 ------------------------------ */
+function viewWrong(){
+  if(!wrongbook.length){
+    return '<h1 class="headline">오답노트 📕</h1>'+
+      '<p class="sub" style="margin-bottom:14px">'+esc(prof().name)+' 님의 틀린 문제가 자동으로 모여요.</p>'+
+      '<div class="card"><div class="empty"><span class="ico">🌱</span>아직 틀린 문제가 없어요.<br>모의고사나 집중 연습을 해 보세요.</div></div>'+
+      '<button class="btn primary block" data-act="tab" data-tab="exam">모의고사 보러 가기</button>';
+  }
+  const rows = wrongbook.map(e=>{
+    const name = e.w? e.w.word : (e.prompt||'').slice(0,40);
+    const pos = e.w? (e.w.pos||'') : '문법';
+    return '<div class="wrow">'+
+      '<div class="main">'+
+        '<div class="w">'+esc(name)+'<span class="pos">'+esc(pos)+'</span></div>'+
+        '<div class="d">'+esc(e.label||e.type)+' · '+esc(e.expected).slice(0,60)+(e.count>1?' · '+e.count+'회':'')+'</div>'+
+      '</div>'+
+      '<div class="acts"><button class="btn tiny ghost" data-act="delWrong" data-key="'+esc(e.key)+'">✓ 이해함</button></div>'+
+    '</div>';
+  }).join('');
+
+  return '<h1 class="headline">오답노트 📕</h1>'+
+    '<p class="sub" style="margin-bottom:14px">'+esc(prof().name)+' · 틀린 문제 '+wrongbook.length+'개 · 다시 풀고 <b>이해함</b>을 눌러 지우세요.</p>'+
+    '<button class="btn primary block" data-act="redoWrong" style="margin-bottom:14px">오답 '+wrongbook.length+'개 다시 풀기</button>'+
+    '<div class="card">'+rows+'</div>'+
+    '<div style="text-align:center;margin-top:6px"><button class="btn tiny ghost" data-act="clearWrong">오답노트 비우기</button></div>';
+}
+
+function itemsFromWrong(entries){
+  const out = [];
+  entries.forEach(e=>{
+    if(e.type==='bonus'){ out.push({type:'bonus', b:{q:e.prompt,a:e.expected,opts:(e.extra&&e.extra.opts)||[e.expected],tip:(e.extra&&e.extra.tip)||''}, pts:1}); return; }
+    if(!e.w) return;
+    if(e.type==='ryan'){ out.push({type:'ryan', w:e.w, pts:2.5, wordNo:out.length+1}); return; }
+    if(e.type==='ryanBonus'){ out.push({type:'ryanBonus', w:e.w, pts:1, wordNo:out.length+1}); return; }
+    if(e.type==='conj'){ out.push({type:'conj', w:e.w, c:(e.extra||{s:e.prompt,a:e.expected}), pts:1}); return; }
+    if(e.type==='part2'){ out.push({type:'part2', w:e.w, pts:1}); return; }
+    if(e.type==='spelling'){ out.push({type:'spelling', w:e.w, pts:0.5}); return; }
+    if(e.type==='definition'){ out.push({type:'definition', w:e.w, pts:0.5}); return; }
+    if(e.type==='sentence'){ out.push({type:'sentence', w:e.w, pts:1}); return; }
+  });
+  return out;
+}
+
+function redoWrong(){
+  const items = itemsFromWrong(wrongbook.slice(0,40));
+  if(!items.length){ toast('다시 풀 문제가 없어요.'); return; }
+  EX.items = items;
+  EX.i = 0;
+  EX.answers = new Array(items.length).fill(null);
+  EX.started = Date.now();
+  EX.setName = '오답 다시 풀기';
+  EX.rate = prefs.rate;
+  route({name:'examRun'});
+}
+
+function redoWrongNow(){
+  const R = S.lastResult;
+  if(!R) return;
+  const items = [];
+  R.items.forEach((it,idx)=>{
+    const a = R.answers[idx];
+    if(!a || a.got >= it.pts-0.001) return;
+    items.push(it);
+  });
+  if(!items.length){ toast('틀린 문제가 없어요!'); return; }
+  EX.items = items;
+  EX.i = 0;
+  EX.answers = new Array(items.length).fill(null);
+  EX.started = Date.now();
+  EX.setName = '오답 다시 풀기';
+  EX.rate = prefs.rate;
+  route({name:'examRun'});
+}
+
+/* ------------------------------ 단어장 관리 ------------------------------ */
+function viewManage(){
+  const rows = db.sets.map((s,i)=>{
+    const sel = S.sel.indexOf(s.id)>=0;
+    return '<div class="card" style="margin-bottom:11px">'+
+      '<div style="display:flex;align-items:flex-start;gap:10px">'+
+        '<div style="font-size:26px;line-height:1.1">'+SET_EMOJI[i%SET_EMOJI.length]+'</div>'+
+        '<div style="flex:1;min-width:0">'+
+          '<div style="font-weight:900;font-size:15.5px;line-height:1.35">'+esc(s.name)+'</div>'+
+          '<div class="sub" style="margin-top:3px">'+esc(s.note||'')+(s.note?' · ':'')+'<b>단어 '+s.words.length+'개</b></div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="chips" style="margin-top:11px">'+
+        '<button class="chip sm '+(sel?'on':'')+'" data-act="toggleSet" data-id="'+s.id+'">'+(sel?'시험 선택됨 ✓':'시험에 넣기')+'</button>'+
+        '<button class="chip sm" data-act="openSet" data-id="'+s.id+'">단어 보기</button>'+
+        '<button class="chip sm" data-act="renameSet" data-id="'+s.id+'">이름 변경</button>'+
+        '<button class="chip sm" data-act="delSet" data-id="'+s.id+'">삭제</button>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+
+  return '<h1 class="headline">단어장 관리 📚</h1>'+
+    '<p class="sub" style="margin-bottom:14px">'+esc(prof().emoji+' '+prof().name)+' 님 단어장입니다. 매주 새 단어를 추가하고, 백업해 두세요. (이 기기에 자동 저장)</p>'+
+    '<div class="grid2" style="margin-bottom:14px">'+
+      '<button class="btn primary" data-act="addSet">＋ 새 주차 만들기</button>'+
+      '<button class="btn" data-act="openSettings">⚙️ 설정 · 백업</button>'+
+    '</div>'+
+    rows+
+    '<div class="grid2" style="margin-bottom:18px">'+
+      '<button class="btn small" data-act="exportJSON">JSON 내보내기</button>'+
+      '<button class="btn small" data-act="importJSON">JSON 가져오기</button>'+
+    '</div>'+
+    '<div class="fold"><b>일괄 등록 형식</b><br>한 줄에 한 단어씩, <kbd>|</kbd> 로 구분해 붙여넣으면 돼요.<br>'+
+    '<code style="font-size:12px">word | Noun | 영영뜻 | 예문 | 한국어뜻(선택) | 문제문장 => 정답(선택)</code><br>'+
+    '품사는 Noun / Verb / Adjective / Adverb / Phrasal Verb / Phrase 중 하나로 적어 주세요.</div>';
+}
+
+function viewSet(id){
+  const s = getSet(id);
+  if(!s) return viewManage();
+  const rows = s.words.map(w=>
+    '<div class="wrow">'+
+      '<div class="main">'+
+        '<div class="w">'+esc(w.word)+'<span class="pos">'+esc(w.pos||'')+'</span>'+(w.bonus?'<span class="pos" style="background:#fff2d6;color:#8a5a00">BONUS</span>':'')+'</div>'+
+        '<div class="d">'+esc(w.def)+'</div>'+
+      '</div>'+
+      '<div class="acts">'+
+        '<button class="btn tiny ghost" data-act="editWord" data-set="'+s.id+'" data-id="'+w.id+'">편집</button>'+
+        '<button class="btn tiny ghost" data-act="delWord" data-set="'+s.id+'" data-id="'+w.id+'">삭제</button>'+
+      '</div>'+
+    '</div>').join('') || '<div class="empty"><span class="ico">📝</span>아직 단어가 없어요.</div>';
+
+  return '<button class="btn tiny ghost" data-act="tab" data-tab="manage" style="margin-bottom:12px">← 단어장</button>'+
+    '<h1 class="headline">'+esc(s.name)+'</h1>'+
+    '<p class="sub" style="margin-bottom:14px">'+esc(s.note||'')+(s.note?' · ':'')+'단어 '+s.words.length+'개</p>'+
+    '<div class="grid2" style="margin-bottom:14px">'+
+      '<button class="btn primary" data-act="addWord" data-set="'+s.id+'">＋ 단어 추가</button>'+
+      '<button class="btn" data-act="openBulk" data-set="'+s.id+'">📋 일괄 등록</button>'+
+    '</div>'+
+    '<div class="card">'+rows+'</div>'+
+    '<div class="sub" style="text-align:center;margin-bottom:18px">단어를 누르면 편집할 수 있어요. 윤서 시험은 이 중 8단어 + 보너스 1단어로 출제됩니다.</div>';
+}
+
+/* ------------------------------ 단어 폼 ------------------------------ */
+let FORM = {setId:null, wordId:null};
+
+function wordFormModal(setId, wordId){
+  const s = getSet(setId);
+  if(!s) return;
+  const w = wordId? s.words.find(x=>x.id===wordId) : null;
+  FORM = {setId:setId, wordId:wordId||null};
+  const conj = (w && w.conj && w.conj[0])? w.conj[0] : {s:'', a:''};
+  const POS_OPTS = ['Noun','Verb','Adjective','Adverb','Phrasal Verb','Phrase'];
+  if(w && w.pos && POS_OPTS.indexOf(w.pos)<0) POS_OPTS.push(w.pos);
+  openModal(
+    '<h3>'+(w?'단어 편집':'단어 추가')+'</h3>'+
+    '<p class="desc">'+esc(s.name)+'</p>'+
+    '<div class="field"><span class="lab">단어 *</span><input type="text" id="f_word" value="'+esc(w?w.word:'')+'" placeholder="예: obliterate" autocomplete="off" autocapitalize="none" spellcheck="false"></div>'+
+    '<div class="grid2">'+
+      '<div class="field"><span class="lab">품사</span><select id="f_pos">'+
+        POS_OPTS.map(p=>'<option '+(w&&w.pos===p?'selected':'')+'>'+p+'</option>').join('')+
+      '</select></div>'+
+      '<div class="field"><span class="lab">이모지 (선택)</span><input type="text" id="f_emoji" value="'+esc(w?w.emoji:'')+'" placeholder="💥" maxlength="4"></div>'+
+    '</div>'+
+    '<div class="field"><span class="lab">한국어 뜻</span><input type="text" id="f_ko" value="'+esc(w?w.ko:'')+'" placeholder="완전히 파괴하다"></div>'+
+    '<div class="field"><span class="lab">영영 뜻 *</span><textarea id="f_def" placeholder="to destroy completely">'+esc(w?w.def:'')+'</textarea></div>'+
+    '<div class="field"><span class="lab">예문 *</span><textarea id="f_ex" placeholder="The huge wave obliterated the sandcastle.">'+esc(w?w.example:'')+'</textarea></div>'+
+    '<div class="field"><span class="lab">어형 변화 문제 (선택)</span>'+
+      '<input type="text" id="f_cs" value="'+esc(conj.s)+'" placeholder="The kids ____ (race) to the park." style="margin-bottom:8px">'+
+      '<input type="text" id="f_ca" value="'+esc(conj.a)+'" placeholder="정답: raced">'+
+      '<div class="sub" style="margin-top:6px">비워 두면 예문에서 자동으로 문제를 만들어요.</div>'+
+    '</div>'+
+    '<div class="field"><span class="lab">보너스 단어로 쓰기</span>'+
+      '<div class="chips">'+
+        '<button class="chip sm '+(w&&w.bonus?'on':'')+'" data-act="toggleWordBonus" data-val="1">Bonus</button>'+
+        '<button class="chip sm '+(!(w&&w.bonus)?'on':'')+'" data-act="toggleWordBonus" data-val="0">일반</button>'+
+      '</div>'+
+      '<input type="hidden" id="f_bonus" value="'+(w&&w.bonus?'1':'')+'">'+
+      '<div class="sub" style="margin-top:6px">Bonus로 지정하면 시험에서 보너스 문제로 나가고, Word 1~8에서는 빠집니다.</div>'+
+    '</div>'+
+    '<div style="display:flex;gap:8px;margin-top:6px">'+
+      '<button class="btn block" data-act="closeModal">취소</button>'+
+      '<button class="btn primary block" data-act="saveWord">저장</button>'+
+    '</div>'
+  );
+}
+
+function saveWord(){
+  const v = id => (($('#'+id)||{}).value||'').trim();
+  const word = v('f_word');
+  if(!word){ toast('단어를 입력해 주세요.'); return; }
+  const def = v('f_def');
+  if(!def){ toast('영영 뜻을 입력해 주세요.'); return; }
+  const s = getSet(FORM.setId);
+  if(!s) return;
+  const data = {
+    word: word,
+    pos: v('f_pos') || 'Noun',
+    ko: v('f_ko'),
+    emoji: v('f_emoji'),
+    def: def,
+    example: v('f_ex'),
+    conj: (v('f_cs') && v('f_ca')) ? [{s:v('f_cs'), a:v('f_ca')}] : [],
+    bonus: v('f_bonus')==='1'
+  };
+  if(FORM.wordId){
+    const w = s.words.find(x=>x.id===FORM.wordId);
+    if(w) Object.assign(w, data);
+  } else {
+    s.words.push(Object.assign({id:uid('w')}, data));
+  }
+  saveDB();
+  closeModal();
+  render();
+  toast('저장했어요.');
+}
+
+/* ------------------------------ 일괄 등록 ------------------------------ */
+function bulkModal(setId){
+  const s = getSet(setId);
+  if(!s) return;
+  FORM = {setId:setId, wordId:null};
+  openModal(
+    '<h3>일괄 등록</h3>'+
+    '<p class="desc">'+esc(s.name)+' · 한 줄에 한 단어씩 붙여넣으세요.</p>'+
+    '<div class="fold" style="margin-bottom:12px"><b>형식</b><br>'+
+      '단어 | 품사 | 영영뜻 | 예문 | 한국어뜻(선택) | 문제문장 => 정답(선택)<br>'+
+      '<span style="font-size:12px">품사는 Noun / Verb / Adjective / Adverb / Phrasal Verb / Phrase. 쉼표나 탭으로 구분해도 돼요.</span></div>'+
+    '<textarea id="f_bulk" style="min-height:180px;font-family:ui-monospace,Menlo,monospace;font-size:14px" placeholder="vanish | Verb | to disappear quickly | The man just vanished! | 사라지다&#10;vouch for | Phrasal Verb | to say that something is true | I can vouch for his honesty. | 보증하다"></textarea>'+
+    '<div style="display:flex;gap:8px;margin-top:12px">'+
+      '<button class="btn block" data-act="closeModal">취소</button>'+
+      '<button class="btn primary block" data-act="doBulk">등록</button>'+
+    '</div>'
+  );
+}
+
+function doBulk(){
+  const raw = (($('#f_bulk')||{}).value||'');
+  const s = getSet(FORM.setId);
+  if(!s) return;
+  const lines = raw.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  let added = 0;
+  const POS_OK = {noun:'Noun', verb:'Verb', adjective:'Adjective', adverb:'Adverb', phrase:'Phrase', phrasalverb:'Phrasal Verb', phrasal:'Phrasal Verb'};
+  lines.forEach(line=>{
+    if(/^(단어|word)\s*\|/i.test(line)) return;
+    let parts;
+    if(line.indexOf('|')>=0) parts = line.split('|');
+    else if(line.indexOf('\t')>=0) parts = line.split('\t');
+    else parts = [line];
+    parts = parts.map(p=>p.trim());
+    const word = parts[0];
+    if(!word) return;
+    let pos = 'Noun', def = '', ex = '', ko = '', conjS = '', conjA = '';
+    if(parts.length===2){ def = parts[1]; }
+    else {
+      pos = parts[1] || 'Noun';
+      def = parts[2] || '';
+      ex = parts[3] || '';
+      ko = parts[4] || '';
+      const cj = parts[5] || '';
+      if(cj){
+        const m = cj.split('=>');
+        conjS = (m[0]||'').trim();
+        conjA = (m[1]||'').trim();
+      }
+    }
+    const posKey2 = String(pos).toLowerCase().replace(/[^a-z]/g,'');
+    pos = POS_OK[posKey2] || (pos.charAt(0).toUpperCase()+pos.slice(1).toLowerCase());
+    s.words.push({
+      id: uid('w'), word: word, pos: pos, def: def, example: ex, ko: ko, emoji:'',
+      conj: (conjS && conjA) ? [{s:conjS, a:conjA}] : [], bonus:false
+    });
+    added++;
+  });
+  saveDB();
+  closeModal();
+  render();
+  toast(added+'개 단어를 등록했어요.');
+}
+
+/* ------------------------------ 세트 CRUD / 백업 ------------------------------ */
+let pendingConfirm = null;
+function confirmModal(title, desc, okLabel, fn, danger){
+  pendingConfirm = fn;
+  openModal('<h3>'+esc(title)+'</h3><p class="desc">'+esc(desc)+'</p>'+
+    '<div style="display:flex;gap:8px">'+
+    '<button class="btn block" data-act="closeModal">취소</button>'+
+    '<button class="btn '+(danger?'pink':'primary')+' block" data-act="confirmYes">'+esc(okLabel)+'</button>'+
+    '</div>');
+}
+
+function addSetModal(){
+  openModal('<h3>새 주차 만들기</h3><p class="desc">예: Vocabulary S4W10</p>'+
+    '<div class="field"><span class="lab">세트 이름</span><input type="text" id="f_setname" placeholder="Vocabulary S4W10"></div>'+
+    '<div class="field"><span class="lab">설명 (선택)</span><input type="text" id="f_setnote" placeholder="Unit 6 · 10단어"></div>'+
+    '<div style="display:flex;gap:8px"><button class="btn block" data-act="closeModal">취소</button>'+
+    '<button class="btn primary block" data-act="doAddSet">만들기</button></div>');
+}
+
+function exportJSON(){
+  const payload = {app:'twinkle-vocab', version:2, profile:CUR, exportedAt:new Date().toISOString(), sets:db.sets};
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'twinkle_vocab_'+CUR+'_'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  toast('JSON 파일로 내보냈어요.');
+}
+
+function importJSON(){
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.accept = '.json,application/json';
+  inp.onchange = function(){
+    const f = inp.files && inp.files[0];
+    if(!f) return;
+    const reader = new FileReader();
+    reader.onload = function(){
+      try{
+        const data = JSON.parse(String(reader.result));
+        const sets = Array.isArray(data)? data : data.sets;
+        if(!Array.isArray(sets) || !sets.length) throw new Error('no sets');
+        sets.forEach(s=>{
+          if(!s.id) s.id = uid('set');
+          s.words = (s.words||[]).map(w=>({ id:w.id||uid('w'), word:w.word||'', pos:w.pos||'Noun', def:w.def||'', example:w.example||'', ko:w.ko||'', emoji:w.emoji||'', conj:Array.isArray(w.conj)?w.conj:[], bonus:!!w.bonus }));
+        });
+        confirmModal('가져오기', prof().name+' 님의 현재 단어장을 가져온 파일로 바꿉니다. (지금 단어장은 사라져요)', '바꾸기', function(){
+          db = {v:1, sets:sets};
+          S.sel = [sets[0].id];
+          saveDB(); render(); toast('가져왔어요.');
+        }, true);
+      }catch(e){ toast('JSON 파일을 읽을 수 없어요.'); }
+    };
+    reader.readAsText(f);
+  };
+  inp.click();
+}
+
+/* ------------------------------ 프로필 전환 ------------------------------ */
+function switchProfile(id){
+  if(!PROFILES[id] || id===CUR) return;
+  CUR = id;
+  writeProfileId(id);
+  loadState();
+  S.sel = (prefs.lastSet && getSet(prefs.lastSet)) ? [prefs.lastSet] : [db.sets[0].id];
+  S.lastResult = null;
+  S.route = {name:'home'};
+  EX.items = []; EX.answers = []; EX.i = 0;
+  PR.items = []; PR.i = 0; PR.ok = 0; PR.bad = 0;
+  closeModal();
+  render();
+  window.scrollTo(0,0);
+  const p = PROFILES[id];
+  toast(p.emoji+' '+p.name+' ('+p.en+') 모드 · 단어장·기록이 따로 저장됩니다.');
+}
+
+/* ------------------------------ 설정 ------------------------------ */
+function settingsModal(){
+  const p = prof();
+  openModal('<h3>설정 ⚙️</h3><p class="desc">인터넷 없이도 동작하고, 기록은 이 기기에만 저장됩니다. 윤아·윤서 기록은 서로 섞이지 않아요.</p>'+
+    '<div class="field"><span class="lab">프로필</span><div class="chips">'+
+      PROFILE_ORDER.map(id=>{
+        const x = PROFILES[id];
+        return '<button class="chip '+(CUR===id?'on':'')+'" data-act="setProfile" data-val="'+id+'">'+x.emoji+' '+x.name+' ('+x.en+')</button>';
+      }).join('')+
+    '</div></div>'+
+    '<div class="field"><span class="lab">발음 속도</span><div class="chips">'+
+      '<button class="chip '+(prefs.rate===1?'on':'')+'" data-act="setRate" data-val="1">1.0x</button>'+
+      '<button class="chip '+(prefs.rate===0.8?'on':'')+'" data-act="setRate" data-val="0.8">0.8x</button>'+
+    '</div></div>'+
+    '<div class="field"><span class="lab">영영 뜻 채점</span><div class="chips">'+
+      '<button class="chip '+(prefs.defMode==='auto'?'on':'')+'" data-act="setDefMode" data-val="auto">키워드 자동</button>'+
+      '<button class="chip '+(prefs.defMode==='self'?'on':'')+'" data-act="setDefMode" data-val="self">자가 채점</button>'+
+    '</div></div>'+
+    '<div class="hr"></div>'+
+    '<div class="chips" style="margin-bottom:12px">'+
+      '<button class="chip sm" data-act="exportJSON">JSON 내보내기</button>'+
+      '<button class="chip sm" data-act="importJSON">JSON 가져오기</button>'+
+      '<button class="chip sm" data-act="resetAll">기본 단어장으로 복원</button>'+
+    '</div>'+
+    '<div class="fold">'+p.emoji+' <b>'+esc(p.name)+' ('+esc(p.en)+')</b> · 세트 '+db.sets.length+'개 · 단어 '+db.sets.reduce((a,s)=>a+s.words.length,0)+'개 · 시험 기록 '+results.length+'개 · 오답 '+wrongbook.length+'개<br>'+
+    '음성: '+(Speech.ok?'지원됨 (en-US)':'이 브라우저는 음성을 지원하지 않아요')+'<br>'+
+    '자동 저장: '+(STORAGE_OK?'켜짐 (이 기기 브라우저에 저장)':'차단됨 — Chrome·Safari로 열어 주세요')+'<br>'+
+    '저장 위치: '+esc(K.data)+'<br>'+
+    '<span style="font-size:11.5px;opacity:.8">앱 버전: 2026-12-03 · 윤아+윤서 통합 v3 (세션 4 테스트)</span></div>'+
+    '<div style="height:14px"></div>'+
+    '<button class="btn primary block" data-act="closeModal">닫기</button>');
+}
+
+/* ------------------------------ 모달 ------------------------------ */
+function openModal(html){
+  $('#modalRoot').innerHTML = '<div class="modal" id="modalBg"><div class="sheet">'+html+'</div></div>';
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  $('#modalRoot').innerHTML = '';
+  document.body.style.overflow = '';
+  pendingConfirm = null;
+}
+
+/* ------------------------------ 액션 ------------------------------ */
+const ACT = {
+  tab(el){ const t = el.dataset.tab; if(el.dataset.mode) S.prMode = el.dataset.mode;
+    route(TAB_ROUTE[t] || {name:'home'}); },
+  quickExam(){ S.examMode='full'; startExam(); },
+  startExam(){ startExam(); },
+  startPractice(){ startPractice(); },
+  setExamMode(el){ S.examMode = el.dataset.val; render(); },
+  toggleBonus(el){ S.examBonus = el.dataset.val==='1'; render(); },
+  setRate(el){ prefs.rate = parseFloat(el.dataset.val); savePrefs(); render(); },
+  setDefMode(el){ prefs.defMode = el.dataset.val; savePrefs(); render(); },
+  setExamRate(el){
+    EX.rate = parseFloat(el.dataset.val);
+    $$('.chip[data-act="setExamRate"]').forEach(c=>c.classList.toggle('on', c===el));
+  },
+  toggleSet(el){
+    const id = el.dataset.id;
+    const i = S.sel.indexOf(id);
+    if(i>=0) S.sel.splice(i,1); else S.sel.push(id);
+    if(!S.sel.length) S.sel = [id];
+    prefs.lastSet = S.sel[0]; savePrefs();
+    render();
+  },
+  setPrMode(el){ S.prMode = el.dataset.val; render(); },
+  setPrCount(el){ S.prCount = parseInt(el.dataset.val,10); render(); },
+  setProfile(el){ switchProfile(el.dataset.val); },
+
+  speak(el){
+    const text = el.dataset.text || '';
+    const rate = S.route.name==='practiceRun' ? PR.rate : EX.rate;
+    if(!Speech.ok){ toast('이 브라우저는 음성 재생을 지원하지 않아요. 뜻을 참고하세요.'); return; }
+    Speech.say(text, rate);
+  },
+
+  examCheck(){ examCheck(); },
+  examNext(){ examNext(); },
+  examExit(){
+    confirmModal('시험을 그만둘까요?', '지금까지 푼 문제는 채점되지 않아요. (풀던 시험은 저장되지 않습니다)', '그만두기', function(){
+      clearRun(); DRAFT = blankDraft(); route({name:'home'});
+    }, true);
+  },
+  selfGrade(el){ selfGrade(parseFloat(el.dataset.val)); },
+  selfGradePart(el){ selfGradePart(el.dataset.kind, parseFloat(el.dataset.val)); },
+  selfGradeRyan(el){ selfGradeRyan(el.dataset.part, parseFloat(el.dataset.val)); },
+  pickBonus(el){ pickBonus(el.dataset.val); },
+  setPos(el){
+    const hidden = $('#in_pos');
+    if(hidden) hidden.value = el.dataset.val;
+    $$('#posGroup .chip').forEach(c=>c.classList.toggle('on', c===el));
+  },
+  setPosRyan(el){
+    const inp = $('#in_pos');
+    if(inp) inp.value = el.dataset.val;
+    $$('#posGroup button').forEach(c=>c.classList.toggle('on', c===el));
+  },
+  toggleWordBonus(el){
+    const hidden = $('#f_bonus');
+    if(hidden) hidden.value = (el.dataset.val==='1') ? '1' : '';
+    $$('[data-act="toggleWordBonus"]').forEach(c=>c.classList.toggle('on', c===el));
+  },
+
+  prCheck(){ practiceCheck(); },
+  prNext(){ prNext(); },
+  prExit(){
+    confirmModal('연습을 그만둘까요?', '여기까지 푼 기록은 반영되지 않아요.', '그만두기', function(){
+      clearRun(); DRAFT = blankDraft(); route({name:'practice'});
+    }, true);
+  },
+  resumeRun(){ resumeRun(); },
+  discardRun(){
+    confirmModal('풀던 시험을 버릴까요?', '저장된 진행 상태를 지우고 새로 시작합니다.', '버리기', function(){ discardRun(); }, true);
+  },
+
+  openSettings(){ settingsModal(); },
+  addSet(){ addSetModal(); },
+  doAddSet(){
+    const name = (($('#f_setname')||{}).value||'').trim();
+    if(!name){ toast('이름을 입력해 주세요.'); return; }
+    const note = (($('#f_setnote')||{}).value||'').trim();
+    const s = {id:uid('set'), name:name, note:note, words:[]};
+    db.sets.push(s);
+    S.sel = [s.id]; prefs.lastSet = s.id;
+    saveDB(); savePrefs(); closeModal(); route({name:'set', id:s.id});
+    toast('새 세트를 만들었어요. 단어를 추가해 주세요.');
+  },
+  openSet(el){ route({name:'set', id:el.dataset.id}); },
+  renameSet(el){
+    const s = getSet(el.dataset.id);
+    if(!s) return;
+    FORM = {setId:s.id, wordId:null};
+    openModal('<h3>이름 변경</h3><p class="desc">'+esc(s.name)+'</p>'+
+      '<div class="field"><span class="lab">세트 이름</span><input type="text" id="f_setname" value="'+esc(s.name)+'"></div>'+
+      '<div style="display:flex;gap:8px"><button class="btn block" data-act="closeModal">취소</button>'+
+      '<button class="btn primary block" data-act="doRename">저장</button></div>');
+  },
+  doRename(){
+    const s = getSet(FORM.setId);
+    const name = (($('#f_setname')||{}).value||'').trim();
+    if(!s || !name){ toast('이름을 입력해 주세요.'); return; }
+    s.name = name; saveDB(); closeModal(); render(); toast('이름을 바꿨어요.');
+  },
+  delSet(el){
+    const s = getSet(el.dataset.id);
+    if(!s) return;
+    confirmModal('세트 삭제', '"'+s.name+'" 세트와 '+s.words.length+'개 단어를 지웁니다.', '삭제', function(){
+      db.sets = db.sets.filter(x=>x.id!==s.id);
+      if(!db.sets.length) db = (CUR==='ryan') ? seedDBRyan() : seedDB();
+      S.sel = S.sel.filter(id=>id!==s.id);
+      if(!S.sel.length) S.sel = [db.sets[0].id];
+      prefs.lastSet = S.sel[0];
+      saveDB(); savePrefs(); render(); toast('삭제했어요.');
+    }, true);
+  },
+  addWord(el){ wordFormModal(el.dataset.set, null); },
+  editWord(el){ wordFormModal(el.dataset.set, el.dataset.id); },
+  saveWord(){ saveWord(); },
+  delWord(el){
+    const s = getSet(el.dataset.set);
+    if(!s) return;
+    const w = s.words.find(x=>x.id===el.dataset.id);
+    if(!w) return;
+    confirmModal('단어 삭제', '"'+w.word+'" 를 지울까요?', '삭제', function(){
+      s.words = s.words.filter(x=>x.id!==w.id); saveDB(); render(); toast('삭제했어요.');
+    }, true);
+  },
+  openBulk(el){ bulkModal(el.dataset.set); },
+  doBulk(){ doBulk(); },
+  exportJSON(){ exportJSON(); },
+  importJSON(){ importJSON(); },
+  resetAll(){
+    const isRyan = CUR==='ryan';
+    confirmModal('기본 단어장으로 복원', prof().name+' 님의 세트와 단어가 모두 사라지고 '+
+      (isRyan?'기본 2세트(Vocabulary S4W9 · 2026/11/30 기출)':'기본 3세트')+'로 돌아갑니다.', '복원', function(){
+      db = isRyan ? seedDBRyan() : seedDB();
+      S.sel = [db.sets[0].id]; prefs.lastSet = S.sel[0];
+      saveDB(); savePrefs(); render(); toast('복원했어요.');
+    }, true);
+  },
+  s4Open(){ if(S4.tab==='R' && !S4.graded) S4.tab='A'; route({name:'s4'}); },
+  s4Tab(el){ S4.tab = el.dataset.val || 'A'; s4SaveSoon(); render(); window.scrollTo(0,0); },
+  s4Filter(){ S4.filter = !S4.filter; s4SaveSoon(); render(); },
+  s4Grade(){ s4Grade(); },
+  s4Reset(){ s4ResetAsk(); },
+  closeModal(){ closeModal(); },
+  confirmYes(){ const fn = pendingConfirm; pendingConfirm = null; closeModal(); if(fn) fn(); },
+  clearResults(){
+    confirmModal('기록 지우기', prof().name+' 님의 최근 시험 기록을 모두 지웁니다.', '지우기', function(){ results = []; saveResults(); render(); toast('지웠어요.'); }, true);
+  },
+  clearWrong(){
+    confirmModal('오답노트 비우기', '모아둔 오답 '+wrongbook.length+'개를 지웁니다.', '비우기', function(){ wrongbook = []; saveWrong(); render(); toast('비웠어요.'); }, true);
+  },
+  delWrong(el){
+    wrongbook = wrongbook.filter(e=>e.key!==el.dataset.key);
+    saveWrong(); render(); toast('오답노트에서 지웠어요.');
+  },
+  redoWrong(){ redoWrong(); },
+  redoWrongNow(){ redoWrongNow(); }
+};
+
+/* ------------------------------ 이벤트 ------------------------------ */
+document.addEventListener('click', function(e){
+  const bg = e.target.closest('.modal');
+  const actEl = e.target.closest('[data-act]');
+  if(actEl){
+    const act = actEl.dataset.act;
+    if(ACT[act]){
+      e.preventDefault();
+      ACT[act](actEl, e);
+      return;
+    }
+  }
+  if(bg && e.target === bg){ closeModal(); }
+});
+
+/* 세션 4 테스트: 답안은 화면을 다시 그리지 않고 값만 저장(입력 중 포커스 유지) */
+document.addEventListener('input', function(e){
+  const t = e.target;
+  if(t && t.dataset && t.dataset.s4q) s4Set(t.dataset.s4q, t.value);
+});
+document.addEventListener('change', function(e){
+  const t = e.target;
+  if(t && t.tagName === 'SELECT' && t.dataset && t.dataset.s4q) s4Set(t.dataset.s4q, t.value);
+});
+document.addEventListener('click', function(e){
+  const b = e.target.closest('[data-s4]');
+  if(!b) return;
+  e.preventDefault();
+  const id = b.dataset.s4;
+  s4Set(id, b.dataset.val);
+  const box = b.closest('.s4chs');
+  if(box) s4PaintChoice(box, id);
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key==='Escape'){ closeModal(); return; }
+});
+
+/* 앱이 백그라운드로 가거나 새로고침될 때도 진행 상태 저장 */
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState==='hidden'){ saveRun(); s4SaveNow(); }
+});
+window.addEventListener('pagehide', function(){ saveRun(); s4SaveNow(); });
+window.addEventListener('beforeunload', function(){ saveRun(); s4SaveNow(); });
+
+/* ------------------------------ 시작 ------------------------------ */
+(function boot(){
+  loadState();
+  S.sel = (prefs.lastSet && getSet(prefs.lastSet)) ? [prefs.lastSet] : (db.sets[0] ? [db.sets[0].id] : []);
+  syncHeader();
+  render();
+  window.scrollTo(0,0);
+  setTimeout(function(){ try{ window.scrollTo(0,0); }catch(e){} }, 60);
+})();
+</script>
+</body>
+</html>
