@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b4b93">
-<meta name="description" content="트윈클 어학원 영어 단어 시험 대비 - 윤아(Grace)·윤서(Ryan) 통합 단어 연습 웹앱">
+<meta name="description" content="트윈클 어학원 영어 시험 대비 - 윤아(Grace)·윤서(Ryan) 통합 웹앱 (단어·리뷰·Story of the World)">
 <title>트윈클 단어시험 · 윤아 / 윤서</title>
 <style>
 :root{
@@ -398,6 +398,55 @@ select.s4sel.no,input.s4in.no{border-color:#f2a2a6;background:#fff6f6}
   text-overflow:ellipsis;white-space:nowrap}
 .s4wrong .wv{color:var(--muted);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .s4wrong .wa{color:#0b7a51;font-weight:900;flex:0 0 auto;white-space:nowrap}
+
+/* ---------- 윤서 세션 테스트 대비 (TP) ---------- */
+.tpstat{display:flex;gap:12px;align-items:center;margin-top:10px;font-size:12.5px;font-weight:800;color:var(--blue-d);flex-wrap:wrap}
+.tpstat b{font-weight:900}
+.tpitem{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;margin:0 0 10px;box-shadow:0 4px 14px rgba(16,74,140,.05)}
+.tpitem.ok{border-color:#a9e3c5}
+.tpitem.no{border-color:#f7c5c6}
+.tpitem.mid{border-color:#f0d49a}
+.tpq{display:flex;gap:8px;font-size:14.5px;font-weight:800;line-height:1.45}
+.tpq .no{flex:0 0 auto;font-size:11.5px;font-weight:900;color:var(--blue-d);background:var(--blue-l);border-radius:7px;padding:2px 6px;height:fit-content}
+.tpq .ins{display:block;font-size:10px;letter-spacing:.1em;color:#b07b00;margin-bottom:2px}
+.tpopt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:9px 11px;margin:8px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink);cursor:pointer;font-family:inherit}
+.tpopt b{color:var(--blue-d)}
+.tpopt-w{font-weight:800}
+.tpopt-inline{display:inline-block;width:auto;margin:0;padding:8px 14px;font-weight:800}
+.tpopt.ok{border-color:#79d1a3;background:#f0fbf5}
+.tpopt.no{border-color:#f2a2a6;background:#fff6f6}
+.tpopt.ans{border-color:#79d1a3;border-style:dashed;background:#f3fbf6}
+.tpopt.on{border-color:#8ec0f3;background:var(--blue-l);color:var(--blue-d)}
+.tptext{width:100%;min-height:84px;margin-top:9px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:14px;line-height:1.55;resize:vertical;background:#fbfdff;color:var(--ink)}
+.tprow{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;align-items:center}
+.tpmodel{background:#f1fbf5;border:1px solid #a9e3c5;border-radius:11px;padding:10px 12px;font-size:13px;line-height:1.6;color:#0b5a44;margin-top:9px}
+.tpexp-no{background:#fff5f5;border:1px solid #f7c5c6;border-radius:11px;padding:9px 12px;font-size:12.5px;line-height:1.55;color:#a92b2f;margin-top:9px}
+.tphint{background:#fff8e6;border:1px solid #f0d49a;border-radius:11px;padding:9px 11px;font-size:12.5px;line-height:1.55;color:#8a5a00;margin-top:9px}
+.tpkw{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.tpkw span{font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 9px;border:1px solid var(--line);background:#fff}
+.tpkw span.ok{background:#e9f9f0;border-color:#79d1a3;color:#0b7a51}
+.tpkw span.no{background:#ffeced;border-color:#f2a2a6;color:#b32025}
+.tpnote{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:7px}
+.tpself-k{font-size:11.5px;font-weight:900;color:#5b7fb0;letter-spacing:.02em}
+.tpvlist{padding:6px 14px}
+.tpv{display:grid;grid-template-columns:24px minmax(0,1fr);gap:2px 8px;padding:11px 0;border-top:1px dashed #e5eefb}
+.tpv:first-child{border-top:0}
+.tpv-n{grid-row:1 / span 4;font-size:11px;font-weight:900;color:#9bb0c6;padding-top:3px}
+.tpv-w{font-size:16px;font-weight:900}
+.tpv-ko-big{font-size:16px;font-weight:900}
+.tpv-def{font-size:13.5px;line-height:1.5}
+.tpv-ko{font-size:12px;color:var(--muted);margin-top:2px}
+.tpv .pos{font-size:10.5px;font-weight:900;color:#127f6d;border:1px solid #bfe9e0;border-radius:6px;padding:1px 5px;margin-left:6px;vertical-align:2px}
+.tpv-snd{border:0;background:#eef8f6;color:#0a5f54;border-radius:8px;padding:3px 8px;font-size:11.5px;font-weight:800;margin-left:6px;cursor:pointer;font-family:inherit}
+.tpv-opts{display:grid;gap:6px;margin-top:7px}
+.tpv-opts .tpopt{margin:0}
+.tpv-in{width:100%;font-size:15px;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:#fbfdff;margin-top:7px;color:var(--ink)}
+.tpv-in.ok{border-color:#79d1a3;background:#f0fbf5}
+.tpv-in.no{border-color:#f2a2a6;background:#fff6f6}
+.tpv-fb{font-size:12px;font-weight:800;min-height:16px;margin-top:3px;color:var(--muted)}
+.tpv.ok .tpv-fb{color:#0b7a51}
+.tpv.no .tpv-fb{color:#b32025}
+.tp-count{font-size:11px;color:#8aa0b6;font-weight:800;margin-left:4px}
 </style>
 </head>
 <body>
@@ -454,7 +503,7 @@ function writeProfileId(id){
 /* 윤아 프로필은 기존 버전과 같은 저장 키를 그대로 씁니다(기존 기록 보존). */
 function keysFor(id){
   const p = PROFILES[id] || PROFILES.yuna;
-  return { data:p.prefix+'data.v1', results:p.prefix+'results.v1', wrong:p.prefix+'wrong.v1', prefs:p.prefix+'prefs.v1', run:p.prefix+'run.v1', s4:p.prefix+'s4.v1' };
+  return { data:p.prefix+'data.v1', results:p.prefix+'results.v1', wrong:p.prefix+'wrong.v1', prefs:p.prefix+'prefs.v1', run:p.prefix+'run.v1', s4:p.prefix+'s4.v1', tp:p.prefix+'tp.v1' };
 }
 
 /* ------------------------------ 기본 데이터 ------------------------------ */
@@ -756,6 +805,7 @@ function loadState(){
   if(!GETSET(prefs.lastSet)) prefs.lastSet = db.sets[0] ? db.sets[0].id : null;
 
   s4Load();
+  tpLoad();
 }
 
 const STORAGE_OK = (function(){
@@ -1769,6 +1819,1082 @@ function s4HomeCard(){
   '</div>';
 }
 
+/* =====================================================================
+   윤서(Ryan) 세션 테스트 대비 — Session Book 4 · Week 10 Session Test
+   원본: ① Vocabulary Review 1–3 (p.32) · 5–7 (p.72)
+        ② Innovate Your Brain & Cutting Edge Technology — Week 9 Review (p.86–87)
+        ③ Story of the World Vol.4 — Ch.21·25·26·28·29·30·33 워크시트
+   기록: 프로필별 localStorage(twinkle.ryan.tp.v1) · 기존 데이터는 건드리지 않음
+   ===================================================================== */
+
+/* ------------------------------ ① 단어 복습 60 ------------------------------ */
+const TP_VOCAB = [
+  /* --- Vocabulary Review 1–3 (p.32) --- */
+  {id:"v1",  g:"R1-3", w:"quantum", pos:"noun", def:"the smallest amount of something", ko:"양자, (최소) 단위량"},
+  {id:"v2",  g:"R1-3", w:"store", pos:"verb", def:"to supply or stock with something, as for future use", ko:"저장하다, 비축하다"},
+  {id:"v3",  g:"R1-3", w:"display", pos:"verb", def:"to show or exhibit; make visible", ko:"전시하다, 보여 주다"},
+  {id:"v4",  g:"R1-3", w:"discontented", pos:"adjective", def:"not content; dissatisfied", ko:"불만족한, 불만이 있는"},
+  {id:"v5",  g:"R1-3", w:"armistice", pos:"noun", def:"an agreement to temporarily end fighting; truce", ko:"휴전(협정)"},
+  {id:"v6",  g:"R1-3", w:"interactive", pos:"adjective", def:"something you can change or alter", ko:"상호 작용하는, (사용자가) 조작할 수 있는"},
+  {id:"v7",  g:"R1-3", w:"resign", pos:"verb", def:"to give up an office or position, often formally", ko:"사임하다, 물러나다"},
+  {id:"v8",  g:"R1-3", w:"deafening", pos:"adjective", def:"overwhelmingly loud; booming; earsplitting", ko:"귀청이 터질 듯한"},
+  {id:"v9",  g:"R1-3", w:"mob", pos:"noun", def:"a disorderly or riotous crowd of people", ko:"폭도, (난폭한) 군중"},
+  {id:"v10", g:"R1-3", w:"calculations", pos:"noun", def:"math equations", ko:"계산, 계산식"},
+  {id:"v11", g:"R1-3", w:"frame", pos:"verb", def:"the act of providing false evidence or false testimony to have someone wrongly accused of a crime", ko:"(누명을 씌우려고) 꾸며 내다, 모함하다"},
+  {id:"v12", g:"R1-3", w:"majority", pos:"noun", def:"the greater part or number; the number larger than half of the total", ko:"대다수, 과반수"},
+  {id:"v13", g:"R1-3", w:"series", pos:"noun", def:"a group or a number of related or similar things arranged in order or succession; sequence", ko:"연속, 시리즈"},
+  {id:"v14", g:"R1-3", w:"campaign", pos:"noun", def:"military operations for a specific objective", ko:"(군사) 작전, 캠페인"},
+  {id:"v15", g:"R1-3", w:"manifesto", pos:"noun", def:"a public declaration of intentions, opinions, objectives, or motives", ko:"선언문, 성명서"},
+  {id:"v16", g:"R1-3", w:"pretense", pos:"noun", def:"a false show of something", ko:"겉치레, 거짓된 겉모습"},
+  {id:"v17", g:"R1-3", w:"analyze", pos:"verb", def:"to examine critically", ko:"분석하다"},
+  {id:"v18", g:"R1-3", w:"software", pos:"noun", def:"the programs used to direct the operation of a computer", ko:"소프트웨어"},
+  {id:"v19", g:"R1-3", w:"myriad", pos:"noun", def:"a very great or indefinitely great number of persons or things", ko:"무수한 것, 수많은"},
+  {id:"v20", g:"R1-3", w:"dilemma", pos:"noun", def:"any difficult or perplexing situation or problem", ko:"딜레마, 진퇴양난"},
+  {id:"v21", g:"R1-3", w:"scratch the surface", pos:"phrase", def:"to deal with only a very small part of a subject or a problem", ko:"(문제의) 겉만 건드리다"},
+  {id:"v22", g:"R1-3", w:"advertise", pos:"verb", def:"to give information to the public about; announce publicly in a newspaper, on radio or television, etc.", ko:"광고하다, 널리 알리다"},
+  {id:"v23", g:"R1-3", w:"voucher", pos:"noun", def:"a document, receipt, or stamp, that gives evidence of something owed", ko:"상품권, (지불) 증서"},
+  {id:"v24", g:"R1-3", w:"demographics", pos:"noun", def:"statistics of a human population", ko:"인구 통계(학)"},
+  {id:"v25", g:"R1-3", w:"reparation", pos:"noun", def:"a repayment for a crime", ko:"배상(금)"},
+  {id:"v26", g:"R1-3", w:"appalled", pos:"adjective", def:"shocked, horrified", ko:"충격을 받은, 질겁한"},
+  {id:"v27", g:"R1-3", w:"tremendous", pos:"adjective", def:"very great in amount, size, or intensity", ko:"엄청난, 거대한"},
+  {id:"v28", g:"R1-3", w:"menacing", pos:"adjective", def:"expressing a threat", ko:"위협적인"},
+  {id:"v29", g:"R1-3", w:"specific", pos:"adjective", def:"of a special or particular kind", ko:"특정한, 구체적인"},
+  {id:"v30", g:"R1-3", w:"antisemitism", pos:"noun", def:"discrimination against Jewish people", ko:"반유대주의"},
+  /* --- Vocabulary Review 5–7 (p.72) --- */
+  {id:"v31", g:"R5-7", w:"inferior", pos:"adjective", def:"worse; lower quality", ko:"열등한, (질이) 더 낮은"},
+  {id:"v32", g:"R5-7", w:"minor", pos:"adjective", def:"unimportant; small", ko:"사소한, 중요하지 않은"},
+  {id:"v33", g:"R5-7", w:"sympathize", pos:"verb", def:"to feel bad for something; to understand", ko:"동정하다, 공감하다"},
+  {id:"v34", g:"R5-7", w:"dominate", pos:"verb", def:"to control through force or threats", ko:"지배하다"},
+  {id:"v35", g:"R5-7", w:"relish", pos:"noun", def:"enjoyment", ko:"즐거움, 재미"},
+  {id:"v36", g:"R5-7", w:"overhead", pos:"adverb", def:"over one's head; in the sky or air", ko:"머리 위에, 공중에"},
+  {id:"v37", g:"R5-7", w:"dawdle", pos:"verb", def:"to waste time; be slow and idle", ko:"꾸물거리다, 빈둥거리다"},
+  {id:"v38", g:"R5-7", w:"morality", pos:"noun", def:"the understanding of right and wrong", ko:"도덕성, 도의"},
+  {id:"v39", g:"R5-7", w:"occupy", pos:"verb", def:"to take over; to conquer", ko:"점령하다, 차지하다"},
+  {id:"v40", g:"R5-7", w:"obliterate", pos:"verb", def:"to destroy entirely", ko:"완전히 파괴하다"},
+  {id:"v41", g:"R5-7", w:"vanish", pos:"verb", def:"to disappear quickly from sight", ko:"사라지다, 없어지다"},
+  {id:"v42", g:"R5-7", w:"outright", pos:"adjective", def:"immediately or all at once", ko:"전적인, 즉각적인"},
+  {id:"v43", g:"R5-7", w:"apparent", pos:"adjective", def:"visible, plain, or clearly seen", ko:"명백한, 뚜렷이 보이는"},
+  {id:"v44", g:"R5-7", w:"foil", pos:"verb", def:"to stop something from succeeding; to prevent", ko:"저지하다, 좌절시키다"},
+  {id:"v45", g:"R5-7", w:"emblem", pos:"noun", def:"a symbol", ko:"상징, 문장(표지)"},
+  {id:"v46", g:"R5-7", w:"parody", pos:"noun", def:"a comedic version of something", ko:"패러디, 풍자적 모방"},
+  {id:"v47", g:"R5-7", w:"wryly", pos:"adverb", def:"in a dry, humorous way", ko:"비꼬는 듯이, 쓴웃음을 지으며"},
+  {id:"v48", g:"R5-7", w:"compact", pos:"adjective", def:"small, but effective", ko:"작고 효율적인"},
+  {id:"v49", g:"R5-7", w:"stellar", pos:"adjective", def:"brilliant; outstanding", ko:"뛰어난, 훌륭한"},
+  {id:"v50", g:"R5-7", w:"physician", pos:"noun", def:"a doctor", ko:"의사"},
+  {id:"v51", g:"R5-7", w:"strident", pos:"adjective", def:"loud, bold; boisterous", ko:"(소리가)거세고 요란한"},
+  {id:"v52", g:"R5-7", w:"abomination", pos:"noun", def:"something hideous and wrong; a monster", ko:"혐오스러운 것, 괴물"},
+  {id:"v53", g:"R5-7", w:"tactics", pos:"noun", def:"plans; schemes", ko:"전술, 계획"},
+  {id:"v54", g:"R5-7", w:"skyrocket", pos:"verb", def:"to increase a lot", ko:"급등하다, 치솟다"},
+  {id:"v55", g:"R5-7", w:"trend", pos:"noun", def:"something that suddenly becomes very popular and fashionable", ko:"유행, 추세"},
+  {id:"v56", g:"R5-7", w:"disrespectful", pos:"adjective", def:"exhibiting rudeness; discourtesy", ko:"무례한"},
+  {id:"v57", g:"R5-7", w:"detract", pos:"verb", def:"to take away; subtract", ko:"(가치를) 떨어뜨리다, 빼앗다"},
+  {id:"v58", g:"R5-7", w:"mobile", pos:"adjective", def:"able to move", ko:"움직일 수 있는, 이동식의"},
+  {id:"v59", g:"R5-7", w:"tally", pos:"verb", def:"to count", ko:"세다, 집계하다"},
+  {id:"v60", g:"R5-7", w:"export", pos:"verb", def:"to send abroad", ko:"수출하다"}
+];
+
+/* ------------------------------ ② Innovate Your Brain & Cutting Edge Technology ------------------------------ */
+const TP_INNO = [
+  {
+    id:"in1", no:"Q1", type:"short",
+    q:"In your own words, what is savant syndrome?",
+    hint:"condition · some people · amazing ability · like a real-life superhero",
+    kws:["condition","ability","super","rare","memory","music"],
+    model:"Savant syndrome is a rare condition. People who have it are amazingly good at one thing — like a real-life superpower. For example, they may remember everything they read or play music perfectly, even though they may have other difficulties.",
+    note:"윤서 답안: “It's a condition that some people are (born with) that makes them like real-life superheroes.” → 조건 + 놀라운 능력 + 슈퍼히어로 비유를 살려 정리"
+  },
+  {
+    id:"in2", no:"Q2", type:"mc",
+    q:"Why was Kim Peek's savant syndrome unusual?",
+    options:[
+      ["A","His savant syndrome also gave him the ability to read minds."],
+      ["B","His savant syndrome didn't give him any developmental challenges or issues."],
+      ["C","His savant syndrome allowed him to naturally speak fifteen languages."]
+    ],
+    ans:"C",
+    exp:"Kim Peek는 15개 언어를 자연스럽게 말할 수 있었던 것이 특이한 점이었습니다."
+  },
+  {
+    id:"in3", no:"Q3", type:"mc",
+    q:"Which of the following did Hall believe dreams were?",
+    options:[
+      ["A","Dreams are just thoughts our brains have while we sleep."],
+      ["B","Dreams are our deepest, darkest secrets."],
+      ["C","Dreams are visions of the future."]
+    ],
+    ans:"C",
+    exp:"Hall은 꿈이 미래를 보여 주는 것(vision of the future)이라고 믿었습니다."
+  },
+  {
+    id:"in4", no:"Q4", type:"short",
+    q:"Why is it hard for psychologists to prove what dreams are?",
+    hint:"can't go inside our brains · can't take the information · can only remember after waking up",
+    kws:["brain","inside","cannot","measure","prove","remember","sleep"],
+    model:"It is hard because psychologists cannot go inside our brains and take the information out. Dreams happen while we are asleep, so scientists can only ask people what they remember after they wake up — they cannot watch or measure a dream directly.",
+    note:"윤서 답안 그대로의 핵심(뇌 속에 들어갈 수 없다 · 정보를 꺼낼 수 없다)"
+  },
+  {
+    id:"in5", no:"Q5", type:"short",
+    q:"Why might it be a problem that rich people are often asked for their opinions? Give an example.",
+    hint:"only one small group · not everyone's answer · an example (rich vs poor person answers differently)",
+    kws:["group","only","everyone","different","example","poor","small"],
+    model:"Rich people are only one small group, so their answers may not be what most people think. For example, a rich person may say that money is not important, but a poor person would answer very differently. If we hear only rich people, we get a wrong picture of society.",
+    note:"윤서 답안: “poor people and rich people are (not the) same people, so they couldn't have similar answers.” → '한 집단의 의견만 듣는다'는 문제점으로 정리"
+  },
+  {
+    id:"in6", no:"Q6", type:"short",
+    q:"What is ONE problem with Keuschnigg's study?",
+    hint:"many other factors · can't prove cause · only a few questions",
+    kws:["factor","cause","prove","measure","question","other","sample"],
+    model:"There are many other things that decide how rich a person becomes — family, education, and luck, for example. The study asked only a few questions, so it could not measure all of those factors. That means it cannot prove that being smart is the cause of being rich.",
+    note:"윤서 답안: “lots of factors … only three questions … but it used such a huge sample size” → 다른 요인 + 인과관계 증명 불가로 정리"
+  },
+  {
+    id:"in7", no:"Q7", type:"short",
+    q:"In your own words, what is mental health?",
+    hint:"the state of your mind · how you think and feel · how you deal with stress",
+    kws:["mind","feel","think","stress","emotion","control"],
+    model:"Mental health is the state of your mind — how you think and feel, and how well you can deal with stress and difficult situations.",
+    note:"윤서 답안: “a thing that we could control stress” → 마음 상태 + 스트레스 대처로 정리"
+  },
+  {
+    id:"in8", no:"Q8", type:"mc",
+    q:"Which of the following best describes stress?",
+    options:[
+      ["A","It's a horrible feeling of being scared all the time."],
+      ["B","It's a feeling of being sad and tired all the time."],
+      ["C","It's a feeling of pressure and worry when you have to do something difficult."]
+    ],
+    ans:"C",
+    exp:"스트레스는 어려운 일을 해야 할 때 느끼는 압박감과 걱정입니다."
+  },
+  {
+    id:"in9a", no:"Q9-A", type:"tf",
+    q:"Spending time on hobbies can be good for your mental health.",
+    ans:"TRUE",
+    exp:"취미 활동은 마음을 편하게 해 주어 정신 건강에 좋습니다."
+  },
+  {
+    id:"in9b", no:"Q9-B", type:"tf",
+    q:"Doing exercise usually makes your mental health worse.",
+    ans:"FALSE",
+    exp:"운동은 보통 기분을 좋게 하고 스트레스를 줄여 줍니다."
+  },
+  {
+    id:"in9c", no:"Q9-C", type:"tf",
+    q:"If you're stressed, you should NEVER talk to other people about it.",
+    ans:"FALSE",
+    exp:"믿을 수 있는 사람과 이야기하는 것은 스트레스를 다루는 가장 좋은 방법 중 하나입니다."
+  },
+  {
+    id:"in10", no:"Q10", type:"short",
+    q:"In your own words, what is feminism?",
+    hint:"women and men · the same rights · the same chances · girls can do what boys do",
+    kws:["same","equal","right","women","men","girl","boy","opportunity"],
+    model:"Feminism is the idea that women and men should have the same rights and the same chances. Girls should be able to play the same sports, get the same jobs, and be treated the same way as boys.",
+    note:"윤서 답안의 '(playing) the same rights with boys' → 남녀 동등한 권리로 정리"
+  },
+  {
+    id:"in11", no:"Q11", type:"short",
+    q:"Give one example of a gender role and how it impacts society.",
+    hint:"example: women at home / men at work · impact: jobs, pay, choices",
+    kws:["women","men","home","work","job","society","example","pay"],
+    model:"One gender role is the idea that women should stay at home and do the housework while men go out and work. This affects society because it can stop women from getting good jobs or the same pay, and it makes it harder for men to stay home with their children.",
+    note:"윤서 답안에서 성역할 예시(집안일/일) + 사회에 미치는 영향으로 정리"
+  },
+  {
+    id:"in12", no:"Q12", type:"short",
+    q:"What is a metamaterial? Give an example of one.",
+    hint:"designed (artificial) material · properties that do not exist in nature · example: invisibility cloak",
+    kws:["material","design","nature","natural","propert","example","invisible","light"],
+    model:"Metamaterials are a type of material that is designed to have properties that do not — and often cannot — exist in natural materials. One example is an invisibility cloak: it bends light around an object so that the object cannot be seen.",
+    note:"윤서 답안(Metamaterials are a type of material that are designed to have properties that do not and often cannot exist in natural materials.) + 예시(투명망토)"
+  }
+];
+
+/* ------------------------------ ③ Story of the World Vol.4 ------------------------------ */
+const TP_SOTW = [
+  {
+    id:"21", no:"Ch.21", title:"A Revolution Begins, and the Great War Ends",
+    units:[
+      { name:"The Russian Revolution", items:[
+        { id:"h21_1", no:"Q1", type:"mc",
+          q:"Which best describes the life of the Romanovs?",
+          options:[
+            ["A","They lived in discomfort and poverty"],
+            ["B","They lived in a huge palace, with servants and plenty of food"],
+            ["C","They lived in a modest palace in the style of the times"]
+          ],
+          ans:"B",
+          exp:"로마노프 가문은 거대한 궁전에서 하인과 풍족한 음식과 함께 살았습니다." },
+        { id:"h21_2", no:"Q2", type:"short",
+          q:"Who was Rasputin, and why did the Russian people not like him?",
+          hint:"a strange monk · invited to heal Aleksei (hemophilia) · claimed magical powers · people hated and feared him · the illness was a family secret",
+          kws:["monk","heal","hemophilia","aleksei","magic","hate","fear","secret","illness","palace"],
+          model:"Rasputin was a strange, mystical monk. The royal family invited him to the palace because they hoped he could heal their son Aleksei, who had hemophilia. Rasputin claimed to have magical powers that could heal the boy, so Aleksei's worried parents let him stay with the family. The Russian people hated and feared him: the czar and his wife had never told anyone outside the family about Aleksei's illness, so the people did not understand why the royal family had welcomed this strange \"magician\" to the palace.",
+          note:"파란 포스트잇에 이어 쓴 답안을 그대로 살려 정리" },
+        { id:"h21_3", no:"Q3", type:"short",
+          q:"What problems did World War I cause inside Russia?",
+          hint:"soldiers had no weapons or food · millions died · the czar went to the battlefield · food ran out and prices rose · soldiers left the army",
+          kws:["soldier","weapon","food","die","war","czar","nicholas","hungry","price","army"],
+          model:"World War I made life in Russia terrible. Millions of soldiers died, and many had no weapons, no food, and no warm clothes. Nicholas II went to the battlefield to lead the army himself, but he was a poor commander, and he left the government to the Tsarina, whom the people did not trust. Food ran out in the cities and prices rose, so people went hungry. Tired of the war, many soldiers left the army and went home.",
+          note:"사진에서 파란 포스트잇으로 가려진 문항 — 워크시트 표준 문항과 남은 답안 조각(전장·굶주림·군대 이탈)으로 복원" },
+        { id:"h21_4", no:"Q4", type:"short",
+          q:"Who were the Bolsheviks, and what did they do after they seized power?",
+          hint:"led by Lenin · wanted land for the poor · made peace with Germany · renamed the Communist Party · changed city names",
+          kws:["bolshevik","lenin","land","poor","peace","germany","communist","government","power"],
+          model:"The Bolsheviks were a group of communist revolutionaries led by Vladimir Lenin. They wanted the land to belong to the whole nation, not just the rich. After they seized control of the government, Lenin made a treaty with Germany and took Russia out of the war. The Bolsheviks also said that all the land belonged to the government, renamed their party the Communist Party, and changed the names of cities that had been named after Christian saints.",
+          note:"사진에서 가려진 문항 — 볼셰비키·레닌(답안 조각의 'imprisoned by Lenin'과 이어짐) 기준으로 복원" },
+        { id:"h21_5", no:"Q5", type:"short",
+          q:"What happened to the Romanov family? Explain.",
+          hint:"imprisoned by Lenin · July 17 (1918) · taken to a basement · shot · bodies buried in a forest",
+          kws:["prison","lenin","july","basement","shot","kill","buried","forest","family"],
+          model:"Lenin ordered the whole Romanov family to be killed. The family was imprisoned, and on July 17, 1918, they were taken into a basement and shot to death. Their bodies were then taken into a forest and buried.",
+          note:"윤서 답안을 문장 단위로 정리" }
+      ]},
+      { name:"The End of World War I", items:[
+        { id:"h21_6", no:"Q6", type:"short",
+          q:"Why did the US now feel it was important to join World War I?",
+          hint:"Germany threatened democracy in Europe · Woodrow Wilson · 'make the world safe for democracy'",
+          kws:["germany","democracy","wilson","europe","safe","join"],
+          model:"The US joined because Germany threatened democracy in Europe, and President Woodrow Wilson believed America needed to help make the world safe for democracy." },
+        { id:"h21_7", no:"Q7", type:"short",
+          q:"When, why and how did WWI end?",
+          hint:"November 11, 1918 · Germany surrendered · armistice · the Central Powers were exhausted and defeated",
+          kws:["november","1918","germany","surrender","armistice","central power","defeat"],
+          model:"WWI ended on November 11, 1918, when Germany surrendered and signed an armistice. The Central Powers were exhausted and had been defeated by the Allied forces." },
+        { id:"h21_8", no:"Q8", type:"short",
+          q:"What major change did the end of World War I bring to Great Britain and the United States?",
+          hint:"women could vote · women had taken men's jobs during the war",
+          kws:["women","vote","job","war","men","right"],
+          model:"Women were allowed to vote for the first time. During the war, women had taken on many jobs while men were fighting, so people saw that women deserved the same right as men." },
+        { id:"h21_9", no:"Q9", type:"short", think:true,
+          q:"Thinking Question: In what ways can war change the world? Consider both positive and negative changes. Be sure to provide an example from the book.",
+          hint:"positive: got rid of something (Japan → Korea) · negative: soldiers die, money and weapons wasted · conclusion",
+          kws:["positive","negative","example","korea","japan","die","money","soldier","war"],
+          model:"War can change the world in both good and bad ways. On the positive side, war can get rid of something bad. For example, Japan took over Korea for 35 years, and after the war Korea got rid of Japan. On the negative side, many soldiers die, and a lot of money and weapons are wasted. For example, America was very angry at Japan, but it could not fight seriously because its soldiers were dying and lots of money was being wasted. To conclude, wars can bring both positive and negative changes.",
+          note:"윤서 Thinking Answer(한국·일본 예시)를 그대로 살려 다듬음" }
+      ]}
+    ]
+  },
+  {
+    id:"25", no:"Ch.25", title:"Armies in China",
+    units:[
+      { name:"Japan, China, and a Pretend Emperor", items:[
+        { id:"h25_1", no:"Q1", type:"mc",
+          q:"What did Yuan Shikai do to keep his power?",
+          options:[
+            ["A","He had to fight off other war leaders"],
+            ["B","He had to hand over Manchuria"],
+            ["C","He had to abandon hope of a peaceful China"]
+          ],
+          ans:"A",
+          exp:"위안스카이는 권력을 지키려면 다른 군벌들과 싸워야 했습니다." },
+        { id:"h25_2", no:"Q2", type:"short",
+          q:"Who helped the Chinese Nationalist Party in taking back their country? How did they achieve that?",
+          hint:"Sun Yixian organized the Nationalist Party · Chiang Kai-shek asked Russia for help · officers, unions, army joined · fight the warlords",
+          kws:["sun yixian","nationalist","chiang","russia","soviet","warlord","help","party"],
+          model:"Sun Yixian organized a group of followers into a political party called the Nationalist Party. Later, Chiang Kai-shek asked Russia to send help so that the Nationalist Party could fight against the warlords. Many officers, unions, and army groups — and representatives of the Russian Communist Party — went to help." },
+        { id:"h25_3", no:"Q3", type:"short",
+          q:"When and how did the Nationalist Party take control of the Chinese government?",
+          hint:"one by one · defeated the warlords between Canton and Beijing · by 1928 · took Beijing",
+          kws:["one by one","warlord","canton","beijing","1928","control"],
+          model:"One by one, the Nationalist army defeated the warlords that lay between Canton and Beijing. By 1928, the Nationalist Party had taken control of the city of Beijing and of China's government." },
+        { id:"h25_4", no:"Q4", type:"short",
+          q:"Who was Yoshihito? Who was Hirohito?",
+          hint:"Yoshihito = the emperor before Hirohito (his father) · Hirohito was 25 · regent for 5 years · the 124th emperor · ruled longer than any other",
+          kws:["yoshihito","hirohito","regent","father","emperor","124","twenty"],
+          model:"Yoshihito was the emperor of Japan before Hirohito, and Hirohito was his son. Hirohito was twenty-five years old, and for the last five years he had been the regent for his father, Emperor Yoshihito. Hirohito became the 124th emperor of Japan, and he would rule Japan longer than any other emperor." },
+        { id:"h25_5", no:"Q5", type:"short",
+          q:"Why was Japan afraid of a united China?",
+          hint:"if China grew strong and unified · it would reclaim Manchuria · push the Japanese army out",
+          kws:["china","strong","unified","manchuria","japanese","army","out"],
+          model:"Japan feared that if China grew strong and unified, it would reclaim Manchuria and push the Japanese army out." },
+        { id:"h25_6", no:"Q6", type:"short",
+          q:"What was Manchukuo? Why did Japan leave the League of Nations?",
+          hint:"Puyi became emperor of a Japanese-controlled empire · China appealed to the League · the League said Japan was at fault · Japan left",
+          kws:["manchukuo","puyi","league","nations","china","japan","leave","fault"],
+          model:"Manchukuo was an empire in China that Japan controlled, and Puyi was made its emperor. China appealed to the League of Nations. The League announced that Japan was at fault and should withdraw from China, so Japan left the League of Nations." }
+      ]},
+      { name:"The Long March", items:[
+        { id:"h25_7", no:"Q7", type:"short",
+          q:"Why did many Chinese believe the Soviet Union was a good model for their country?",
+          hint:"the devastation caused by the weak Qing emperor · the struggle between warlords · a new China needed a new model",
+          kws:["devastation","qing","weak","warlord","soviet","model","china"],
+          model:"Many Chinese, seeing the devastation of their country caused by the weakness of the Qing emperor and the struggle for power between warlords that followed, believed that the Soviet Union was a good model for a new China." },
+        { id:"h25_8", no:"Q8", type:"short",
+          q:"Why did the Chinese Communist Party and the Nationalists work together?",
+          hint:"Soviet support · a military alliance · to defeat the warlords and unite China · Russian representatives helped",
+          kws:["soviet","support","alliance","warlord","unite","china","communist"],
+          model:"With Soviet support, the Chinese Communist Party and the Nationalists formed a military alliance to defeat the warlords and unite China. Representatives of the Russian Communist Party traveled to China and helped the Chinese learn more about communism." },
+        { id:"h25_9", no:"Q9", type:"short",
+          q:"What was 'The Long March'?",
+          hint:"1934 · 100,000-person, year-long communist retreat · to escape Chiang Kai-shek's army · only 5,000 survived to Shaanxi",
+          kws:["1934","100,000","retreat","chiang","escape","shaanxi","5000","communist"],
+          model:"The Long March was the communists' year-long retreat in 1934. About 100,000 communists marched to escape Chiang Kai-shek's army. Only about 5,000 survived the journey to Shaanxi, and those survivors became the heart of the Communist Party." },
+        { id:"h25_10", no:"Q10", type:"short", think:true,
+          q:"Thinking Question: Compare the leadership of Mao and Chiang-kai-shek. What kind of leader was Mao? Who was more effective as a leader? What beliefs and ideas did they disagree over?",
+          hint:"Mao: strong peasant support, took land from rich landlords · Chiang: military commander, fought warlords and communists, lost support by prioritizing civil war · disagreement: military Nationalist Republic vs peasant-led communist revolution",
+          kws:["mao","chiang","peasant","land","landlord","support","military","communist","revolution","japan"],
+          model:"Mao was a leader who gained strong peasant support by taking land from rich landlords and giving it to the poor. Chiang Kai-shek was a military commander who focused on defeating warlords and attacking communists, but he lost popular support by prioritizing civil war over fighting the Japanese invaders. They disagreed about what China should become: Chiang wanted a Nationalist Republic under military control, while Mao wanted a peasant-led communist revolution. In the end, Mao was the more effective leader because he won the support of ordinary people.",
+          note:"윤서 Thinking Answer를 그대로 살려 정리" }
+      ]}
+    ]
+  },
+  {
+    id:"26", no:"Ch.26", title:"The Great Crash, and What Came of It",
+    units:[
+      { name:"Black Tuesday and a New Deal", items:[
+        { id:"h26_1", no:'Q1', type:"mc",
+          q:"What was life like in the United States after World War I?",
+          options:[
+            ["A","Quality of life in America dropped steeply following the war"],
+            ["B","Things remained as before, with some improvements in literacy"],
+            ["C","Life seemed to improve, with improved cities and packed schools"]
+          ],
+          ans:"C",
+          exp:"전쟁 후 미국의 삶은 도시가 발전하고 학교가 붐비는 등 나아지는 것처럼 보였습니다." },
+        { id:"h26_2", no:"Q2", type:"short",
+          q:"What is the New York Stock Exchange? How does it help to make people rich?",
+          hint:"the 'stock market' · a stock is a small portion of a company · Wall Street · buy and sell stocks · price goes up",
+          kws:["stock","portion","company","wall street","buy","sell","price","rich"],
+          model:"During the 1920s, hundreds of thousands of people were spending money on something called the \"stock market.\" A stock is a small portion of a company. In the early 1800s, a group of businessmen opened a stock exchange on Wall Street in New York, where company owners and investors could come to buy and sell stocks. If a company grows and its stock price goes up, people who bought the stock early can sell it for more money and become rich." },
+        { id:"h26_3", no:"Q3", type:"short",
+          q:"Why did the stock markets crash in 1929?",
+          hint:"October 24, 1929 · people began to sell off their stocks · too many sellers, too few buyers · prices fell (candy bar example)",
+          kws:["1929","october","sell","buyer","price","fall","crash","candy"],
+          model:"In 1929, the stock market did not just slow down. It came to a crashing halt, all within a week. On October 24, 1929, people began to sell off their stocks. When others saw them selling, they thought they should sell too. With so many people selling and not many people wanting to buy, the prices of the stocks fell. Think of the candy bar example: if twenty people have candy bars to sell and only one person wants to buy, the price drops to almost nothing. So the prices kept going down and down." },
+        { id:"h26_4", no:"Q4", type:"short",
+          q:"What happened to banks and ordinary people after the crash?",
+          hint:"banks had lent money that people could not repay · banks closed · people lost their savings and jobs · the Great Depression",
+          kws:["bank","close","money","lose","saving","job","depression"],
+          model:"After the crash, people could not pay back the money they had borrowed, so many banks closed and people lost all their savings. Businesses could not sell anything, so they closed too, and millions of people lost their jobs. This was the beginning of the Great Depression.",
+          note:"사진에서 분홍 포스트잇으로 가려진 문항 — 표준 문항(대공황) 으로 복원" },
+        { id:"h26_5", no:"Q5", type:"short",
+          q:"What was the New Deal and who introduced it? Was it successful?",
+          hint:"Hoover's RFC failed · Roosevelt elected in 1932 · New Deal: CCC, TVA, fireside chats · gave jobs and hope · successful",
+          kws:["hoover","roosevelt","new deal","rfc","ccc","tva","job","success","fireside"],
+          model:"When the Great Depression began, President Herbert Hoover set up the Reconstruction Finance Corporation (RFC), which lent money to banks, businesses, and farms — but it did not work well. In 1932, Americans elected Franklin Delano Roosevelt, who promised a \"New Deal.\" Roosevelt set up many laws, programs, and agencies: the Civilian Conservation Corps hired young men to plant trees, build roads, and clean up; the Tennessee Valley Authority built dams and brought electricity; and he gave radio \"fireside chats\" to calm people. The New Deal was at least partly successful — it gave people jobs and hope and helped bring the United States out of the Great Depression." }
+      ]},
+      { name:"Hitler's Rise to Power", items:[
+        { id:"h26_6", no:"Q6", type:"short",
+          q:"How did the Depression make things worse in Germany?",
+          hint:"American banks demanded repayment of loans · no country had money to lend · businesses folded, people lost jobs · a wheelbarrow full of cash for a loaf of bread",
+          kws:["american","bank","loan","repay","business","job","price","bread","cash"],
+          model:"When the Great Depression hit, American banks demanded that Germany repay its loans. Since no other country had money to lend, German businesses folded and people lost their jobs. Prices rose so high that a housewife needed a wheelbarrow full of cash just to buy a loaf of bread." },
+        { id:"h26_7", no:"Q7", type:"short",
+          q:"What did Hitler believe about German culture? Who did he blame for Germany's problems?",
+          hint:"Germany was the strongest · culture was the most beautiful · blamed the Jews · accused them of caring only about money",
+          kws:["strongest","culture","beautiful","jew","blame","money","lost"],
+          model:"Hitler believed Germany was the strongest country and that its culture was the most beautiful. When Germany lost World War I, he blamed the Jews for spreading discontent. He falsely accused Jewish people of caring about nothing but money." },
+        { id:"h26_8", no:"Q8", type:"short",
+          q:"What was the National Socialist German Workers Party and how did they become powerful?",
+          hint:"nicknamed the Nazis · a political group · Hitler was a mesmerizing speaker · Depression made people listen",
+          kws:["nazi","political","hitler","speaker","speech","depression","power","promise"],
+          model:"The National Socialist German Workers Party, nicknamed the Nazis, was a political group in Germany. They became powerful because Hitler was a mesmerizing speaker who promised a better future. As the Great Depression made people poorer and hungrier, more citizens listened to his speeches and supported him." },
+        { id:"h26_9", no:"Q9", type:"short", think:true,
+          q:"Thinking Question: What do you believe was the key factor that led to Hitler becoming 'the most powerful man in Germany'?",
+          hint:"the Great Depression · poor, hungry, desperate people · Hitler's speeches · promised order and wealth · blamed the Jews · canceled the Peace of Versailles",
+          kws:["depression","poor","hungry","desperate","speech","promise","jew","versailles","support"],
+          model:"I believe the key factor was the Great Depression, which made the German people poor, hungry, and desperate. When businesses folded and people lost their jobs, audiences grew larger and were willing to listen to anyone who promised a better future. Hitler took advantage of this by giving mesmerizing speeches and promising order, wealth, and to cancel the Peace of Versailles. By giving desperate citizens hope and blaming the Jews for their troubles, he won their support and became the most powerful man in Germany.",
+          note:"윤서 Thinking Answer를 그대로 살려 정리" }
+      ]}
+    ]
+  },
+  {
+    id:"28", no:"Ch.28", title:"The Second World War",
+    units:[
+      { name:"The Three-War War", items:[
+        { id:"h28_1", no:"Q1", type:"mc",
+          q:"What happened when Japan marched into Nanjing?",
+          options:[
+            ["A","Japanese soldiers killed two hundred thousand unarmed Chinese people"],
+            ["B","China immediately surrendered upon the invasion on Nanjing"],
+            ["C","The Marco Polo bridge was attacked and crossed with tanks"]
+          ],
+          ans:"A",
+          exp:"난징에서 일본군이 무장하지 않은 중국인 20만 명을 학살했습니다." },
+        { id:"h28_2", no:"Q2", type:"short",
+          q:"Why did Japan want to be involved in WWII?",
+          hint:"joined the Axis powers in 1940 · attack Asian colonies of Britain, France, the Netherlands · they were busy fighting Hitler · build its own empire",
+          kws:["axis","1940","colony","britain","france","netherlands","hitler","empire","asia"],
+          model:"Japan joined the Axis powers in 1940 so it could attack and conquer the Asian colonies owned by European countries like Great Britain, France, and the Netherlands, which were too busy fighting Hitler in Europe to defend them. Japan also wanted to build its own big empire across Asia." },
+        { id:"h28_3", no:"Q3", type:"short",
+          q:"Why did Japan attack the United States? Describe what happened.",
+          hint:"the US stood in the way · stopped sending oil and supplies · December 7, 1941 · Pearl Harbor · sank and burned ships",
+          kws:["stand in the way","oil","december","1941","pearl harbor","hawaii","surprise","ship","arizona"],
+          model:"Japan attacked the U.S. because the United States stood in the way of its conquest of Asia and had stopped sending oil, gas, and supplies. On Sunday morning, December 7, 1941, Japanese fighter planes launched a surprise attack on the U.S. fleet anchored at Pearl Harbor in Hawaii, dropping bombs that sank and burned ships like the Arizona and killed nearly 3,000 Americans." },
+        { id:"h28_4", no:"Q4", type:"short",
+          q:"What were the consequences of that attack?",
+          hint:"lost many ships and 188 planes · end of American neutrality · Roosevelt asked Congress to declare war · Japan took Malaya, Singapore, the Philippines",
+          kws:["ship","plane","neutrality","roosevelt","congress","declare war","malaya","singapore","philippine"],
+          model:"The U.S. fleet lost many ships and 188 planes, and the attack brought an end to American neutrality. President Roosevelt asked Congress to declare war on Japan and its allies, bringing the United States officially into World War II. Meanwhile, Japan temporarily took over areas like Malaya, Singapore, and the Philippines before the U.S. fought back." },
+        { id:"h28_5", no:"Q5", type:"short",
+          q:"What was the War of the Pacific?",
+          hint:"the war fought between Japan and the Allies · in the Pacific Ocean and East Asia · joined with China and Europe · one huge global conflict",
+          kws:["pacific","japan","allies","asia","china","europe","global"],
+          model:"It was a name given to the war fought between Japan and the Allies in the Pacific Ocean and East Asia. This war joined together with the fighting in China and Europe to turn World War II into one huge global conflict." }
+      ]},
+      { name:"The Holocaust", items:[
+        { id:"h28_6", no:"Q6", type:"short",
+          q:"What was the \"Night of the Broken Glass\" (Kristallnacht) and when did it happen?",
+          hint:"the night of November 9, 1938 · planned attacks on Jewish people · smashed windows · burned homes and businesses",
+          kws:["november","1938","jew","attack","window","shop","burn","german"],
+          model:"It happened on the night of November 9, 1938, when German mobs launched planned attacks against Jewish people across Germany. They smashed the windows of Jewish houses and shops, and burned down many of their homes and businesses." },
+        { id:"h28_7", no:"Q7", type:"short",
+          q:"What is \"The Star of David\" and why did Jews have to wear them? What were ghettos?",
+          hint:"a yellow six-pointed star · forced to wear it · so everyone knew they were Jewish · ghettos: crowded parts of cities, barbed wire, armed guards",
+          kws:["star","david","yellow","six-pointed","jew","ghetto","barbed","guard","crowded"],
+          model:"\"The Star of David\" is a yellow, six-pointed star that Jewish people were forced to wear on their clothing so everyone would know they were Jewish. Ghettos were crowded parts of cities, surrounded by barbed wire and armed Nazi guards, where Jewish people were forced to move." },
+        { id:"h28_8", no:"Q8", type:"short",
+          q:"What was Hitler's \"final solution\" for the \"problem\" of Europe?",
+          hint:"to wipe out all the Jewish people in Europe · concentration camps became death camps · six million Jews · gas chambers",
+          kws:["wipe out","kill","jew","europe","death camp","concentration","six million","gas"],
+          model:"Hitler's \"final solution\" was his plan to completely wipe out and kill all the Jewish people in Europe. To do this, the Nazis turned concentration camps into death camps, where they systematically murdered six million Jews using gas chambers and other terrible methods." },
+        { id:"h28_9", no:"Q9", type:"short", think:true,
+          q:"Thinking Question: Why do you think so many people, leaders, and citizens did nothing to protest against or prevent the Holocaust?",
+          hint:"many Germans believed Hitler or feared the camps · Britain and France were busy fighting · people thought the stories were exaggerated · the US knew but did nothing for two years · only a few brave people hid Jews",
+          kws:["believe","fear","britain","france","exaggerate","rumor","know","nothing","brave","hide"],
+          model:"Many Germans believed Hitler's ideas about \"Aryans\" or feared being sent to Nazi concentration camps. Britain and France were busy fighting Germany and could not help people in Nazi territory. Many leaders and citizens first thought the terrible stories about the death camps were exaggerated rumors. Even when U.S. officials knew about the murders, they did nothing for two years. The Nazis forced Jews into ghettos and made them wear yellow stars, which made resistance dangerous. Only a few brave people, like the ten Boom family and the Warsaw Zoo director, hid Jews. The world's silence allowed six million Jews to be killed.",
+          note:"윤서 Thinking Answer를 그대로 살려 정리" }
+      ]}
+    ]
+  },
+  {
+    id:"29", no:"Ch.29", title:"The End of WWII",
+    units:[
+      { name:"The War that Stretched Across the World", items:[
+        { id:"h29_1", no:"Q1", type:"mc",
+          q:"What was the Blitzkrieg? Which countries did Germany invade?",
+          options:[
+            ["A","It means 'Lightning War'. They invaded the Netherlands."],
+            ["B","It means 'Light War'. They invaded the coast of Europe."],
+            ["C","It means 'Lightning War'. They invaded the Netherlands, Belgium and France."]
+          ],
+          ans:"C",
+          exp:"Blitzkrieg = 번개전(전격전). 독일은 네덜란드·벨기에·프랑스를 침공했습니다." },
+        { id:"h29_2", no:"Q2", type:"short",
+          q:"What was 'Vichy France'? Why did the Allies hate this country?",
+          hint:"a puppet government in southern France · led by Henri-Philippe Pétain · swore allegiance to the Nazis · cooperated with Germany",
+          kws:["puppet","vichy","petain","nazi","south","cooperate","allegiance","france"],
+          model:"Vichy France was the puppet government in southern France led by Henri-Philippe Pétain, who swore allegiance to the Nazis after France fell in 1940. The Allies hated Vichy France because it actively cooperated with Nazi Germany and supported its interests rather than fighting for French liberation." },
+        { id:"h29_3", no:"Q3", type:"short",
+          q:"What was Hitler's plan to weaken Britain? How did he carry out this plan?",
+          hint:"starve the people into surrender · before a land invasion across the English Channel · Luftwaffe attacked the RAF · U-boats in 'wolf packs' sank supply ships",
+          kws:["starv","surrender","english channel","luftwaffe","raf","u-boat","wolf","supply","ship"],
+          model:"Hitler planned to weaken Britain by starving its people into surrender before attempting a land invasion across the English Channel. He carried out this plan by ordering his Luftwaffe to attack the Royal Air Force and by sending U-boat submarines in \"wolf packs\" to sink the supply ships carrying food, oil, and ammunition to England." },
+        { id:"h29_4", no:"Q4", type:"short",
+          q:"Why did two of Hitler's allies turn on him? Provide details from the book.",
+          hint:"the Soviet Union: Hitler broke the non-aggression agreement and invaded · Italy: the Fascist Grand Council removed Mussolini after Sicily",
+          kws:["soviet","non-aggression","invade","italy","mussolini","sicily","surrender","ally"],
+          model:"First, the Soviet Union turned against Germany after Hitler broke their non-aggression agreement and invaded Russian territory, which made the Soviets join the Allies. Second, Italy turned on him after the Fascist Grand Council voted to remove Mussolini from power following the Allied invasion of Sicily, and Italy surrendered and declared war on Germany." },
+        { id:"h29_5", no:"Q5", type:"short",
+          q:"What was D-Day, and why was it important?",
+          hint:"June 6, 1944 · the Allied invasion of Normandy · General Eisenhower · liberated France · a two-front war",
+          kws:["june","1944","normandy","eisenhower","invasion","liberate","france","two-front"],
+          model:"D-Day (June 6, 1944) was the massive Allied invasion of Normandy, France, commanded by General Dwight Eisenhower. It was important because capturing the Normandy beaches allowed Allied forces to liberate France and forced Nazi Germany to fight a fatal two-front war from both the east and the west." }
+      ]},
+      { name:"The Atom Bomb", items:[
+        { id:"h29_6", no:"Q6", type:"short",
+          q:"Why didn't the Allies want to invade Japan the old-fashioned way?",
+          hint:"it would prolong the war by years · hundreds of thousands of Allied lives · fierce resistance, refusing to surrender",
+          kws:["prolong","year","hundred","lives","resist","surrender","invasion"],
+          model:"The Allies avoided a traditional land invasion of the Japanese mainland because it would have prolonged World War II by several years, cost hundreds of thousands of Allied lives, and faced fierce, uncompromising resistance from Japanese fighters who refused to surrender." },
+        { id:"h29_7", no:"Q7", type:"short",
+          q:"What makes atomic bombs so terrifying and deadly?",
+          hint:"split atoms · a massive explosion that can obliterate a city in an instant · nuclear fallout (radiation) · cancer and radiation sickness",
+          kws:["split atom","explosion","city","instant","fallout","radiation","cancer","sick"],
+          model:"Atomic bombs are terrifying because they split atoms apart to release a massive explosion that can obliterate an entire city in a single instant. Furthermore, they produce poisonous \"nuclear fallout\" that lingers in the environment, causing long-term cancer, severe radiation sickness, and painful deaths for survivors years after the blast." },
+        { id:"h29_8", no:"Q8", type:"short",
+          q:"What is the UN? What is the UN's job?",
+          hint:"United Nations · an international peace-keeping organization · after WWII · defend freedom and democracy · settle disputes · disarm atomic weapons",
+          kws:["united nations","peace","democracy","freedom","dispute","disarm","war","organization"],
+          model:"The UN (United Nations) is an international peace-keeping organization formed by countries after World War II. Its job is to defend freedom and democracy, prevent future global wars, help nations settle disputes peacefully, and persuade countries to disarm their atomic weapons." },
+        { id:"h29_9", no:"Q9", type:"short", think:true,
+          q:"Thinking Question: Which argument about dropping the bomb do you agree with, and why? Do you have an opinion on the decision not included in the book?",
+          hint:"a swift end to the war · a land invasion would have lasted years and cost hundreds of thousands of lives · Hiroshima and Nagasaki were tragic · Japan surrendered on August 15, 1945",
+          kws:["truman","necessary","swift","invasion","life","tragic","hiroshima","nagasaki","surrender","1945"],
+          model:"I agree with the argument that President Truman's decision to drop the atomic bombs was necessary to bring a swift end to World War II. According to the text, a traditional land invasion of the Japanese mainland would have resulted in a prolonged war lasting several more years, costing the lives of hundreds of thousands of Allied soldiers and Japanese fighters who refused to surrender. Although the destruction of Hiroshima and Nagasaki was tragic and devastating, dropping the bombs forced Japan to surrender unconditionally on August 15, 1945. Ultimately, this tragic decision prevented a far more bloody, drawn-out conflict and saved millions of potential casualties on both sides.",
+          note:"윤서 Thinking Answer를 그대로 살려 정리" }
+      ]}
+    ]
+  },
+  {
+    id:"30", no:"Ch.30", title:"Partitioned Countries",
+    units:[
+      { name:"Muslims and Hindus in India", items:[
+        { id:"h30_1", no:"Q1", type:"mc",
+          q:"Why did it take so long for Britain to give India its independence?",
+          options:[
+            ["A","Because Gandhi's protests had made the country impossible to govern"],
+            ["B","Because Muslims, Hindus and British officials could not agree on how the new country would be governed"],
+            ["C","Because Hindus strongly disliked the Muslims, and they could not see eye to eye"]
+          ],
+          ans:"B",
+          exp:"무슬림·힌두·영국 관리가 새 나라를 어떻게 다스릴지 합의하지 못한 것이 가장 큰 이유였습니다." },
+        { id:"h30_2", no:"Q2", type:"short",
+          q:"What was the main point of disagreement between Muslim and Hindu Indians?",
+          hint:"how two religions could live together in one country · Muslims were a smaller group · did not want to be ruled by Hindus · different gods",
+          kws:["religion","live together","smaller","ruled","hindu","muslim","god","disagree"],
+          model:"Muslims and Hindus could not agree on how two different religions could live together in one country. Muslims were a smaller group and did not want to be ruled by Hindus, and Muslims did not agree with the Hindu belief that there are many gods." },
+        { id:"h30_3", no:"Q3", type:"short",
+          q:"Who was Muhammad Ali Jinnah? What did he suggest should happen to India?",
+          hint:"nickname Quaid-e-Azam · leader of the Muslim League · suggested India be split into two countries",
+          kws:["jinnah","quaid","muslim league","leader","split","two","country"],
+          model:"Muhammad Ali Jinnah was a Muslim leader whose nickname was \"Quaid-e-Azam,\" which means \"Great Leader.\" He became the leader of a powerful party called the Muslim League. He suggested that India should be split into two countries — one for Hindus and one for Muslims.",
+          note:"사진에서 흰 포스트잇으로 질문 앞부분이 가려짐 — 보이는 “What did he suggest should happen to India?”와 답안(Jinnah, Quaid-e-Azam, Muslim League)으로 복원" },
+        { id:"h30_4", no:"Q4", type:"short",
+          q:"How was India partitioned? Describe using details from the book.",
+          hint:"India (Hindu) and Pakistan (Muslim) · Muslims moved to Pakistan, Hindus to India · crowded trains · about fifteen million people moved · about a million died in riots",
+          kws:["pakistan","india","muslim","hindu","move","train","fifteen million","riot","die"],
+          model:"India was partitioned into two countries: India, where most people were Hindu, and Pakistan, where most people were Muslim. Muslims in India moved to Pakistan and Hindus in Pakistan moved to India. The trains were crowded with refugees, about fifteen million people moved, and as many as a million people died in the riots.",
+          note:"사진에서 흰 포스트잇으로 앞부분이 가려짐 — 보이는 “...artitioned? Describe using details from the book.”로 복원" },
+        { id:"h30_5", no:"Q5", type:"short",
+          q:"What happened to Gandhi after the partition?",
+          hint:"sad about partition · wanted everyone to live together · went on a fast · riots calmed down · a Hindu extremist named Godse shot him",
+          kws:["gandhi","sad","fast","riot","hindu","godse","shot","kill"],
+          model:"Gandhi was sad about the partition, because he had hoped everyone could live together. He went on a fast, and the riots calmed down. Less than a year later, a Hindu extremist named Godse shot and killed him.",
+          note:"사진에서 질문이 일부 가려짐 — 답안 내용으로 복원" }
+      ]},
+      { name:"The Partitioning of Palestine", items:[
+        { id:"h30_6", no:"Q6", type:"short",
+          q:"What is Zionism, and why were more people interested in it after WWII?",
+          hint:"the idea that Jews should have their own country · the Holocaust · Jews felt they would never be safe among non-Jews",
+          kws:["jew","own country","holocaust","safe","non-jew","homeland"],
+          model:"Zionism is the idea that Jews should have their own country. More people became interested after WWII because the Holocaust made many Jews feel they would never be safe in countries ruled by non-Jews." },
+        { id:"h30_7", no:"Q7", type:"short",
+          q:"Who lived in Palestine? Why were they upset at the UN for deciding that the Jewish people should have their own land?",
+          hint:"Arabs had lived there for centuries · Palestine was their homeland · the UN gave more than half of the land to the Jews",
+          kws:["arab","palestine","centuries","homeland","un","land","upset","half"],
+          model:"Arabs had been living in Palestine for centuries, so they believed Palestine was their homeland. They were upset with the UN because the UN gave more than half of their land to the Jewish people. They felt it was their land, not the UN's land to give, and they did not want to lose their homes.",
+          note:"사진에서 흰 포스트잇(7.)으로 뒷부분이 가려짐 — 보이는 답안 조각(Arabs … their homeland … for centuries)과 책 내용으로 복원" },
+        { id:"h30_8", no:"Q8", type:"short",
+          q:"What did the surrounding Arab countries decide to do? Were they successful?",
+          hint:"decided to fight · troops from Egypt, Lebanon, Iraq, Syria, Jordan · attacked the day Israel declared independence (May 1948) · not successful",
+          kws:["fight","egypt","lebanon","iraq","syria","jordan","independence","1948","not successful"],
+          model:"The Arab countries decided to fight. The day after Israel declared independence in May 1948, troops from Egypt, Lebanon, Iraq, Syria, and Jordan attacked. They were not successful: Israel survived the war and even took more land than the UN had given it.",
+          note:"사진에서 흰 포스트잇(8.)으로 가려짐 — 보이는 답안 조각(Arab countries decided to fight … Troops from Egypt, Lebanon, Iraq, J…)으로 복원" },
+        { id:"h30_9", no:"Q9", type:"short", think:true,
+          q:"Thinking Question: Is there any way to split an entire country without creating conflict?",
+          hint:"religion · boys and girls · rich and poor · racial discrimination · different minds (dictatorship vs democracy)",
+          kws:["religion","rich","poor","discriminate","mind","democracy","dictator","split","conflict"],
+          model:"I think wars are not the only way to split an entire country. Different religions, boys and girls, rich and poor, and normal people and disabled people — racial discrimination can also split a country without any war. Different minds can split a country too: 50% of the people might think dictatorship is better, and the other 50% might think democracy is better. To conclude, there are many ways to split an entire country.",
+          note:"윤서 Thinking Answer를 그대로 살려 정리" }
+      ]}
+    ]
+  },
+  {
+    id:"33", no:"Ch.33", title:"Communism in Asia",
+    units:[
+      { name:"Ho Chi Minh and the Viet Minh", items:[
+        { id:"h33_1", no:"Q1", type:"mc",
+          q:"Why was WWII a good time for the Vietnamese to try and gain independence?",
+          options:[
+            ["A","French Indochina was under Japanese rule and officials had to obey their orders"],
+            ["B","In Vichy France, the French officials were under the control of another country"],
+            ["C","Phan Boi Chau recently drove the French out of French Indochina"]
+          ],
+          ans:"A",
+          exp:"프랑스령 인도차이나가 일본의 통치 아래에 있어 관리들이 일본의 명령에 따라야 했습니다." },
+        { id:"h33_2", no:"Q2", type:"short",
+          q:"Who was Ho Chi Minh? What kinds of things did he do before he created the Viet Minh?",
+          hint:"a Vietnamese rebel leader · helped the resistance as a child · traveled the world · joined the Communist Party",
+          kws:["rebel","leader","resistance","child","travel","world","communist"],
+          model:"Ho Chi Minh was a Vietnamese rebel leader who helped the resistance as a child. Later, he traveled the world and joined the Communist Party." },
+        { id:"h33_3", no:"Q3", type:"short",
+          q:"Why did the Viet Minh work with the Allies, even though France was an ally?",
+          hint:"they wanted to drive the Japanese out of Indochina · helping the Allies seemed like the best way",
+          kws:["japanese","indochina","allies","drive out","best way"],
+          model:"They wanted to drive the Japanese out of Indochina. Helping the Allies seemed like the best way to do that." },
+        { id:"h33_4", no:"Q4", type:"short",
+          q:"Why did Ho Chi Minh allow France to take back Southern Vietnam? Why did France and the Democratic Republic of Vietnam go to war a year later?",
+          hint:"he didn't think Vietnam could win an all-out war with France · war began in 1946 · the two sides didn't trust each other",
+          kws:["could not win","all-out war","france","1946","trust"],
+          model:"He didn't think Vietnam could win an all-out war with France, so he allowed France to take back southern Vietnam for a time. A year later, in 1946, the war began because the two sides didn't trust each other." },
+        { id:"h33_5", no:"Q5", type:"short",
+          q:"What happened to Vietnam in 1954?",
+          hint:"France agreed to give up its claim · the country was divided into north and south",
+          kws:["france","give up","claim","divided","north","south"],
+          model:"France agreed to give up its claim to Vietnam, and the country was divided into north and south." }
+      ]},
+      { name:"The Korean War", items:[
+        { id:"h33_6", no:"Q6", type:"short",
+          q:"What did the USSR and the U.S. do in Korea? Why was Korea partitioned?",
+          hint:"took charge of returning Korea's independence · divided Korea for convenience",
+          kws:["us","ussr","independence","divide","convenience","korea"],
+          model:"The U.S. and the USSR took charge of returning Korea's independence. They divided Korea for convenience." },
+        { id:"h33_7", no:"Q7", type:"short",
+          q:"What was the 38th parallel?",
+          hint:"an imaginary line of latitude · across the middle of Korea · divided the North and the South",
+          kws:["imaginary","latitude","line","middle","north","south"],
+          model:"It was an imaginary line of latitude across the middle of Korea. It divided the North and the South." },
+        { id:"h33_8", no:"Q8", type:"short",
+          q:"Why were the U.S., Great Britain, China and the USSR fighting in Korea?",
+          hint:"the U.S. and Britain helped South Korea · China feared being invaded · the USSR supported North Korea",
+          kws:["south korea","britain","china","invade","ussr","north korea","support"],
+          model:"The U.S. and Britain fought to help South Korea. China feared being invaded, and the USSR supported North Korea." },
+        { id:"h33_9", no:"Q9", type:"short", think:true,
+          q:"Thinking Question: Why do you think that making sure Korea was either communist or democratic was so important to other countries, namely the US and USSR?",
+          hint:"different political systems · the USSR wanted to spread communism · the US feared it spreading · they didn't trust each other · wanted a government on their side",
+          kws:["communism","democracy","spread","worried","trust","power","side","government"],
+          model:"I think Korea was important because the U.S. and the U.S.S.R. wanted different political systems. The U.S.S.R. wanted to spread communism, but the U.S. was worried about it spreading to more countries. They also didn't trust each other and each feared the other would take power. So both wanted Korea to have a government that was on their side.",
+          note:"윤서 Thinking Answer를 그대로 살려 정리" }
+      ]}
+    ]
+  }
+];
+
+/* 단어장 게임용 4지선다 보기 만들기 (항상 같은 순서로 나오게 고정) */
+const TP_OPTS = TP_VOCAB.map(function(it, i){
+  const n = TP_VOCAB.length;
+  function pick4(field){
+    const idx = [i];
+    let k = 1;
+    while(idx.length < 4 && k < n){
+      const j = (i + k*7 + 3) % n;
+      if(idx.indexOf(j) < 0) idx.push(j);
+      k++;
+    }
+    return idx.map(function(x){ return TP_VOCAB[x][field]; });
+  }
+  return { words: pick4("w"), defs: pick4("def") };
+});
+
+/* ------------------------------ TP 상태 / 저장 ------------------------------ */
+let TP = { tab:"vocab", ch:"21", vmode:"def2word", vfilter:false, ans:{}, self:{}, show:{}, kw:{}, at:0 };
+let TP_T = null;
+
+function tpLoad(){
+  TP = { tab:"vocab", ch:"21", vmode:"def2word", vfilter:false, ans:{}, self:{}, show:{}, kw:{}, at:0 };
+  const raw = lsGet(K.tp, null);
+  if(raw && typeof raw === "object"){
+    if(raw.ans && typeof raw.ans === "object"){
+      Object.keys(raw.ans).forEach(function(k){
+        if(typeof raw.ans[k] === "string" && raw.ans[k] !== "") TP.ans[k] = raw.ans[k];
+      });
+    }
+    if(raw.self && typeof raw.self === "object") TP.self = raw.self;
+    if(raw.show && typeof raw.show === "object") TP.show = raw.show;
+    if(raw.kw && typeof raw.kw === "object") TP.kw = raw.kw;
+    if(raw.tab === "vocab" || raw.tab === "inno" || raw.tab === "sotw") TP.tab = raw.tab;
+    if(raw.vmode === "def2word" || raw.vmode === "word2def" || raw.vmode === "spell") TP.vmode = raw.vmode;
+    if(raw.ch) TP.ch = String(raw.ch);
+    TP.vfilter = !!raw.vfilter;
+    TP.at = raw.at || 0;
+  }
+}
+function tpSaveNow(){
+  TP.at = Date.now();
+  lsSet(K.tp, { v:1, tab:TP.tab, ch:TP.ch, vmode:TP.vmode, vfilter:TP.vfilter, ans:TP.ans, self:TP.self, show:TP.show, kw:TP.kw, at:TP.at });
+}
+function tpSaveSoon(){ clearTimeout(TP_T); TP_T = setTimeout(tpSaveNow, 250); }
+
+function tpAns(id){ const v = TP.ans[id]; return (v===undefined||v===null) ? "" : String(v); }
+/* 단어는 문제 유형(뜻→단어 / 단어→뜻 / 스펠링)마다 답을 따로 저장 */
+function tpvKey(id, mode){ return (mode||TP.vmode).slice(0,2)+':'+id; }
+function tpvAns(it){ const v = TP.ans[tpvKey(it.id)]; return (v===undefined||v===null) ? "" : String(v); }
+function tpvSet(it, v){
+  const k = tpvKey(it.id);
+  if(v === "" || v === null || v === undefined) delete TP.ans[k]; else TP.ans[k] = String(v);
+  tpSaveSoon();
+}
+function tpvGood(it, mode){
+  const a = tpvAns(it);
+  if(!a) return false;
+  const m = mode || TP.vmode;
+  if(m === "def2word") return a === it.w;
+  if(m === "word2def") return a === it.def;
+  return tpSpellOk(it, a);
+}
+function tpvAnyDone(it){
+  return !!(TP.ans["de:"+it.id] || TP.ans["wo:"+it.id] || TP.ans["sp:"+it.id]);
+}
+function tpSet(id, v){
+  const s = (v===undefined||v===null) ? "" : String(v);
+  if(s === "") delete TP.ans[id]; else TP.ans[id] = s;
+  tpSaveSoon();
+}
+function tpFlat(s){
+  return String(s===null||s===undefined?"":s).toLowerCase()
+    .replace(/[\u2018\u2019\u02BC`]/g,"'")
+    .replace(/[^a-z0-9' ]+/g," ")
+    .replace(/\s+/g," ").trim();
+}
+function tpSpellOk(it, s){
+  const a = tpFlat(s);
+  if(!a) return false;
+  return a === tpFlat(it.w);
+}
+function tpKw(it, text){
+  const ans = tpFlat(text);
+  const hit = [], miss = [];
+  (it.kws||[]).forEach(function(k){
+    const alts = String(k).split("|").map(tpFlat).filter(Boolean);
+    const ok = alts.some(function(a){ return ans.indexOf(a) >= 0; });
+    if(ok) hit.push(k); else miss.push(k);
+  });
+  const total = hit.length + miss.length;
+  return { hit:hit, miss:miss, pct: total ? Math.round(hit.length/total*100) : 0 };
+}
+
+/* 문항 목록 */
+function tpInnoItems(){ return TP_INNO; }
+function tpSotwCh(id){
+  for(let i=0;i<TP_SOTW.length;i++){ if(TP_SOTW[i].id === id) return TP_SOTW[i]; }
+  return TP_SOTW[0];
+}
+function tpSotwItems(){
+  const out = [];
+  tpSotwCh(TP.ch).units.forEach(function(u){
+    u.items.forEach(function(it){ out.push(it); });
+  });
+  return out;
+}
+function tpSotwAllItems(){
+  const out = [];
+  TP_SOTW.forEach(function(c){ c.units.forEach(function(u){ out.push.apply(out, u.items); }); });
+  return out;
+}
+function tpChItems(c){
+  const out = [];
+  c.units.forEach(function(u){ out.push.apply(out, u.items); });
+  return out;
+}
+function tpItemByKey(id){
+  for(let i=0;i<TP_INNO.length;i++){ if(TP_INNO[i].id===id) return TP_INNO[i]; }
+  for(let c=0;c<TP_SOTW.length;c++){
+    const units = TP_SOTW[c].units;
+    for(let u=0;u<units.length;u++){
+      for(let k=0;k<units[u].items.length;k++){ if(units[u].items[k].id===id) return units[u].items[k]; }
+    }
+  }
+  return null;
+}
+
+/* ------------------------------ 채점 helpers ------------------------------ */
+function tpObjOk(it){
+  if(it.type === "short") return false;
+  const v = tpAns(it.id);
+  if(!v) return false;
+  if(it.type === "tf") return v === it.ans;
+  return v === it.ans;
+}
+function tpShortState(it){
+  const v = tpAns(it.id);
+  const self = TP.self[it.id] || "";
+  if(self === "O") return "ok";
+  if(self === "X") return "no";
+  if(self === "D") return "mid";
+  return v ? "mid" : "";
+}
+function tpItemDone(it){
+  if(it.type === "short") return !!tpAns(it.id) || !!TP.self[it.id];
+  return !!tpAns(it.id);
+}
+function tpSectionStats(items){
+  let done = 0, mc = 0, mcOk = 0, sh = 0, shOk = 0, shMid = 0;
+  items.forEach(function(it){
+    if(tpItemDone(it)) done++;
+    if(it.type === "short"){
+      sh++;
+      const st = tpShortState(it);
+      if(st === "ok") shOk++; else if(st === "mid") shMid++;
+    }else{
+      mc++;
+      if(tpObjOk(it)) mcOk++;
+    }
+  });
+  return { done:done, total:items.length, mc:mc, mcOk:mcOk, sh:sh, shOk:shOk, shMid:shMid };
+}
+function tpVocabStats(){
+  let done = 0, ok = 0, wrong = 0, any = 0;
+  TP_VOCAB.forEach(function(it){
+    if(tpvAnyDone(it)) any++;
+    if(!tpvAns(it)) return;
+    done++;
+    if(tpvGood(it)) ok++; else wrong++;
+  });
+  return { done:done, ok:ok, wrong:wrong, any:any, total:TP_VOCAB.length };
+}
+
+/* ------------------------------ 화면 조각 ------------------------------ */
+function tpPill(){
+  const v = tpVocabStats();
+  const i = tpSectionStats(tpInnoItems());
+  const s = tpSectionStats(tpSotwAllItems());
+  const done = v.any + i.done + s.done;
+  const total = v.total + i.total + s.total;
+  return '<span class="pill mid" id="tpPill">답함 '+done+' / '+total+'</span>';
+}
+
+function tpOptionsHTML(it){
+  const v = tpAns(it.id);
+  const graded = v !== "";
+  let html = "";
+  (it.options||[]).forEach(function(o){
+    const k = o[0], t = o[1];
+    let cls = "";
+    if(graded){
+      if(v === k) cls = (v === it.ans) ? " ok" : " no";
+      else if(k === it.ans) cls = " ans";
+    }
+    html += '<button type="button" class="tpopt'+cls+'" data-act="tpPick" data-id="'+it.id+'" data-val="'+k+'">'+
+      '<b>'+k+'</b> '+esc(t)+'</button>';
+  });
+  return html;
+}
+function tpTFHTML(it){
+  const v = tpAns(it.id);
+  const graded = v !== "";
+  return '<div class="tprow">'+
+    ["TRUE","FALSE"].map(function(x){
+      let cls = "";
+      if(graded){ if(v===x) cls = (v===it.ans) ? " ok" : " no"; else if(x===it.ans) cls = " ans"; }
+      return '<button type="button" class="tpopt tpopt-inline'+cls+'" data-act="tpPick" data-id="'+it.id+'" data-val="'+x+'">'+x+'</button>';
+    }).join("")+
+  '</div>';
+}
+function tpShortHTML(it){
+  const v = tpAns(it.id);
+  const showModel = !!TP.show["m:"+it.id];
+  const showHint = !!TP.show["h:"+it.id];
+  const kw = TP.kw[it.id];
+  const self = TP.self[it.id] || "";
+  let html = '<textarea class="tptext" data-tptext="'+it.id+'" placeholder="영어로 답을 써 보세요. (한국어 섞여도 괜찮아요)">'+esc(v)+'</textarea>';
+  html += '<div class="tprow">'+
+    '<button type="button" class="btn tiny ghost" data-act="tpHint" data-id="'+it.id+'">'+(showHint?'힌트 닫기':'💡 힌트')+'</button>'+
+    '<button type="button" class="btn tiny ghost" data-act="tpModel" data-id="'+it.id+'">'+(showModel?'모범답안 닫기':'📖 모범답안 보기')+'</button>'+
+    '<button type="button" class="btn tiny ghost" data-act="tpKey" data-id="'+it.id+'">🔑 키워드 채점</button>'+
+  '</div>';
+  if(showHint) html += '<div class="tphint"><b>핵심 포인트</b><br>'+esc(it.hint||'')+'</div>';
+  if(kw){
+    const tone = kw.pct >= 70 ? '충분해요 💙' : (kw.pct >= 40 ? '조금 더 채워 보세요' : '키워드가 많이 빠졌어요');
+    html += '<div class="tpkw">'+
+      kw.hit.map(function(k){ return '<span class="ok">✓ '+esc(k)+'</span>'; }).join("")+
+      kw.miss.map(function(k){ return '<span class="no">✗ '+esc(k)+'</span>'; }).join("")+
+      '</div><div class="tpnote">키워드 '+kw.hit.length+'/'+(kw.hit.length+kw.miss.length)+' · '+tone+'</div>';
+  }
+  if(showModel){
+    html += '<div class="tpmodel"><b>모범답안</b><br>'+esc(it.model||'')+
+      (it.note ? '<div class="tpnote">'+esc(it.note)+'</div>' : '')+'</div>';
+  }
+  html += '<div class="tprow tpself">'+
+    '<span class="tpself-k">스스로 채점</span>'+
+    ['O','D','X'].map(function(x){
+      const lab = x==='O' ? '맞음' : (x==='D' ? '부분' : '틀림');
+      return '<button type="button" class="tpopt tpopt-inline'+(self===x?' on':'')+'" data-act="tpSelf" data-id="'+it.id+'" data-val="'+x+'">'+x+' '+lab+'</button>';
+    }).join("")+
+  '</div>';
+  return html;
+}
+function tpItemCard(it){
+  const st = (it.type === "short") ? tpShortState(it) : (tpObjOk(it) ? "ok" : (tpAns(it.id) ? "no" : ""));
+  const head = '<div class="tpq"><span class="no">'+esc(it.no)+'</span><span>'+
+    (it.think ? '<span class="ins">THINKING QUESTION</span>' : '')+esc(it.q)+'</span></div>';
+  let body = "";
+  if(it.type === "mc") body = tpOptionsHTML(it);
+  else if(it.type === "tf") body = tpTFHTML(it);
+  else body = tpShortHTML(it);
+  let exp = "";
+  if(it.type !== "short" && tpAns(it.id) && it.exp){
+    exp = '<div class="'+((tpObjOk(it))?'tpmodel':'tpexp-no')+'">'+esc(it.exp)+'</div>';
+  }
+  return '<div class="tpitem'+(st?' '+st:'')+'" data-tp="'+it.id+'">'+head+body+exp+'</div>';
+}
+
+/* ------------------------------ ① 단어 ------------------------------ */
+function tpVocabPrompt(it){
+  if(TP.vmode === "word2def"){
+    return '<div class="tpv-w"><b>'+esc(it.w)+'</b><span class="pos">'+esc(it.pos)+'</span>'+
+      '<button type="button" class="tpv-snd" data-act="tpSpeak" data-id="'+it.id+'">🔊</button></div>';
+  }
+  if(TP.vmode === "spell"){
+    return '<div class="tpv-def">'+esc(it.def)+'</div>'+
+      '<div class="tpv-ko">'+esc(it.ko)+' · <i>'+esc(it.pos)+'</i>'+
+      ' <button type="button" class="tpv-snd" data-act="tpSpeak" data-id="'+it.id+'">🔊 힌트</button></div>';
+  }
+  return '<div class="tpv-ko-big">'+esc(it.ko)+'</div><div class="tpv-ko"><i>'+esc(it.pos)+'</i></div>';
+}
+function tpVocabItem(it, i, num){
+  const opts = TP_OPTS[i];
+  const a = tpvAns(it);
+  let inner = "";
+  if(TP.vmode === "spell"){
+    const good = tpSpellOk(it, a);
+    inner = '<input type="text" class="tpv-in'+(a?(good?' ok':' no'):'')+'" data-tpspell="'+it.id+'" value="'+esc(a)+'" '+
+      'placeholder="철자를 써 보세요" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">'+
+      '<div class="tpv-fb">'+(a ? (good ? '✓ 정답이에요' : '✗ 다시 써 보세요') : '')+'</div>';
+    if(a && !good) inner += '<div class="tpnote">정답: <b>'+esc(it.w)+'</b></div>';
+  }else{
+    const list = (TP.vmode === "def2word") ? opts.words : opts.defs;
+    const correct = (TP.vmode === "def2word") ? it.w : it.def;
+    inner = '<div class="tpv-opts">'+list.map(function(t){
+      let cls = "";
+      if(a){
+        if(a === t) cls = (t === correct) ? " ok" : " no";
+        else if(t === correct) cls = " ans";
+      }
+      return '<button type="button" class="tpopt'+(TP.vmode==='def2word'?' tpopt-w':'')+cls+'" data-act="tpvPick" data-id="'+it.id+'" data-val="'+esc(t)+'">'+esc(t)+'</button>';
+    }).join("")+'</div>';
+    if(a) inner += '<div class="tpnote">'+((a===correct)?'✓ 정답 · ':'✗ 정답은 <b>'+esc(correct)+'</b> · ')+
+      (TP.vmode==='def2word' ? esc(it.def) : esc(it.ko))+'</div>';
+  }
+  const st = a ? ((TP.vmode === "spell") ? (tpSpellOk(it,a) ? " ok" : " no") : (a === ((TP.vmode==="def2word")?it.w:it.def) ? " ok" : " no")) : "";
+  return '<div class="tpv'+st+'" data-vid="'+it.id+'">'+
+    '<div class="tpv-n">'+num+'</div>'+tpVocabPrompt(it)+inner+'</div>';
+}
+function tpVocabView(){
+  const v = tpVocabStats();
+  const modes = [["def2word","뜻 → 단어"],["word2def","단어 → 뜻"],["spell","스펠링 쓰기"]];
+  let html = '<div class="card tight">'+
+    '<div class="s4tabs">'+modes.map(function(m){
+      return '<button class="'+(TP.vmode===m[0]?'on':'')+'" data-act="tpMode" data-val="'+m[0]+'">'+m[1]+'</button>';
+    }).join("")+'</div>'+
+    '<div class="tprow" style="margin-top:10px">'+
+      '<button type="button" class="chip sm '+(TP.vfilter?'on':'')+'" data-act="tpVFilter">'+(TP.vfilter?'틀린 단어만 보는 중':'틀린 단어만 보기')+'</button>'+
+      '<span class="tpnote" style="margin:0;align-self:center">답함 '+v.done+' / '+v.total+' · 맞음 '+v.ok+' · 틀림 '+v.wrong+'</span>'+
+    '</div>'+
+    '<div class="tpnote">Vocabulary Review 1–3 (p.32) 30개 + Review 5–7 (p.72) 30개 = <b>60단어</b> · 품사와 영영풀이는 시험지 그대로</div>'+
+  '</div>';
+  const groups = [["R1-3","Vocabulary Review 1–3 · p.32"],["R5-7","Vocabulary Review 5–7 · p.72"]];
+  groups.forEach(function(g){
+    const list = [];
+    TP_VOCAB.forEach(function(it, i){ if(it.g === g[0]) list.push({it:it, i:i}); });
+    const show = list.filter(function(x){
+      if(!TP.vfilter) return true;
+      if(!tpvAns(x.it)) return false;
+      return !tpvGood(x.it);
+    });
+    if(!show.length && TP.vfilter) return;
+    html += '<div class="section-title"><span class="dot"></span>'+esc(g[1])+'<span class="tp-count">'+list.length+'개</span></div>';
+    html += '<div class="card tpvlist">'+
+      show.map(function(x){ return tpVocabItem(x.it, x.i, x.i+1); }).join("")+
+    '</div>';
+  });
+  return html;
+}
+
+/* ------------------------------ ② 리뷰 ------------------------------ */
+function tpInnoView(){
+  const st = tpSectionStats(tpInnoItems());
+  return '<div class="card tight">'+
+    '<div style="font-weight:900;font-size:15px">Innovate Your Brain & Cutting Edge Technology</div>'+
+    '<div class="tpnote">Week 9 Review (p.86–87) · Q1–Q12 · 객관식 '+st.mcOk+'/'+st.mc+' · 서술형 자기점검 '+st.shOk+'/'+st.sh+' (부분 '+st.shMid+')</div>'+
+    '<div class="tpnote">서술형은 <b>키워드 채점 → 모범답안 확인 → 스스로 채점</b> 순서로 하면 실제 시험 대비가 됩니다.</div>'+
+  '</div>'+
+  '<div class="card tpitemlist">'+TP_INNO.map(tpItemCard).join("")+'</div>';
+}
+
+/* ------------------------------ ③ 역사 ------------------------------ */
+function tpSotwView(){
+  const ch = tpSotwCh(TP.ch);
+  const st = tpSectionStats(tpSotwItems());
+  const chips = TP_SOTW.map(function(c){
+    const s = tpSectionStats(tpChItems(c));
+    const on = c.id === TP.ch;
+    return '<button class="chip '+(on?'on':'')+'" data-act="tpCh" data-val="'+c.id+'">'+c.no+
+      ' <span style="font-size:11px;opacity:.75">'+s.mcOk+'/'+s.mc+'</span></button>';
+  }).join("");
+  let body = "";
+  ch.units.forEach(function(u){
+    body += '<div class="section-title"><span class="dot"></span>'+esc(u.name)+'</div>'+
+      '<div class="card tpitemlist">'+u.items.map(tpItemCard).join("")+'</div>';
+  });
+  return '<div class="card tight">'+
+    '<div style="font-weight:900;font-size:15px">Story of the World Vol.4 · '+esc(ch.no)+'</div>'+
+    '<div class="tpnote">'+esc(ch.title)+'</div>'+
+    '<div class="chips" style="margin-top:10px">'+chips+'</div>'+
+    '<div class="tpnote" style="margin-top:10px">객관식 '+st.mcOk+'/'+st.mc+' · 서술형 자기점검 '+st.shOk+'/'+st.sh+' (부분 '+st.shMid+') · 7개 챕터 = 64문항</div>'+
+  '</div>'+body;
+}
+
+function viewTP(){
+  if(CUR !== "ryan"){
+    return '<h1 class="headline">세션 테스트 대비</h1>'+
+      '<p class="sub" style="margin-bottom:14px">윤서(Ryan) 프로필에서 여는 시험 대비 세트예요.</p>'+
+      '<div class="card"><button class="btn primary block" data-act="setProfile" data-val="ryan">🧑 윤서 프로필로 바꾸기</button></div>';
+  }
+  const tabs = [["vocab","① 단어"],["inno","② 리뷰"],["sotw","③ 역사"]];
+  const v = tpVocabStats();
+  const i = tpSectionStats(tpInnoItems());
+  const s = tpSectionStats(tpSotwAllItems());
+  const head = '<div class="s4head card">'+
+      '<span class="s4badge">TWINKLE · SESSION BOOK 4 · WEEK 10 SESSION TEST</span>'+
+      '<div class="s4toprow"><h1 class="headline">세션 테스트 대비</h1>'+tpPill()+'</div>'+
+      '<p class="sub">단어 60 · 리뷰 Q1–Q12 · 역사 7챕터 64문항</p>'+
+      '<div class="s4tabs">'+tabs.map(function(t){
+        return '<button class="'+(TP.tab===t[0]?'on':'')+'" data-act="tpTab" data-val="'+t[0]+'">'+t[1]+'</button>';
+      }).join("")+'</div>'+
+      '<div class="tpstat">'+
+        '<span>단어 <b>'+v.any+'/'+v.total+'</b></span>'+
+        '<span>리뷰 <b>'+i.done+'/'+i.total+'</b></span>'+
+        '<span>역사 <b>'+s.done+'/'+s.total+'</b></span>'+
+        '<button type="button" class="btn tiny ghost" data-act="tpReset" style="margin-left:auto">초기화</button>'+
+      '</div>'+
+    '</div>';
+  let body = "";
+  if(TP.tab === "inno") body = tpInnoView();
+  else if(TP.tab === "sotw") body = tpSotwView();
+  else body = tpVocabView();
+  return head + body;
+}
+
+/* 홈 · 모의고사 설정에 붙는 진입 카드 */
+function tpHomeCard(){
+  const v = tpVocabStats();
+  const i = tpSectionStats(tpInnoItems());
+  const s = tpSectionStats(tpSotwAllItems());
+  const done = v.any + i.done + s.done;
+  const total = v.total + i.total + s.total;
+  const line = done ? ('이어서 · '+done+' / '+total+' 답함') : '아직 안 풀었어요 · '+total+'문항';
+  return '<div class="s4card" data-act="tpOpen" role="button" tabindex="0">'+
+    '<div class="s4card-i">🗂️</div>'+
+    '<div class="s4card-t">'+
+      '<span class="s4card-k">WEEK 10 · SESSION TEST 대비</span>'+
+      '<b>세션 테스트 대비 세트</b>'+
+      '<span>단어 복습 60 · 리뷰 Q1–Q12 · 역사 Ch.21~33</span>'+
+      '<span class="s4card-p">'+line+'</span>'+
+    '</div>'+
+    '<span class="s4card-go">'+(done?'이어서':'시작')+' →</span>'+
+  '</div>';
+}
+function tpEntryCard(){
+  const v = tpVocabStats();
+  const i = tpSectionStats(tpInnoItems());
+  const s = tpSectionStats(tpSotwAllItems());
+  const done = v.any + i.done + s.done;
+  const total = v.total + i.total + s.total;
+  return '<div class="card tight" style="display:flex;gap:11px;align-items:center">'+
+    '<div style="font-size:22px;line-height:1">🗂️</div>'+
+    '<div style="flex:1;min-width:0"><b style="font-size:14px">세션 테스트 대비 세트</b>'+
+      '<div class="sub">단어 60 · 리뷰 12 · 역사 7챕터 64</div>'+
+      '<div class="sub" style="font-weight:800;color:#0a6b5e">'+(done ? ('진행 '+done+' / '+total) : total+'문항')+'</div></div>'+
+    '<button class="btn small primary" data-act="tpOpen">풀기</button>'+
+  '</div>';
+}
+
+/* 단어 발음 */
+function tpSpeak(it){
+  if(!Speech.ok){ toast('이 브라우저는 음성 재생을 지원하지 않아요.'); return; }
+  Speech.say(it.w, prefs.rate || 1);
+}
+function tpPaintSpell(id){
+  const it = null;
+  let target = null;
+  TP_VOCAB.forEach(function(x){ if(x.id === id) target = x; });
+  if(!target) return;
+  const el = document.querySelector('.tpv[data-vid="'+id+'"]');
+  if(!el) return;
+  const inp = el.querySelector('input[data-tpspell]');
+  const fb = el.querySelector('.tpv-fb');
+  const a = tpvAns(target);
+  const good = tpSpellOk(target, a);
+  el.classList.remove("ok","no");
+  if(a){ el.classList.add(good?"ok":"no"); }
+  if(inp){ inp.classList.remove("ok","no"); if(a) inp.classList.add(good?"ok":"no"); }
+  if(fb) fb.textContent = a ? (good ? "✓ 정답이에요" : "✗ 다시 써 보세요") : "";
+}
+
 /* ------------------------------ 앱 상태 / 라우팅 ------------------------------ */
 const S = {
   route:{ name:'home' },
@@ -1816,6 +2942,7 @@ function render(){
   else if(r.name==='manage') html = viewManage();
   else if(r.name==='set') html = viewSet(r.id);
   else if(r.name==='s4') html = viewS4();
+  else if(r.name==='tp') html = viewTP();
   else html = viewHome();
 
   syncHeader();
@@ -1826,7 +2953,7 @@ function render(){
 
 function viewTabbar(){
   const cur = S.route.name;
-  const map = {home:'home', exam:'exam', examRun:'exam', result:'exam', practice:'practice', practiceRun:'practice', practiceDone:'practice', wrong:'wrong', manage:'manage', set:'manage', s4:'exam'};
+  const map = {home:'home', exam:'exam', examRun:'exam', result:'exam', practice:'practice', practiceRun:'practice', practiceDone:'practice', wrong:'wrong', manage:'manage', set:'manage', s4:'exam', tp:'exam'};
   const active = map[cur] || 'home';
   const wcount = wrongbook.length;
   return '<nav class="tabbar">' + TABS.map(t=>{
@@ -1904,7 +3031,7 @@ function viewHome(){
     '<div style="height:14px"></div>'+
     '<button class="btn block" data-act="quickExam" style="background:#fff;color:var(--blue-d);border:0">📝 실전 모의고사 바로 시작</button>'+
   '</section>'+
-  (!isRyan ? s4HomeCard() : '')+
+  (isRyan ? tpHomeCard() : s4HomeCard())+
 
   '<div class="tiles" style="margin-bottom:6px">'+
     '<button class="tile" data-act="tab" data-tab="practice" data-mode="spelling"><span class="ico">🔊</span><b>스펠링 받아쓰기</b><span>발음만 듣고 철자 연습</span></button>'+
@@ -2023,7 +3150,8 @@ function viewRyanExamSetup(){
     '<div style="font-size:13px;color:#4a6a8c;font-weight:800;margin-bottom:6px">시험지 채점 기준 (Grading Rubric)</div>'+
     '<div class="sub">Spelling = 0.5 · Part of Speech = 0.5 · Definition = 0.5 · Sentence (with context clues) = 1 · Bonus = 1<br>'+
     '품사는 <b>n. / noun</b>, <b>v. / verb</b>, <b>adj. / adjective</b>, <b>adv. / adverb</b>, <b>phr.v / phrasal verb</b> 모두 인정돼요. 뜻·예문은 자동 채점 후 직접 고칠 수 있어요.</div>'+
-  '</div>';
+  '</div>'+
+  tpEntryCard();
 }
 
 /* ------------------------------ 시험 출제 ------------------------------ */
@@ -3537,7 +4665,7 @@ function settingsModal(){
     '음성: '+(Speech.ok?'지원됨 (en-US)':'이 브라우저는 음성을 지원하지 않아요')+'<br>'+
     '자동 저장: '+(STORAGE_OK?'켜짐 (이 기기 브라우저에 저장)':'차단됨 — Chrome·Safari로 열어 주세요')+'<br>'+
     '저장 위치: '+esc(K.data)+'<br>'+
-    '<span style="font-size:11.5px;opacity:.8">앱 버전: 2026-12-03 · 윤아+윤서 통합 v3 (세션 4 테스트)</span></div>'+
+    '<span style="font-size:11.5px;opacity:.8">앱 버전: 2026-12-06 · 윤아+윤서 통합 v4 (윤서 세션 테스트 대비)</span></div>'+
     '<div style="height:14px"></div>'+
     '<button class="btn primary block" data-act="closeModal">닫기</button>');
 }
@@ -3709,7 +4837,47 @@ const ACT = {
     saveWrong(); render(); toast('오답노트에서 지웠어요.');
   },
   redoWrong(){ redoWrong(); },
-  redoWrongNow(){ redoWrongNow(); }
+  redoWrongNow(){ redoWrongNow(); },
+
+  /* ---- 윤서 세션 테스트 대비 ---- */
+  tpOpen(){ route({name:'tp'}); },
+  tpTab(el){ TP.tab = el.dataset.val || 'vocab'; tpSaveSoon(); render(); window.scrollTo(0,0); },
+  tpCh(el){ TP.ch = el.dataset.val; tpSaveSoon(); render(); window.scrollTo(0,0); },
+  tpMode(el){ TP.vmode = el.dataset.val; tpSaveSoon(); render(); },
+  tpVFilter(){ TP.vfilter = !TP.vfilter; tpSaveSoon(); render(); },
+  tpPick(el){ tpSet(el.dataset.id, el.dataset.val); render(); },
+  tpvPick(el){
+    let it = null;
+    TP_VOCAB.forEach(function(x){ if(x.id === el.dataset.id) it = x; });
+    if(!it) return;
+    tpvSet(it, el.dataset.val); render();
+  },
+  tpHint(el){ const k = 'h:'+el.dataset.id; TP.show[k] = !TP.show[k]; tpSaveSoon(); render(); },
+  tpModel(el){ const k = 'm:'+el.dataset.id; TP.show[k] = !TP.show[k]; tpSaveSoon(); render(); },
+  tpKey(el){
+    const it = tpItemByKey(el.dataset.id);
+    if(!it) return;
+    TP.kw[it.id] = tpKw(it, tpAns(it.id));
+    tpSaveSoon(); render();
+  },
+  tpSelf(el){
+    const id = el.dataset.id;
+    if(TP.self[id] === el.dataset.val) delete TP.self[id]; else TP.self[id] = el.dataset.val;
+    tpSaveSoon(); render();
+  },
+  tpSpeak(el){
+    let w = '';
+    TP_VOCAB.forEach(function(x){ if(x.id === el.dataset.id) w = x.w; });
+    if(!w) return;
+    if(!Speech.ok){ toast('이 브라우저는 음성 재생을 지원하지 않아요.'); return; }
+    Speech.say(w, prefs.rate || 1);
+  },
+  tpReset(){
+    confirmModal('세션 테스트 대비 초기화', '단어·리뷰·역사 답안과 채점 기록을 모두 지웁니다. 되돌릴 수 없어요.', '초기화', function(){
+      TP = { tab:TP.tab, ch:TP.ch, vmode:TP.vmode, vfilter:false, ans:{}, self:{}, show:{}, kw:{}, at:0 };
+      tpSaveNow(); render(); toast('초기화했어요.');
+    }, true);
+  }
 };
 
 /* ------------------------------ 이벤트 ------------------------------ */
@@ -3732,6 +4900,17 @@ document.addEventListener('input', function(e){
   const t = e.target;
   if(t && t.dataset && t.dataset.s4q) s4Set(t.dataset.s4q, t.value);
 });
+/* 윤서 세션 테스트 대비: 서술형·스펠링도 입력 중에는 다시 그리지 않음 */
+document.addEventListener('input', function(e){
+  const t = e.target;
+  if(!t || !t.dataset) return;
+  if(t.dataset.tptext){ tpSet(t.dataset.tptext, t.value); return; }
+  if(t.dataset.tpspell){
+    let it = null;
+    TP_VOCAB.forEach(function(x){ if(x.id === t.dataset.tpspell) it = x; });
+    if(it){ tpvSet(it, t.value); tpPaintSpell(it.id); }
+  }
+});
 document.addEventListener('change', function(e){
   const t = e.target;
   if(t && t.tagName === 'SELECT' && t.dataset && t.dataset.s4q) s4Set(t.dataset.s4q, t.value);
@@ -3752,10 +4931,10 @@ document.addEventListener('keydown', function(e){
 
 /* 앱이 백그라운드로 가거나 새로고침될 때도 진행 상태 저장 */
 document.addEventListener('visibilitychange', function(){
-  if(document.visibilityState==='hidden'){ saveRun(); s4SaveNow(); }
+  if(document.visibilityState==='hidden'){ saveRun(); s4SaveNow(); tpSaveNow(); }
 });
-window.addEventListener('pagehide', function(){ saveRun(); s4SaveNow(); });
-window.addEventListener('beforeunload', function(){ saveRun(); s4SaveNow(); });
+window.addEventListener('pagehide', function(){ saveRun(); s4SaveNow(); tpSaveNow(); });
+window.addEventListener('beforeunload', function(){ saveRun(); s4SaveNow(); tpSaveNow(); });
 
 /* ------------------------------ 시작 ------------------------------ */
 (function boot(){
