@@ -2771,6 +2771,9 @@ function tpVocabView(){
       show.map(function(x){ return tpVocabItem(x.it, x.i, x.i+1); }).join("")+
     '</div>';
   });
+  if(TP.vfilter && !html.match(/class="tpv/)){
+    html += '<div class="card"><div class="empty"><span class="ico">🌱</span>이 모드에서 틀린 단어가 없어요.<br>다른 모드도 해 봐요!</div></div>';
+  }
   return html;
 }
 
