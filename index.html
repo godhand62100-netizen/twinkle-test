@@ -435,7 +435,11 @@ select.s4sel.no,input.s4in.no{border-color:#f2a2a6;background:#fff6f6}
 .tpv-w{font-size:16px;font-weight:900}
 .tpv-ko-big{font-size:16px;font-weight:900}
 .tpv-def{font-size:13.5px;line-height:1.5}
+.tpv-def-big{font-size:15px;font-weight:800;line-height:1.5;color:var(--ink)}
+.tpv-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:5px}
+.tpv-meta .pos{margin-left:0}
 .tpv-ko{font-size:12px;color:var(--muted);margin-top:2px}
+.tpv-koreveal{font-size:12.5px;font-weight:800;color:#8a5a00;background:#fff8e6;border:1px solid #f0d49a;border-radius:8px;padding:3px 8px;margin-top:6px;display:inline-block}
 .tpv .pos{font-size:10.5px;font-weight:900;color:#127f6d;border:1px solid #bfe9e0;border-radius:6px;padding:1px 5px;margin-left:6px;vertical-align:2px}
 .tpv-snd{border:0;background:#eef8f6;color:#0a5f54;border-radius:8px;padding:3px 8px;font-size:11.5px;font-weight:800;margin-left:6px;cursor:pointer;font-family:inherit}
 .tpv-opts{display:grid;gap:6px;margin-top:7px}
@@ -2703,17 +2707,26 @@ function tpItemCard(it){
 }
 
 /* ------------------------------ ① 단어 ------------------------------ */
+/* 문제는 모두 영영풀이(영어 정의) 기준. 한국어 뜻은 '한국어 힌트' 버튼을 눌렀을 때만 보인다. */
 function tpVocabPrompt(it){
+  const koOn = !!TP.show["ko:"+it.id];
+  const posTag = '<span class="pos">'+esc(it.pos)+'</span>';
+  const koBtn = '<button type="button" class="tpv-snd" data-act="tpvHintKo" data-id="'+it.id+'">'+
+    (koOn ? '한국어 숨기기' : '한국어 힌트')+'</button>';
+  const koLine = koOn ? '<div class="tpv-koreveal">'+esc(it.ko)+'</div>' : '';
   if(TP.vmode === "word2def"){
-    return '<div class="tpv-w"><b>'+esc(it.w)+'</b><span class="pos">'+esc(it.pos)+'</span>'+
-      '<button type="button" class="tpv-snd" data-act="tpSpeak" data-id="'+it.id+'">🔊</button></div>';
+    return '<div class="tpv-w"><b>'+esc(it.w)+'</b>'+posTag+
+      '<button type="button" class="tpv-snd" data-act="tpSpeak" data-id="'+it.id+'">🔊</button></div>'+
+      '<div class="tpv-meta">'+koBtn+'</div>'+koLine;
   }
   if(TP.vmode === "spell"){
-    return '<div class="tpv-def">'+esc(it.def)+'</div>'+
-      '<div class="tpv-ko">'+esc(it.ko)+' · <i>'+esc(it.pos)+'</i>'+
-      ' <button type="button" class="tpv-snd" data-act="tpSpeak" data-id="'+it.id+'">🔊 힌트</button></div>';
+    return '<div class="tpv-def-big">'+esc(it.def)+'</div>'+
+      '<div class="tpv-meta">'+posTag+koBtn+
+      '<button type="button" class="tpv-snd" data-act="tpSpeak" data-id="'+it.id+'">🔊 발음 듣기</button></div>'+koLine;
   }
-  return '<div class="tpv-ko-big">'+esc(it.ko)+'</div><div class="tpv-ko"><i>'+esc(it.pos)+'</i></div>';
+  /* def2word: 영영풀이 → 단어 */
+  return '<div class="tpv-def-big">'+esc(it.def)+'</div>'+
+    '<div class="tpv-meta">'+posTag+koBtn+'</div>'+koLine;
 }
 function tpVocabItem(it, i, num){
   const opts = TP_OPTS[i];
@@ -2724,7 +2737,7 @@ function tpVocabItem(it, i, num){
     inner = '<input type="text" class="tpv-in'+(a?(good?' ok':' no'):'')+'" data-tpspell="'+it.id+'" value="'+esc(a)+'" '+
       'placeholder="철자를 써 보세요" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">'+
       '<div class="tpv-fb">'+(a ? (good ? '✓ 정답이에요' : '✗ 다시 써 보세요') : '')+'</div>';
-    if(a && !good) inner += '<div class="tpnote">정답: <b>'+esc(it.w)+'</b></div>';
+    inner += '<div class="tpv-ansnote tpnote">'+(a ? (good ? esc(it.w)+' ('+esc(it.pos)+') · '+esc(it.ko) : '정답: <b>'+esc(it.w)+'</b> ('+esc(it.pos)+') · '+esc(it.ko)) : '')+'</div>';
   }else{
     const list = (TP.vmode === "def2word") ? opts.words : opts.defs;
     const correct = (TP.vmode === "def2word") ? it.w : it.def;
@@ -2736,8 +2749,15 @@ function tpVocabItem(it, i, num){
       }
       return '<button type="button" class="tpopt'+(TP.vmode==='def2word'?' tpopt-w':'')+cls+'" data-act="tpvPick" data-id="'+it.id+'" data-val="'+esc(t)+'">'+esc(t)+'</button>';
     }).join("")+'</div>';
-    if(a) inner += '<div class="tpnote">'+((a===correct)?'✓ 정답 · ':'✗ 정답은 <b>'+esc(correct)+'</b> · ')+
-      (TP.vmode==='def2word' ? esc(it.def) : esc(it.ko))+'</div>';
+    if(a){
+      if(TP.vmode === 'def2word'){
+        inner += '<div class="tpnote">'+(a===correct?'✓ 정답 · ':'✗ 정답은 ')+
+          '<b>'+esc(it.w)+'</b> ('+esc(it.pos)+') · '+esc(it.ko)+'</div>';
+      }else{
+        inner += '<div class="tpnote">'+(a===correct?'✓ 정답 · ':'✗ 정답은 <b>'+esc(it.def)+'</b> · ')+
+          esc(it.ko)+'</div>';
+      }
+    }
   }
   const st = a ? ((TP.vmode === "spell") ? (tpSpellOk(it,a) ? " ok" : " no") : (a === ((TP.vmode==="def2word")?it.w:it.def) ? " ok" : " no")) : "";
   return '<div class="tpv'+st+'" data-vid="'+it.id+'">'+
@@ -2745,7 +2765,7 @@ function tpVocabItem(it, i, num){
 }
 function tpVocabView(){
   const v = tpVocabStats();
-  const modes = [["def2word","뜻 → 단어"],["word2def","단어 → 뜻"],["spell","스펠링 쓰기"]];
+  const modes = [["def2word","영영풀이 → 단어"],["word2def","단어 → 영영풀이"],["spell","스펠링 쓰기"]];
   let html = '<div class="card tight">'+
     '<div class="s4tabs">'+modes.map(function(m){
       return '<button class="'+(TP.vmode===m[0]?'on':'')+'" data-act="tpMode" data-val="'+m[0]+'">'+m[1]+'</button>';
@@ -2755,6 +2775,7 @@ function tpVocabView(){
       '<span class="tpnote" style="margin:0;align-self:center">답함 '+v.done+' / '+v.total+' · 맞음 '+v.ok+' · 틀림 '+v.wrong+'</span>'+
     '</div>'+
     '<div class="tpnote">Vocabulary Review 1–3 (p.32) 30개 + Review 5–7 (p.72) 30개 = <b>60단어</b> · 품사와 영영풀이는 시험지 그대로</div>'+
+    '<div class="tpnote">시험지처럼 <b>영영풀이(영어 정의)</b>로 풀어요. 한국어 뜻은 <b>한국어 힌트</b> 버튼이나 채점 뒤에만 보여요.</div>'+
   '</div>';
   const groups = [["R1-3","Vocabulary Review 1–3 · p.32"],["R5-7","Vocabulary Review 5–7 · p.72"]];
   groups.forEach(function(g){
@@ -2896,6 +2917,8 @@ function tpPaintSpell(id){
   if(a){ el.classList.add(good?"ok":"no"); }
   if(inp){ inp.classList.remove("ok","no"); if(a) inp.classList.add(good?"ok":"no"); }
   if(fb) fb.textContent = a ? (good ? "✓ 정답이에요" : "✗ 다시 써 보세요") : "";
+  const nt = el.querySelector('.tpv-ansnote');
+  if(nt) nt.innerHTML = a ? (good ? esc(target.w)+' ('+esc(target.pos)+') · '+esc(target.ko) : '정답: <b>'+esc(target.w)+'</b> ('+esc(target.pos)+') · '+esc(target.ko)) : "";
 }
 
 /* ------------------------------ 앱 상태 / 라우팅 ------------------------------ */
@@ -4856,6 +4879,7 @@ const ACT = {
     tpvSet(it, el.dataset.val); render();
   },
   tpHint(el){ const k = 'h:'+el.dataset.id; TP.show[k] = !TP.show[k]; tpSaveSoon(); render(); },
+  tpvHintKo(el){ const k = 'ko:'+el.dataset.id; TP.show[k] = !TP.show[k]; tpSaveSoon(); render(); },
   tpModel(el){ const k = 'm:'+el.dataset.id; TP.show[k] = !TP.show[k]; tpSaveSoon(); render(); },
   tpKey(el){
     const it = tpItemByKey(el.dataset.id);
