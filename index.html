@@ -5088,8 +5088,7 @@ document.addEventListener('input', function(e){
 /* 윤서 세션 테스트 대비: 서술형·스펠링도 입력 중에는 다시 그리지 않음 */
 document.addEventListener('input', function(e){
   const t = e.target;
-  if(!t || !t.dataset) return;
-  if(!t || !t.isConnected) return;
+  if(!t || !t.dataset || !t.isConnected) return;
   if(t.dataset.tptext){ tpSet(t.dataset.tptext, t.value); return; }
   if(t.dataset.tpspell){
     let it = null;
