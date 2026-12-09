@@ -1434,11 +1434,13 @@ function s4ItemOk(id){
 }
 
 /* ------------------------------ 상태 / 저장 ------------------------------ */
-let S4 = { answers:{}, graded:false, filter:false, tab:"A", at:0 };
+/* retry: '틀린 문제만' 다시 풀기 모드. redoIds에 든 문항은 redoAns의 새 답을 쓰고,
+   채점하기 전까지는 정답·해설(.s4exp)과 맞고 틀림 표시를 보여 주지 않는다. */
+let S4 = { answers:{}, graded:false, filter:false, tab:"A", at:0, retry:false, redoIds:[], redoAns:{} };
 
 function s4Load(){
   const raw = lsGet(K.s4, null);
-  S4 = { answers:{}, graded:false, filter:false, tab:"A", at:0 };
+  S4 = { answers:{}, graded:false, filter:false, tab:"A", at:0, retry:false, redoIds:[], redoAns:{} };
   if(raw && typeof raw==='object'){
     if(raw.answers && typeof raw.answers==='object'){
       Object.keys(raw.answers).forEach(function(k){
@@ -1450,12 +1452,28 @@ function s4Load(){
     S4.filter = !!raw.filter;
     S4.tab = (raw.tab==='B'||raw.tab==='C'||raw.tab==='R') ? raw.tab : 'A';
     S4.at = raw.at || 0;
+    S4.retry = !!raw.retry;
+    if(raw.redoAns && typeof raw.redoAns==='object'){
+      Object.keys(raw.redoAns).forEach(function(k){
+        const v = raw.redoAns[k];
+        if(typeof v==='string' && v!=='') S4.redoAns[k]=v;
+      });
+    }
+    if(Array.isArray(raw.redoIds)) S4.redoIds = raw.redoIds.slice();
   }
   if(S4.tab==='R' && !S4.graded) S4.tab = 'A';
+  /* 다시 풀기 상태는 채점된 뒤 '틀린 문제만'이 켜져 있을 때만 유효하다 */
+  if(!S4.graded || !S4.filter) S4.retry = false;
+  if(S4.retry){
+    S4.redoIds = S4.redoIds.filter(function(id){ return !!s4Map()[id]; });
+    if(!S4.redoIds.length) S4.retry = false;
+  }
+  if(!S4.retry){ S4.redoIds = []; S4.redoAns = {}; }
 }
 function s4SaveNow(){
   S4.at = Date.now();
-  lsSet(K.s4, { v:1, answers:S4.answers, graded:S4.graded, filter:S4.filter, tab:S4.tab, at:S4.at });
+  lsSet(K.s4, { v:1, answers:S4.answers, graded:S4.graded, filter:S4.filter, tab:S4.tab, at:S4.at,
+    retry:S4.retry, redoIds:S4.redoIds, redoAns:S4.redoAns });
 }
 let s4SaveT = null;
 function s4SaveSoon(){
@@ -1463,28 +1481,60 @@ function s4SaveSoon(){
   s4SaveT = setTimeout(s4SaveNow, 250);
 }
 
+/* 현재 화면에 보이는 답 (다시 풀기 중인 문항은 새로 쓴 답, 없으면 빈칸) */
 function s4val(id){
+  const src = s4RetryOn(id) ? S4.redoAns : S4.answers;
+  const v = src[id];
+  return (v===undefined||v===null) ? '' : v;
+}
+/* 저장된 원래 답 (점수·결과·오답 목록은 항상 이 답 기준) */
+function s4raw(id){
   const v = S4.answers[id];
   return (v===undefined||v===null) ? '' : v;
 }
+function s4rawOk(id){
+  const it = s4Map()[id];
+  if(!it) return false;
+  const v = s4raw(id);
+  return v!=='' && !!it.check(v);
+}
+function s4RetryOn(id){
+  return !!(S4.retry && S4.redoIds && S4.redoIds.indexOf(id)>=0);
+}
+/* 채점 표시(맞고 틀림 색·정답·해설)를 그릴지. 다시 풀기 중에는 그리지 않는다. */
+function s4DisplayGraded(){
+  return !!S4.graded && !S4.retry;
+}
+/* '틀린 문제만'에서 이 문항을 숨길지 */
+function s4HideWrongOnly(id){
+  if(!(S4.graded && S4.filter)) return false;
+  if(S4.retry) return !s4RetryOn(id);
+  return s4ItemOk(id);
+}
+function s4GroupHide(subs){
+  if(!(S4.graded && S4.filter)) return false;
+  if(S4.retry) return !subs.some(function(s){ return s4RetryOn(s.id); });
+  return subs.every(function(s){ return s4ItemOk(s.id); });
+}
 function s4Set(id, val){
   const v = (val===undefined||val===null) ? '' : String(val);
-  if(v==='') delete S4.answers[id]; else S4.answers[id]=v;
+  const target = s4RetryOn(id) ? S4.redoAns : S4.answers;
+  if(v==='') delete target[id]; else target[id]=v;
   s4SaveSoon();
-  if(S4.graded) s4PaintItem(id);
+  if(s4DisplayGraded()) s4PaintItem(id);
   s4PaintProgress();
 }
 
 function s4Progress(){
   let done = 0;
-  s4All().forEach(function(x){ if(s4val(x.id)!=='') done++; });
+  s4All().forEach(function(x){ if(s4raw(x.id)!=='') done++; });
   return { done:done, total:s4All().length };
 }
 function s4Stats(){
   const st = { A:[0,0], B:[0,0], C:[0,0] };
   s4All().forEach(function(x){
     st[x.sec][1]++;
-    if(s4ItemOk(x.id)) st[x.sec][0]++;
+    if(s4rawOk(x.id)) st[x.sec][0]++;
   });
   return st;
 }
@@ -1511,11 +1561,12 @@ function s4PaintProgress(){
 function s4PaintItem(id){
   const el = document.querySelector('.s4item[data-q="'+id+'"]');
   if(!el) return;
+  const g = s4DisplayGraded();
   const ok = s4ItemOk(id);
-  const st = S4.graded ? (ok ? "ok" : "no") : "";
+  const st = g ? (ok ? "ok" : "no") : "";
   el.classList.remove("ok","no");
   if(st) el.classList.add(st);
-  el.classList.toggle("hide", !!(S4.graded && S4.filter && ok));
+  el.classList.toggle("hide", s4HideWrongOnly(id));
   const sel = el.querySelector('select[data-s4q]');
   if(sel){ sel.classList.remove("ok","no"); if(st) sel.classList.add(st); }
   const inp = el.querySelector('input[data-s4q]');
@@ -1524,11 +1575,11 @@ function s4PaintItem(id){
   Array.prototype.forEach.call(boxes, function(box){ s4PaintChoice(box, id); });
 }
 function s4PaintChoice(box, id){
-  const v = s4val(id), ans = s4AnsOf(id);
+  const v = s4val(id), ans = s4AnsOf(id), g = s4DisplayGraded();
   Array.prototype.forEach.call(box.querySelectorAll("button[data-s4]"), function(b){
     const val = b.dataset.val;
     let cls = "";
-    if(S4.graded){
+    if(g){
       if(v && v===val) cls = s4ItemOk(id) ? "ok" : "no";
       else if(val===ans) cls = "ans";
     }else if(v===val){
@@ -1545,15 +1596,16 @@ function s4QHead(no, inst, unit, prompt){
     (prompt ? esc(prompt) : '')+'</span></div>';
 }
 function s4ItemWrap(id, sec, inner, expHtml){
+  const g = s4DisplayGraded();
   const ok = s4ItemOk(id);
-  const st = S4.graded ? (ok ? "ok" : "no") : "";
-  const hide = (S4.graded && S4.filter && ok) ? " hide" : "";
+  const st = g ? (ok ? "ok" : "no") : "";
+  const hide = s4HideWrongOnly(id) ? " hide" : "";
   return '<div class="s4item '+st+hide+'" data-q="'+id+'" data-sec="'+sec+'">'+
     inner + '<div class="s4exp">'+expHtml+'</div></div>';
 }
 function s4VocabSelect(id){
   const v = s4val(id);
-  const st = S4.graded ? (s4ItemOk(id) ? " ok" : " no") : "";
+  const st = s4DisplayGraded() ? (s4ItemOk(id) ? " ok" : " no") : "";
   let opts = '<option value=""'+(v===''?' selected':'')+'>—</option>';
   "ABCDEFGHIJ".split("").forEach(function(ch){
     opts += '<option value="'+ch+'"'+(v===ch?' selected':'')+'>'+ch+'</option>';
@@ -1562,7 +1614,7 @@ function s4VocabSelect(id){
 }
 function s4Select(id, options, placeholder, extra){
   const v = s4val(id);
-  const st = S4.graded ? (s4ItemOk(id) ? " ok" : " no") : "";
+  const st = s4DisplayGraded() ? (s4ItemOk(id) ? " ok" : " no") : "";
   let opts = '<option value="">'+esc(placeholder||'선택')+'</option>';
   options.forEach(function(o){
     opts += '<option value="'+esc(o)+'"'+(v===o?' selected':'')+'>'+esc(o)+'</option>';
@@ -1571,16 +1623,16 @@ function s4Select(id, options, placeholder, extra){
 }
 function s4Text(id, ph){
   const v = s4val(id);
-  const st = S4.graded ? (s4ItemOk(id) ? " ok" : " no") : "";
+  const st = s4DisplayGraded() ? (s4ItemOk(id) ? " ok" : " no") : "";
   return '<input type="text" class="s4in'+st+'" data-s4q="'+id+'" value="'+esc(v)+'" placeholder="'+esc(ph||'')+'" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">';
 }
 function s4Choices(id, options, col){
-  const v = s4val(id), ans = s4AnsOf(id);
+  const v = s4val(id), ans = s4AnsOf(id), g = s4DisplayGraded();
   const btns = options.map(function(o){
     const val = (typeof o === "string") ? o : o.k;
     const txt = (typeof o === "string") ? o : o.t;
     let cls = "";
-    if(S4.graded){
+    if(g){
       if(v && v===val) cls = s4ItemOk(id) ? "ok" : "no";
       else if(val===ans) cls = "ans";
     }else if(v===val){
@@ -1620,8 +1672,7 @@ function s4ViewA(){
 function s4ViewB(){
   const groups = S4_GRAMMAR.map(function(q){
     if(q.subs){
-      const allOk = S4.graded && q.subs.every(function(s){ return s4ItemOk(s.id); });
-      const hide = (S4.graded && S4.filter && allOk) ? " hide" : "";
+      const hide = s4GroupHide(q.subs) ? " hide" : "";
       const subs = q.subs.map(function(s){
         const inner = '<div class="s4slab">'+esc(s.label)+'</div>'+s4Control(s);
         return s4ItemWrap(s.id, "B", inner, "정답 <b>"+esc(s.ansLabel||s.ans)+"</b> · "+s.exp);
@@ -1680,14 +1731,14 @@ function s4ResultHTML(){
       '<p class="lead">아직 채점 전이에요. A·B·C를 다 풀고 <b>채점하기</b>를 누르면 점수와 오답 해설을 볼 수 있어요.</p></div>';
   }
   const sc = s4Score(), st = sc.st;
-  const wrongs = s4All().filter(function(x){ return !s4ItemOk(x.id); });
+  const wrongs = s4All().filter(function(x){ return !s4rawOk(x.id); });
   const setRows = S4_VOCAB.map(function(set){
     let ok = 0;
-    set.items.forEach(function(it){ if(s4ItemOk(it.id)) ok++; });
+    set.items.forEach(function(it){ if(s4rawOk(it.id)) ok++; });
     return '<div class="partrow"><span class="nm">'+esc(set.title)+'</span><span class="dt">'+ok+' / '+set.items.length+'</span></div>';
   }).join("");
   const wrongList = wrongs.length ? wrongs.map(function(x){
-    const given = s4val(x.id);
+    const given = s4raw(x.id);
     return '<div class="s4wrong"><span class="wk">'+esc(x.label)+'</span>'+
       '<span class="wv">내 답 <b>'+esc(given || '—')+'</b></span>'+
       '<span class="wa">정답 <b>'+esc(x.ans)+'</b></span></div>';
@@ -1723,7 +1774,7 @@ function s4FooterNav(){
     '<div class="sub" style="margin-bottom:10px">'+
       (S4.tab==='R' ? '각 탭으로 돌아가면 틀린 문제의 정답과 해설을 볼 수 있어요.'
                     : '다 풀었으면 채점해 보세요. 답은 자동으로 저장돼요.')+'</div>'+
-    '<button class="btn primary block" data-act="s4Grade">'+(S4.graded?'다시 채점하기':'채점하기')+'</button>'+
+    '<button class="btn primary block" data-act="s4Grade">'+(s4DisplayGraded()?'다시 채점하기':'채점하기')+'</button>'+
     (nextLabel ? '<div style="height:8px"></div><button class="btn block ghost" data-act="s4Tab" data-val="'+order[i+1]+'">다음 · '+nextLabel+'</button>' : '')+
   '</div>';
 }
@@ -1754,10 +1805,11 @@ function viewS4(){
         return '<button class="'+(S4.tab===t.v?'on':'')+'" data-act="s4Tab" data-val="'+t.v+'">'+t.t+'</button>';
       }).join("")+'</div>'+
       '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:nowrap">'+
-        '<button class="btn primary small" data-act="s4Grade" style="flex:1">'+(S4.graded?'다시 채점하기':'채점하기')+'</button>'+
-        (S4.graded ? '<button class="btn small '+(S4.filter?'pink':'ghost')+'" data-act="s4Filter">'+(S4.filter?'틀린 것만':'틀린 문제만')+'</button>' : '')+
+        '<button class="btn primary small" data-act="s4Grade" style="flex:1">'+(s4DisplayGraded()?'다시 채점하기':'채점하기')+'</button>'+
+        (S4.graded ? '<button class="btn small '+(S4.filter?'pink':'ghost')+'" data-act="s4Filter">'+(S4.filter?(S4.retry?'다시 푸는 중':'틀린 것만'):'틀린 문제만')+'</button>' : '')+
         '<button class="btn small ghost" data-act="s4Reset">초기화</button>'+
       '</div>'+
+      (S4.retry ? '<div class="sub" style="margin-top:8px;font-weight:800;color:#a3620b">틀린 문제만 다시 푸는 중 — 새로 답하고 <b>채점하기</b>를 누르기 전에는 정답·해설이 보이지 않아요.</div>' : '')+
       (sc ? '<div class="s4summaryline" id="s4Summary">정답 '+sc.ok+' / '+sc.total+' ('+sc.pct+'점)</div>' : '')+
     '</div>';
 
@@ -1771,9 +1823,44 @@ function viewS4(){
 }
 
 /* ------------------------------ 채점 / 초기화 ------------------------------ */
+/* '틀린 문제만' 켜기: 지금 틀린 문항만 골라 빈 답으로 새로 풀게 한다 */
+function s4EnterRetry(){
+  const ids = s4All().filter(function(x){ return !s4rawOk(x.id); }).map(function(x){ return x.id; });
+  S4.redoIds = ids;
+  S4.redoAns = {};
+  S4.retry = ids.length > 0;
+  if(S4.retry){
+    if(S4.tab === 'R'){
+      const first = s4Map()[ids[0]];
+      S4.tab = (first && first.sec) ? first.sec : 'A';
+    }
+  }else{
+    S4.filter = false;
+    toast('틀린 문제가 없어요. 전부 맞았어요! 🎉');
+  }
+}
+/* '틀린 문제만' 끄기: 새로 쓴 답은 버리고 원래 채점 결과로 돌아간다 */
+function s4ExitRetry(){
+  S4.retry = false;
+  S4.redoIds = [];
+  S4.redoAns = {};
+}
+/* 채점하기: 다시 풀기에서 새로 쓴 답을 원래 답에 반영한다 */
+function s4CommitRetry(){
+  if(!S4.retry) return;
+  S4.redoIds.forEach(function(id){
+    const v = S4.redoAns[id];
+    if(v===undefined||v===null||v==='') delete S4.answers[id];
+    else S4.answers[id] = String(v);
+  });
+  S4.retry = false;
+  S4.redoIds = [];
+  S4.redoAns = {};
+}
 function s4Grade(){
   const p = s4Progress();
   if(!p.done){ toast('먼저 문제를 풀어 주세요.'); return; }
+  s4CommitRetry();
   S4.graded = true;
   S4.tab = 'R';
   s4SaveNow();
@@ -1784,7 +1871,7 @@ function s4Grade(){
 }
 function s4ResetAsk(){
   confirmModal('세션 4 테스트 초기화', '답한 78문항과 채점 결과를 모두 지웁니다. 되돌릴 수 없어요.', '초기화', function(){
-    S4 = { answers:{}, graded:false, filter:false, tab:'A', at:0 };
+    S4 = { answers:{}, graded:false, filter:false, tab:'A', at:0, retry:false, redoIds:[], redoAns:{} };
     s4SaveNow();
     render();
     toast('초기화했어요.');
@@ -2465,11 +2552,15 @@ const TP_OPTS = TP_VOCAB.map(function(it, i){
 });
 
 /* ------------------------------ TP 상태 / 저장 ------------------------------ */
-let TP = { tab:"vocab", ch:"21", vmode:"def2word", vfilter:false, ans:{}, self:{}, show:{}, kw:{}, at:0 };
+/* redo: '틀린 단어만 보기' 다시 풀기 목록. ids는 목록 고정, pending은 아직 새 답을 넣지 않은 단어.
+   pending인 단어는 정답·해설(.tpv-ansnote)을 감추고 빈 답으로 보여 준다. */
+let TP = { tab:"vocab", ch:"21", vmode:"def2word", vfilter:false, ans:{}, self:{}, show:{}, kw:{}, at:0,
+  redo:{ ids:[], pending:{} } };
 let TP_T = null;
 
 function tpLoad(){
-  TP = { tab:"vocab", ch:"21", vmode:"def2word", vfilter:false, ans:{}, self:{}, show:{}, kw:{}, at:0 };
+  TP = { tab:"vocab", ch:"21", vmode:"def2word", vfilter:false, ans:{}, self:{}, show:{}, kw:{}, at:0,
+    redo:{ ids:[], pending:{} } };
   const raw = lsGet(K.tp, null);
   if(raw && typeof raw === "object"){
     if(raw.ans && typeof raw.ans === "object"){
@@ -2485,30 +2576,77 @@ function tpLoad(){
     if(raw.ch) TP.ch = String(raw.ch);
     TP.vfilter = !!raw.vfilter;
     TP.at = raw.at || 0;
+    if(raw.redo && typeof raw.redo === "object"){
+      if(Array.isArray(raw.redo.ids)) TP.redo.ids = raw.redo.ids.filter(function(k){ return typeof k === "string"; });
+      if(raw.redo.pending && typeof raw.redo.pending === "object"){
+        Object.keys(raw.redo.pending).forEach(function(k){
+          if(raw.redo.pending[k]) TP.redo.pending[k] = true;
+        });
+      }
+    }
+  }
+  if(TP.vfilter){
+    if(!TP.redo.ids.length) tpStartRedo();
+  }else{
+    tpEndRedo();
   }
 }
 function tpSaveNow(){
   TP.at = Date.now();
-  lsSet(K.tp, { v:1, tab:TP.tab, ch:TP.ch, vmode:TP.vmode, vfilter:TP.vfilter, ans:TP.ans, self:TP.self, show:TP.show, kw:TP.kw, at:TP.at });
+  lsSet(K.tp, { v:1, tab:TP.tab, ch:TP.ch, vmode:TP.vmode, vfilter:TP.vfilter, ans:TP.ans, self:TP.self, show:TP.show, kw:TP.kw, at:TP.at, redo:TP.redo });
 }
 function tpSaveSoon(){ clearTimeout(TP_T); TP_T = setTimeout(tpSaveNow, 250); }
 
 function tpAns(id){ const v = TP.ans[id]; return (v===undefined||v===null) ? "" : String(v); }
 /* 단어는 문제 유형(뜻→단어 / 단어→뜻 / 스펠링)마다 답을 따로 저장 */
 function tpvKey(id, mode){ return (mode||TP.vmode).slice(0,2)+':'+id; }
-function tpvAns(it){ const v = TP.ans[tpvKey(it.id)]; return (v===undefined||v===null) ? "" : String(v); }
+/* 저장된 원래 답 (통계·필터 기준) */
+function tpvRawAns(it){ const v = TP.ans[tpvKey(it.id)]; return (v===undefined||v===null) ? "" : String(v); }
+/* 화면에 보이는 답 (다시 풀기 중이고 아직 새 답이 없으면 빈칸) */
+function tpvAns(it){
+  const k = tpvKey(it.id);
+  if(TP.redo && TP.redo.pending && TP.redo.pending[k]) return "";
+  const v = TP.ans[k];
+  return (v===undefined||v===null) ? "" : String(v);
+}
 function tpvSet(it, v){
   const k = tpvKey(it.id);
+  if(TP.redo && TP.redo.pending) delete TP.redo.pending[k];
   if(v === "" || v === null || v === undefined) delete TP.ans[k]; else TP.ans[k] = String(v);
   tpSaveSoon();
 }
-function tpvGood(it, mode){
-  const a = tpvAns(it);
+function tpvCheck(it, a, mode){
   if(!a) return false;
   const m = mode || TP.vmode;
   if(m === "def2word") return a === it.w;
   if(m === "word2def") return a === it.def;
   return tpSpellOk(it, a);
+}
+function tpvGood(it){
+  return tpvCheck(it, tpvAns(it));
+}
+function tpvRawGood(it){
+  return tpvCheck(it, tpvRawAns(it));
+}
+/* 지금 모드에서 틀린 단어 키 모으기 */
+function tpRedoKeys(){
+  const out = [];
+  TP_VOCAB.forEach(function(it){
+    if(!tpvRawAns(it)) return;
+    if(tpvRawGood(it)) return;
+    out.push(tpvKey(it.id));
+  });
+  return out;
+}
+/* 다시 풀기 시작: 틀린 단어 목록을 고정하고, 새 답을 넣을 때까지 답·정답을 감춘다 */
+function tpStartRedo(){
+  const ids = tpRedoKeys();
+  const pending = {};
+  ids.forEach(function(k){ pending[k] = true; });
+  TP.redo = { ids:ids, pending:pending };
+}
+function tpEndRedo(){
+  TP.redo = { ids:[], pending:{} };
 }
 function tpvAnyDone(it){
   return !!(TP.ans["de:"+it.id] || TP.ans["wo:"+it.id] || TP.ans["sp:"+it.id]);
@@ -2614,9 +2752,10 @@ function tpVocabStats(){
   let done = 0, ok = 0, wrong = 0, any = 0;
   TP_VOCAB.forEach(function(it){
     if(tpvAnyDone(it)) any++;
-    if(!tpvAns(it)) return;
+    const a = tpvRawAns(it);
+    if(!a) return;
     done++;
-    if(tpvGood(it)) ok++; else wrong++;
+    if(tpvRawGood(it)) ok++; else wrong++;
   });
   return { done:done, ok:ok, wrong:wrong, any:any, total:TP_VOCAB.length };
 }
@@ -2774,6 +2913,7 @@ function tpVocabView(){
       '<button type="button" class="chip sm '+(TP.vfilter?'on':'')+'" data-act="tpVFilter">'+(TP.vfilter?'틀린 단어만 보는 중':'틀린 단어만 보기')+'</button>'+
       '<span class="tpnote" style="margin:0;align-self:center">답함 '+v.done+' / '+v.total+' · 맞음 '+v.ok+' · 틀림 '+v.wrong+'</span>'+
     '</div>'+
+    ((TP.vfilter && Object.keys(TP.redo.pending).length) ? '<div class="tpnote" style="font-weight:800;color:#a3620b">틀린 단어만 다시 푸는 중 — 새로 답하기 전에는 정답이 보이지 않아요.</div>' : '')+
     '<div class="tpnote">Vocabulary Review 1–3 (p.32) 30개 + Review 5–7 (p.72) 30개 = <b>60단어</b> · 품사와 영영풀이는 시험지 그대로</div>'+
     '<div class="tpnote">시험지처럼 <b>영영풀이(영어 정의)</b>로 풀어요. 한국어 뜻은 <b>한국어 힌트</b> 버튼이나 채점 뒤에만 보여요.</div>'+
   '</div>';
@@ -2783,8 +2923,11 @@ function tpVocabView(){
     TP_VOCAB.forEach(function(it, i){ if(it.g === g[0]) list.push({it:it, i:i}); });
     const show = list.filter(function(x){
       if(!TP.vfilter) return true;
-      if(!tpvAns(x.it)) return false;
-      return !tpvGood(x.it);
+      const k = tpvKey(x.it.id);
+      /* 다시 풀기 목록은 시작할 때 고정 — 새로 답해도 카드가 사라지지 않는다 */
+      if(TP.redo.ids.length) return TP.redo.ids.indexOf(k) >= 0;
+      if(!tpvRawAns(x.it)) return false;
+      return !tpvRawGood(x.it);
     });
     if(!show.length && TP.vfilter) return;
     html += '<div class="section-title"><span class="dot"></span>'+esc(g[1])+'<span class="tp-count">'+list.length+'개</span></div>';
@@ -4847,7 +4990,11 @@ const ACT = {
   },
   s4Open(){ if(S4.tab==='R' && !S4.graded) S4.tab='A'; route({name:'s4'}); },
   s4Tab(el){ S4.tab = el.dataset.val || 'A'; s4SaveSoon(); render(); window.scrollTo(0,0); },
-  s4Filter(){ S4.filter = !S4.filter; s4SaveSoon(); render(); },
+  s4Filter(){
+    S4.filter = !S4.filter;
+    if(S4.filter) s4EnterRetry(); else s4ExitRetry();
+    s4SaveNow(); render();
+  },
   s4Grade(){ s4Grade(); },
   s4Reset(){ s4ResetAsk(); },
   closeModal(){ closeModal(); },
@@ -4869,8 +5016,16 @@ const ACT = {
   tpOpen(){ route({name:'tp'}); },
   tpTab(el){ TP.tab = el.dataset.val || 'vocab'; tpSaveSoon(); render(); window.scrollTo(0,0); },
   tpCh(el){ TP.ch = el.dataset.val; tpSaveSoon(); render(); window.scrollTo(0,0); },
-  tpMode(el){ TP.vmode = el.dataset.val; tpSaveSoon(); render(); },
-  tpVFilter(){ TP.vfilter = !TP.vfilter; tpSaveSoon(); render(); },
+  tpMode(el){
+    TP.vmode = el.dataset.val;
+    if(TP.vfilter) tpStartRedo(); else tpEndRedo();
+    tpSaveSoon(); render();
+  },
+  tpVFilter(){
+    TP.vfilter = !TP.vfilter;
+    if(TP.vfilter) tpStartRedo(); else tpEndRedo();
+    tpSaveSoon(); render();
+  },
   tpPick(el){ tpSet(el.dataset.id, el.dataset.val); render(); },
   tpvPick(el){
     let it = null;
@@ -4901,7 +5056,8 @@ const ACT = {
   },
   tpReset(){
     confirmModal('세션 테스트 대비 초기화', '단어·리뷰·역사 답안과 채점 기록을 모두 지웁니다. 되돌릴 수 없어요.', '초기화', function(){
-      TP = { tab:TP.tab, ch:TP.ch, vmode:TP.vmode, vfilter:false, ans:{}, self:{}, show:{}, kw:{}, at:0 };
+      TP = { tab:TP.tab, ch:TP.ch, vmode:TP.vmode, vfilter:false, ans:{}, self:{}, show:{}, kw:{}, at:0,
+        redo:{ ids:[], pending:{} } };
       tpSaveNow(); render(); toast('초기화했어요.');
     }, true);
   }
