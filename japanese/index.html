@@ -494,7 +494,7 @@
   }
   .qhead span{margin-left:auto;font-family:var(--mono);font-size:10px;font-weight:400;color:var(--muted)}
   .qlist{
-    position:relative;list-style:none;margin:0;padding:6px;
+    position:relative;list-style:none;margin:0;padding:6px 6px calc(78px + env(safe-area-inset-bottom));
     max-height:min(56vh,440px);overflow:auto;scroll-behavior:smooth;
     -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   }
@@ -1497,6 +1497,21 @@
     PLAY.card = null;
     cueItem(idx, PLAY.playing);
     syncPlayUI();
+    revealQueueRow();
+  }
+
+  // 목록에서 직접 고른 표현은 화면 안에 보이게 한다(자동 진행 때는 움직이지 않는다)
+  function revealQueueRow(){
+    var q = document.getElementById('plQueue');
+    if(!q) return;
+    var row = q.querySelector('.qrow.on');
+    if(!row) return;
+    var r = row.getBoundingClientRect();
+    var limit = window.innerHeight - 96;
+    try{
+      if(r.bottom > limit) window.scrollBy({top: r.bottom - limit, behavior: 'smooth'});
+      else if(r.top < 8) window.scrollBy({top: r.top - 8, behavior: 'smooth'});
+    }catch(e){}
   }
 
   // 잠금화면·차량 화면에서 온 탐색 요청: 시간 → 표현 찾기
@@ -1885,7 +1900,7 @@
     if(!row) return;
     var top = q.scrollTop, bottom = top + q.clientHeight;
     if(row.offsetTop < top + 8 || row.offsetTop + row.offsetHeight > bottom - 8){
-      var target = row.offsetTop - q.clientHeight / 2 + row.offsetHeight / 2;
+      var target = row.offsetTop - q.clientHeight * 0.34 + row.offsetHeight / 2;
       q.scrollTop = target < 0 ? 0 : target;
     }
   }
