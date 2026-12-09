@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>삼윤이 한자 학습기</title>
+<style>
+:root{
+  --paper:#FBF9F4; --paper2:#F3EDE0; --card:#FFFDF8;
+  --line:#E3D9C7; --line-strong:#D6C6A9;
+  --ink:#1C1917; --ink-2:#57504A; --ink-3:#8B8177;
+  --seal:#B91C1C; --seal-soft:rgba(185,28,28,.09);
+  --ok:#2E6E5E;
+  --accent:#2E6B60;
+  --shadow:0 1px 2px rgba(28,25,23,.05), 0 12px 26px -20px rgba(28,25,23,.45);
+  --radius:20px;
+  --stage-img:linear-gradient(180deg,rgba(255,255,255,.45),transparent 55%);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14110F; --paper2:#1B1714; --card:#1E1A17;
+    --line:#352E28; --line-strong:#4A4036;
+    --ink:#F2EADB; --ink-2:#CFC4B4; --ink-3:#9A8F81;
+    --seal:#D9544F; --seal-soft:rgba(217,84,79,.14);
+    --ok:#84C6AE;
+    --shadow:0 1px 2px rgba(0,0,0,.45), 0 18px 38px -26px rgba(0,0,0,.9);
+    --stage-img:linear-gradient(180deg,rgba(255,255,255,.035),transparent 55%);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%}
+body{
+  background:radial-gradient(1100px 620px at 12% -12%, var(--paper2), transparent 62%), var(--paper);
+  color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  min-height:100vh;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;
+  background-image:repeating-linear-gradient(0deg,rgba(120,100,70,.035) 0 1px,transparent 1px 4px),
+                   repeating-linear-gradient(90deg,rgba(120,100,70,.022) 0 1px,transparent 1px 5px);
+  mix-blend-mode:multiply;
+}
+@media (prefers-color-scheme: dark){ body::before{opacity:.22;mix-blend-mode:normal} }
+
+.app{max-width:1120px;margin:0 auto;padding:18px 16px calc(30px + env(safe-area-inset-bottom));position:relative}
+
+.masthead{display:flex;flex-direction:column;gap:14px;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.seal{width:46px;height:46px;flex:none;border-radius:10px;background:var(--seal);color:#FFF8F0;
+  display:grid;place-items:center;font-family:Hahmlet,"Noto Serif KR",serif;font-size:26px;line-height:1;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.34);transform:rotate(-2.5deg)}
+h1{font-family:Hahmlet,"Noto Serif KR",serif;font-size:21px;margin:0;letter-spacing:-.01em;font-weight:400}
+.sub{margin:3px 0 0;font-size:12px;color:var(--ink-3);letter-spacing:.01em}
+
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0}
+.tab{min-width:0;border:1px solid var(--line);background:var(--card);border-radius:13px;
+  padding:8px 4px;text-align:center;cursor:pointer;color:var(--ink);font:inherit;transition:.18s;
+  box-shadow:var(--shadow)}
+.tab .t-name{display:block;font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.tab .t-meta{display:block;font-size:10.5px;color:var(--ink-3);margin-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#FFF9F2}
+.tab[aria-selected="true"] .t-meta{color:rgba(255,249,242,.82)}
+.tab:active{transform:translateY(1px)}
+
+main{display:grid;gap:14px;align-items:start}
+.card-shell{min-width:0}
+
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;box-shadow:var(--shadow);position:relative}
+.sheet::after{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:14px;
+  pointer-events:none;opacity:.5}
+
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;position:relative;z-index:1}
+.grade-pill{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--accent);
+  border:1px solid currentColor;border-radius:999px;padding:3px 9px}
+.head-right{display:flex;align-items:center;gap:8px;min-width:0}
+.idx{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hide-toggle{background:transparent;border:1px solid var(--line-strong);color:var(--ink-2);
+  border-radius:999px;padding:5px 10px;font-size:11px;white-space:nowrap;min-height:0}
+
+.glyph-stage{position:relative;aspect-ratio:1/1;max-width:330px;margin:0 auto;border-radius:16px;
+  background-image:var(--stage-img);background-color:var(--paper2);
+  border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;cursor:pointer;
+  transition:transform .18s}
+.glyph-stage:active{transform:scale(.99)}
+.guide{position:absolute;inset:0;width:100%;height:100%}
+.guide .g-outer{fill:none;stroke:var(--line-strong);stroke-width:.7}
+.guide .g-mid{stroke:var(--seal);stroke-width:.55;stroke-dasharray:3 3;opacity:.38}
+.guide .g-diag{stroke:var(--seal);stroke-width:.4;stroke-dasharray:1.5 4;opacity:.2}
+.glyph{position:relative;z-index:1;font-family:Hahmlet,"Noto Serif KR",serif;font-weight:400;
+  font-size:clamp(92px,31vw,172px);line-height:1;color:var(--ink)}
+
+.reading{display:flex;align-items:baseline;justify-content:center;gap:12px;margin:14px 0 4px;min-height:42px;flex-wrap:wrap}
+.hun,.eum{font-family:Hahmlet,"Noto Serif KR",serif;font-size:23px;line-height:1.2}
+.eum{color:var(--accent)}
+.mask{font-size:12.5px;color:var(--ink-3);border:1px dashed var(--line-strong);border-radius:10px;padding:6px 14px}
+
+.meta-row{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;color:var(--ink-3);margin-bottom:12px}
+.meta-row b{color:var(--ink-2);font-weight:600}
+
+.words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px;min-height:36px}
+.word{display:inline-flex;align-items:baseline;gap:6px;background:var(--paper2);
+  border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.word b{font-family:Hahmlet,"Noto Serif KR",serif;font-weight:400;font-size:16px}
+.word i{font-style:normal;font-size:11.5px;color:var(--ink-3)}
+
+.progress-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;position:relative;z-index:1}
+.bar{flex:1;height:7px;border-radius:999px;background:var(--paper2);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .35s}
+#progressLabel{font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+button{font:inherit;cursor:pointer}
+.btn,.ghost,.seal-btn{border-radius:12px;border:1px solid var(--line-strong);background:var(--card);
+  color:var(--ink);padding:11px 12px;font-size:14px;font-weight:600;transition:.15s;min-height:44px}
+.ghost{color:var(--ink-2);font-weight:500}
+.seal-btn{background:var(--seal);border-color:var(--seal);color:#FFF8F0}
+.seal-btn.on{background:var(--ok);border-color:var(--ok)}
+.btn:active,.ghost:active,.seal-btn:active{transform:translateY(1px)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.card-actions{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;position:relative;z-index:1}
+
+.stamp{position:absolute;right:12px;bottom:12px;width:46px;height:46px;display:grid;place-items:center;
+  border:2px solid var(--seal);border-radius:8px;color:var(--seal);background:var(--card);
+  font-family:Hahmlet,"Noto Serif KR",serif;font-size:23px;z-index:5;
+  opacity:0;transform:scale(.3) rotate(-18deg);pointer-events:none}
+.stamp.show{animation:stampIn .5s cubic-bezier(.2,1.5,.5,1) forwards}
+@keyframes stampIn{0%{opacity:0;transform:scale(.3) rotate(-18deg)}
+  55%{opacity:1;transform:scale(1.08) rotate(-7deg)}100%{opacity:1;transform:scale(1) rotate(-7deg)}}
+
+.section-title{display:flex;align-items:baseline;gap:9px;font-family:Hahmlet,"Noto Serif KR",serif;
+  font-size:16px;margin-bottom:10px;position:relative;z-index:1;flex-wrap:wrap}
+.section-title .sub{font-family:Pretendard,system-ui,sans-serif;font-size:11.5px;color:var(--ink-3)}
+
+.pad-wrap{display:grid;place-items:center;position:relative;z-index:1}
+canvas#pad{width:100%;max-width:340px;aspect-ratio:1/1;border-radius:14px;border:1px solid var(--line);
+  touch-action:none;display:block;background:var(--card)}
+.pad-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;position:relative;z-index:1}
+.pad-hint{font-size:11px;color:var(--ink-3);line-height:1.45;text-align:left;flex:1}
+#clearPad{min-width:86px;min-height:40px;padding:8px 12px;font-size:13px}
+
+.quiz-lead{font-size:13px;color:var(--ink-2);line-height:1.65;margin:0 0 12px;position:relative;z-index:1}
+.quiz-actions{display:flex;flex-direction:column;gap:8px;position:relative;z-index:1}
+.q-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-3);
+  margin-bottom:10px;position:relative;z-index:1;font-variant-numeric:tabular-nums}
+.q-prompt{display:grid;place-items:center;min-height:132px;border-radius:14px;background:var(--paper2);
+  border:1px solid var(--line);margin-bottom:8px;position:relative;z-index:1;padding:8px}
+.q-hanja{font-family:Hahmlet,"Noto Serif KR",serif;font-size:78px;line-height:1}
+.q-word{font-family:Hahmlet,"Noto Serif KR",serif;font-size:27px;line-height:1.25;text-align:center}
+.q-dir{font-size:11.5px;color:var(--ink-3);text-align:center;margin-bottom:10px;position:relative;z-index:1}
+.q-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative;z-index:1}
+.opt{background:var(--card);border:1px solid var(--line-strong);border-radius:12px;padding:12px 8px;
+  min-height:54px;font-size:15px;color:var(--ink);font-family:Hahmlet,"Noto Serif KR",serif;transition:.15s}
+.opt-hanja{font-size:23px}
+.opt:active{transform:translateY(1px)}
+.opt.right{border-color:var(--ok);background:rgba(46,110,94,.1);color:var(--ok)}
+.opt.wrong{border-color:var(--seal);background:var(--seal-soft);color:var(--seal)}
+.q-feedback{min-height:24px;font-size:13px;margin:10px 0;text-align:center;font-weight:600;
+  position:relative;z-index:1;line-height:1.4}
+.q-feedback.good{color:var(--ok)}
+.q-feedback.bad{color:var(--seal)}
+#qNext{width:100%;position:relative;z-index:1}
+
+.result{text-align:center;position:relative;z-index:1}
+.result .score{font-family:Hahmlet,"Noto Serif KR",serif;font-size:46px;margin:4px 0 2px;line-height:1.1}
+.result .score small{font-size:16px;color:var(--ink-3)}
+.result .quiz-lead{text-align:center;margin-bottom:14px}
+
+details.list{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+details.list>summary{cursor:pointer;padding:14px 16px;font-family:Hahmlet,"Noto Serif KR",serif;font-size:15px;
+  list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.list>summary::-webkit-details-marker{display:none}
+details.list>summary span:last-child{font-family:Pretendard,system-ui,sans-serif;font-size:11.5px;color:var(--ink-3);margin-left:auto}
+details.list>summary::after{content:"▾";color:var(--ink-3);font-size:12px;transition:transform .2s}
+details.list[open]>summary::after{transform:rotate(180deg)}
+.char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;padding:2px 14px 16px}
+.cell{background:var(--paper2);border:1px solid var(--line);border-radius:9px;padding:6px 2px;
+  display:grid;place-items:center;gap:1px;min-height:52px}
+.cell .c-h{font-family:Hahmlet,"Noto Serif KR",serif;font-size:19px;line-height:1.15;color:var(--ink)}
+.cell .c-r{font-size:10px;color:var(--ink-3);line-height:1}
+.cell.learned{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.cell.learned .c-h{color:var(--accent)}
+.cell.current{outline:2px solid var(--seal);outline-offset:1px}
+
+.foot-note{font-size:11px;color:var(--ink-3);text-align:center;margin:8px 6px 0;line-height:1.6}
+
+@media (min-width:880px){
+  .app{padding:26px 24px 44px}
+  h1{font-size:24px}
+  .masthead{flex-direction:row;align-items:center;justify-content:space-between;gap:24px}
+  .tabs{grid-template-columns:repeat(6,minmax(0,1fr));flex:0 1 620px;width:100%;max-width:620px}
+  main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+  .study{grid-column:1;grid-row:1}
+  .write{grid-column:1;grid-row:2}
+  .quiz{grid-column:2;grid-row:1 / span 2}
+  .list{grid-column:1 / -1}
+  .glyph-stage{max-width:300px}
+  .glyph{font-size:148px}
+}
+@media (max-width:380px){
+  .glyph-stage{max-width:290px}
+  .q-options{grid-template-columns:1fr}
+  .tab .t-name{font-size:12.5px}
+  .mode-btn .m-t{font-size:13.5px}
+  .mode-btn{padding:10px 9px}
+}
+
+/* --- 퀴즈 모드 고르기 --- */
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;position:relative;z-index:1}
+.mode-btn{border:1px solid var(--line-strong);background:var(--card);color:var(--ink);
+  border-radius:14px;padding:12px 11px;text-align:left;display:grid;gap:5px;min-height:68px;
+  box-shadow:var(--shadow);transition:.15s}
+.mode-btn .m-t{font-family:Hahmlet,"Noto Serif KR",serif;font-size:15px;line-height:1.3;letter-spacing:-.01em}
+.mode-btn .m-s{font-size:10.5px;color:var(--ink-3);line-height:1.4}
+.mode-btn.primary{background:var(--accent);border-color:var(--accent);color:#FFF9F2}
+.mode-btn.primary .m-s{color:rgba(255,249,242,.82)}
+.mode-btn.write-mode{background:var(--seal-soft);border-color:var(--seal);color:var(--seal)}
+.mode-btn.write-mode .m-s{color:var(--seal);opacity:.76}
+.mode-btn:active{transform:translateY(1px)}
+.retry-actions{margin-top:9px}
+.quiz-lead b{color:var(--ink);font-weight:700}
+
+/* --- 한자 쓰기 퀴즈 --- */
+.w-reading{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:2px 0 9px;
+  position:relative;z-index:1;flex-wrap:wrap}
+.w-reading .hun,.w-reading .eum{font-family:Hahmlet,"Noto Serif KR",serif;font-size:24px;line-height:1.2}
+.w-reading .eum{color:var(--accent)}
+.w-clue{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;position:relative;z-index:1}
+.clue{display:inline-flex;align-items:baseline;gap:6px;background:var(--paper2);
+  border:1px solid var(--line);border-radius:10px;padding:6px 11px}
+.clue b{font-family:Hahmlet,"Noto Serif KR",serif;font-weight:400;font-size:19px;letter-spacing:.02em}
+.clue i{font-style:normal;font-size:11.5px;color:var(--ink-3)}
+.blank{color:var(--seal);border-bottom:2px solid var(--seal);line-height:1.05;padding:0 1px}
+.hint-row{display:flex;justify-content:center;align-items:center;gap:8px;margin:0 0 10px;
+  min-height:26px;position:relative;z-index:1;flex-wrap:wrap}
+.hint-btn{background:transparent;border:1px dashed var(--line-strong);color:var(--ink-2);
+  border-radius:999px;padding:5px 12px;font-size:11.5px;min-height:0}
+.hint-box{font-size:12px;color:var(--ink-2);letter-spacing:.01em}
+.write-stage{position:relative;width:100%;max-width:330px;margin:0 auto;aspect-ratio:1/1;
+  border-radius:14px;border:1px solid var(--line);background:var(--card);overflow:hidden;z-index:1}
+.write-stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.answer-ghost{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+  font-family:Hahmlet,"Noto Serif KR",serif;font-size:min(62vw,205px);line-height:1;
+  color:var(--seal);opacity:0;transition:opacity .22s}
+.answer-ghost.show{opacity:.34}
+.answer-tag{position:absolute;top:8px;right:8px;font-size:10.5px;font-weight:700;letter-spacing:.06em;
+  color:var(--seal);border:1px solid var(--seal);border-radius:999px;padding:2px 8px;background:var(--card);
+  opacity:0;transition:opacity .22s;pointer-events:none}
+.answer-tag.show{opacity:1}
+.w-actions{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;margin-top:10px;
+  position:relative;z-index:1}
+.w-actions button{min-height:42px;padding:9px 12px;font-size:13px}
+.w-grade{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;position:relative;z-index:1}
+.w-grade button{min-height:48px;border-radius:12px;font-size:14px;font-weight:700;padding:10px;transition:.15s}
+.grade-ok{border:1px solid var(--ok);color:var(--ok);background:rgba(46,110,94,.09)}
+.grade-no{border:1px solid var(--seal);color:var(--seal);background:var(--seal-soft)}
+.w-grade button:active{transform:translateY(1px)}
+.w-grade button.picked{color:#FFF9F2}
+.w-grade button.grade-ok.picked{background:var(--ok);border-color:var(--ok)}
+.w-grade button.grade-no.picked{background:var(--seal);border-color:var(--seal)}
+.w-grade button:disabled:not(.picked){opacity:.45}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="masthead">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">漢</div>
+      <div>
+        <h1>삼윤이 한자 학습기</h1>
+        <p class="sub">한국어문회 배정한자 · 8급~4급 550자</p>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="급수 고르기">
+      <button class="tab" role="tab" data-grade="g8" aria-selected="true">
+        <span class="t-name">8급</span><span class="t-meta" data-meta="g8">0 / 50</span>
+      </button>
+      <button class="tab" role="tab" data-grade="g7b" aria-selected="false">
+        <span class="t-name">7급II</span><span class="t-meta" data-meta="g7b">0 / 50</span>
+      </button>
+      <button class="tab" role="tab" data-grade="g7" aria-selected="false">
+        <span class="t-name">7급</span><span class="t-meta" data-meta="g7">0 / 50</span>
+      </button>
+      <button class="tab" role="tab" data-grade="g6b" aria-selected="false">
+        <span class="t-name">6급II</span><span class="t-meta" data-meta="g6b">0 / 75</span>
+      </button>
+      <button class="tab" role="tab" data-grade="g6" aria-selected="false">
+        <span class="t-name">6급</span><span class="t-meta" data-meta="g6">0 / 75</span>
+      </button>
+      <button class="tab" role="tab" data-grade="g4" aria-selected="false">
+        <span class="t-name">4급</span><span class="t-meta" data-meta="g4">0 / 250</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 학습 카드 -->
+    <section class="study card-shell" aria-label="한자 학습 카드">
+      <div class="sheet">
+        <div class="sheet-head">
+          <span class="grade-pill" id="gradePill">4급</span>
+          <div class="head-right">
+            <span class="idx" id="idxLabel">1 / 250</span>
+            <button class="hide-toggle" id="hideToggle" aria-pressed="true">훈·음 보이기</button>
+          </div>
+        </div>
+
+        <div class="glyph-stage" id="glyphStage" role="button" tabindex="0"
+             aria-label="한자를 눌러 훈과 음을 확인합니다">
+          <svg class="guide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <rect class="g-outer" x="5" y="5" width="90" height="90"></rect>
+            <line class="g-mid" x1="50" y1="5" x2="50" y2="95"></line>
+            <line class="g-mid" x1="5" y1="50" x2="95" y2="50"></line>
+            <line class="g-diag" x1="5" y1="5" x2="95" y2="95"></line>
+            <line class="g-diag" x1="95" y1="5" x2="5" y2="95"></line>
+          </svg>
+          <div class="glyph" id="glyphText">學</div>
+          <div class="stamp" id="stamp" aria-hidden="true">畢</div>
+        </div>
+
+        <div class="reading" id="reading"></div>
+        <div class="meta-row">부수 <b id="busu">子</b><span>·</span>총 <b id="strokes">16</b>획</div>
+        <div class="words" id="words"></div>
+
+        <div class="progress-row">
+          <div class="bar" role="progressbar" aria-label="외운 한자" aria-valuemin="0" aria-valuemax="250" aria-valuenow="0" id="barEl"><i id="barFill"></i></div>
+          <span id="progressLabel">0 / 250</span>
+        </div>
+
+        <div class="card-actions">
+          <button class="ghost" id="prevBtn" type="button">◀ 이전</button>
+          <button class="seal-btn" id="learnedBtn" type="button">외웠어요</button>
+          <button class="ghost" id="nextBtn" type="button">다음 ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 따라 쓰기 -->
+    <section class="write card-shell" aria-label="따라 쓰기 연습판">
+      <div class="sheet">
+        <div class="section-title">따라 쓰기 <span class="sub" id="writeChar">學 · 배울 학</span></div>
+        <div class="pad-wrap"><canvas id="pad" aria-label="현재 한자를 따라 쓰는 연습판"></canvas></div>
+        <div class="pad-actions">
+          <span class="pad-hint">연한 글씨 위에 손가락으로 따라 써 보세요<span id="padFallback"></span></span>
+          <button class="ghost" id="clearPad" type="button">지우기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 퀴즈 -->
+    <section class="quiz card-shell" aria-label="급수 퀴즈">
+      <div class="sheet">
+        <div class="section-title">급수 퀴즈 <span class="sub" id="quizWho">8급 · 50자</span></div>
+
+        <div id="quizStart">
+          <p class="quiz-lead"><b id="quizRange">8급 50자</b>에서 10문제씩 출제해요. 훈·음을 고르는 <b>객관식</b>과, 훈·음만 보고 직접 써 보는 <b>한자 쓰기</b>가 있어요. 틀린 한자는 모아 두었다가 다시 풀 수 있습니다.</p>
+          <div class="mode-grid">
+            <button class="mode-btn primary" id="startQuiz" type="button">
+              <span class="m-t">객관식 퀴즈</span><span class="m-s">4지선다 · 10문제</span>
+            </button>
+            <button class="mode-btn write-mode" id="startWrite" type="button">
+              <span class="m-t">한자 쓰기 퀴즈</span><span class="m-s">직접 쓰고 채점 · 10문제</span>
+            </button>
+          </div>
+          <div class="quiz-actions retry-actions">
+            <button class="ghost" id="startRetry" type="button" disabled>틀린 한자만 다시 풀기 (0)</button>
+            <button class="ghost" id="startRetryWrite" type="button" disabled>틀린 한자 쓰기 다시 풀기 (0)</button>
+          </div>
+        </div>
+
+        <div id="quizBody" hidden>
+          <div class="q-head"><span id="qProgress">1 / 10</span><span id="qScore">맞힌 0문제</span></div>
+          <div class="q-prompt" id="qPrompt"></div>
+          <div class="q-dir" id="qDir"></div>
+          <div class="q-options" id="qOptions"></div>
+          <div class="q-feedback" id="qFeedback"></div>
+          <button class="seal-btn" id="qNext" type="button" hidden>다음 문제</button>
+        </div>
+
+        <div id="writeBody" hidden>
+          <div class="q-head"><span id="wProgress">1 / 10</span><span id="wScore">맞힌 0문제</span></div>
+          <div class="w-reading"><span class="hun" id="wHun">겨를</span><span class="eum" id="wEum">가</span></div>
+          <div class="w-clue" id="wClue"></div>
+          <div class="q-dir">빈칸에 들어갈 한자를 십자 칸에 써 보세요</div>
+          <div class="hint-row">
+            <button class="hint-btn" id="wHint" type="button" aria-expanded="false">부수·획수 힌트 보기</button>
+            <span class="hint-box" id="wHintBox" hidden></span>
+          </div>
+          <div class="write-stage">
+            <canvas id="wPad" aria-label="한자를 직접 쓰는 칸"></canvas>
+            <div class="answer-ghost" id="wAnswer" aria-hidden="true">暇</div>
+            <span class="answer-tag" id="wAnswerTag">정답</span>
+          </div>
+          <div class="w-actions">
+            <button class="ghost" id="wClear" type="button">지우기</button>
+            <button class="ghost" id="wRewind" type="button">다시 쓰기</button>
+            <button class="btn" id="wReveal" type="button">정답 보기</button>
+          </div>
+          <div class="w-grade">
+            <button class="grade-ok" id="wOk" type="button">맞았어요 ○</button>
+            <button class="grade-no" id="wNo" type="button">틀렸어요 ✕</button>
+          </div>
+          <div class="q-feedback" id="wFeedback"></div>
+          <button class="seal-btn" id="wNext" type="button" hidden>다음 문제</button>
+        </div>
+
+        <div id="quizResult" hidden></div>
+      </div>
+    </section>
+
+    <!-- 전체 목록 -->
+    <details class="list" id="listBox">
+      <summary><span>한자 한눈에 보기</span><span id="listCount">0자</span></summary>
+      <div class="char-grid" id="charGrid"></div>
+    </details>
+  </main>
+
+  <p class="foot-note">훈음·부수·총획은 한국어문회 배정한자 자료를 따랐습니다.<br>배운 표시와 틀린 한자는 이 화면에 저장되어 다음에 열어도 그대로 남아요.</p></div>
+
+<script>
+const DATA = {"g8":{"id":"g8","name":"8급","grade":"8급","color":"#A9611F","items":[{"h":"校","m":"학교","r":"교","b":"木","s":10,"g":"8급","w":[["學校","학교"],["校門","교문"]]},{"h":"敎","m":"가르칠","r":"교","b":"攴","s":11,"g":"8급","w":[["敎室","교실"],["敎師","교사"]]},{"h":"九","m":"아홉","r":"구","b":"乙","s":2,"g":"8급","w":[["九月","구월"],["九九","구구"]]},{"h":"國","m":"나라","r":"국","b":"囗","s":11,"g":"8급","w":[["國家","국가"],["韓國","한국"]]},{"h":"軍","m":"군사","r":"군","b":"車","s":9,"g":"8급","w":[["軍隊","군대"],["軍事","군사"]]},{"h":"金","m":"쇠","r":"금","b":"金","s":8,"g":"8급","w":[["金曜日","금요일"],["黃金","황금"]]},{"h":"南","m":"남녘","r":"남","b":"十","s":9,"g":"8급","w":[["南門","남문"],["東南","동남"]]},{"h":"女","m":"여자","r":"녀","b":"女","s":3,"g":"8급","w":[["女子","여자"],["女王","여왕"]]},{"h":"年","m":"해","r":"년","b":"干","s":6,"g":"8급","w":[["今年","금년"],["學年","학년"]]},{"h":"大","m":"큰","r":"대","b":"大","s":3,"g":"8급","w":[["大字","대자"],["大門","대문"]]},{"h":"東","m":"동녘","r":"동","b":"木","s":8,"g":"8급","w":[["東門","동문"],["東海","동해"]]},{"h":"六","m":"여섯","r":"륙","b":"八","s":4,"g":"8급","w":[["六月","유월"],["六十","육십"]]},{"h":"萬","m":"일만","r":"만","b":"艸","s":13,"g":"8급","w":[["萬一","만일"],["萬國","만국"]]},{"h":"母","m":"어머니","r":"모","b":"毋","s":5,"g":"8급","w":[["父母","부모"],["母國","모국"]]},{"h":"木","m":"나무","r":"목","b":"木","s":4,"g":"8급","w":[["木材","목재"],["木曜日","목요일"]]},{"h":"門","m":"문","r":"문","b":"門","s":8,"g":"8급","w":[["校門","교문"],["大門","대문"]]},{"h":"民","m":"백성","r":"민","b":"氏","s":5,"g":"8급","w":[["民族","민족"],["人民","인민"]]},{"h":"白","m":"흰","r":"백","b":"白","s":5,"g":"8급","w":[["白髮","백발"],["白鳥","백조"]]},{"h":"父","m":"아버지","r":"부","b":"父","s":4,"g":"8급","w":[["父母","부모"],["父兄","부형"]]},{"h":"北","m":"북녘","r":"북","b":"匕","s":5,"g":"8급","w":[["北韓","북한"],["北東","북동"]]},{"h":"四","m":"넉","r":"사","b":"囗","s":5,"g":"8급","w":[["四月","사월"],["四方","사방"]]},{"h":"山","m":"메","r":"산","b":"山","s":3,"g":"8급","w":[["山水","산수"],["山村","산촌"]]},{"h":"三","m":"석","r":"삼","b":"一","s":3,"g":"8급","w":[["三月","삼월"],["三國","삼국"]]},{"h":"生","m":"날","r":"생","b":"生","s":5,"g":"8급","w":[["生日","생일"],["先生","선생"]]},{"h":"西","m":"서녘","r":"서","b":"襾","s":6,"g":"8급","w":[["西門","서문"],["西海","서해"]]},{"h":"先","m":"먼저","r":"선","b":"儿","s":6,"g":"8급","w":[["先生","선생"],["先輩","선배"]]},{"h":"小","m":"작을","r":"소","b":"小","s":3,"g":"8급","w":[["小學校","소학교"],["大小","대소"]]},{"h":"水","m":"물","r":"수","b":"水","s":4,"g":"8급","w":[["山水","산수"],["海水","해수"]]},{"h":"室","m":"집","r":"실","b":"宀","s":9,"g":"8급","w":[["敎室","교실"],["室內","실내"]]},{"h":"十","m":"열","r":"십","b":"十","s":2,"g":"8급","w":[["十月","시월"],["十字","십자"]]},{"h":"五","m":"다섯","r":"오","b":"二","s":4,"g":"8급","w":[["五月","오월"],["五十","오십"]]},{"h":"王","m":"임금","r":"왕","b":"玉","s":4,"g":"8급","w":[["王國","왕국"],["女王","여왕"]]},{"h":"外","m":"바깥","r":"외","b":"夕","s":5,"g":"8급","w":[["外國","외국"],["外出","외출"]]},{"h":"月","m":"달","r":"월","b":"月","s":4,"g":"8급","w":[["月曜日","월요일"],["十月","시월"]]},{"h":"二","m":"두","r":"이","b":"二","s":2,"g":"8급","w":[["二月","이월"],["二十","이십"]]},{"h":"人","m":"사람","r":"인","b":"人","s":2,"g":"8급","w":[["人生","인생"],["個人","개인"]]},{"h":"一","m":"한","r":"일","b":"一","s":1,"g":"8급","w":[["一日","일일"],["第一","제일"]]},{"h":"日","m":"날","r":"일","b":"日","s":4,"g":"8급","w":[["日記","일기"],["生日","생일"]]},{"h":"長","m":"긴","r":"장","b":"長","s":8,"g":"8급","w":[["長點","장점"],["長官","장관"]]},{"h":"弟","m":"아우","r":"제","b":"弓","s":7,"g":"8급","w":[["兄弟","형제"],["弟子","제자"]]},{"h":"中","m":"가운데","r":"중","b":"丨","s":4,"g":"8급","w":[["中央","중앙"],["中學校","중학교"]]},{"h":"靑","m":"푸를","r":"청","b":"靑","s":8,"g":"8급","w":[["靑年","청년"],["靑春","청춘"]]},{"h":"寸","m":"마디","r":"촌","b":"寸","s":3,"g":"8급","w":[["一寸","일촌"],["寸數","촌수"]]},{"h":"七","m":"일곱","r":"칠","b":"一","s":2,"g":"8급","w":[["七月","칠월"],["七十","칠십"]]},{"h":"土","m":"흙","r":"토","b":"土","s":3,"g":"8급","w":[["土地","토지"],["土曜日","토요일"]]},{"h":"八","m":"여덟","r":"팔","b":"八","s":2,"g":"8급","w":[["八月","팔월"],["八十","팔십"]]},{"h":"學","m":"배울","r":"학","b":"子","s":16,"g":"8급","w":[["學校","학교"],["學生","학생"]]},{"h":"韓","m":"한국","r":"한","b":"韋","s":17,"g":"8급","w":[["韓國","한국"],["韓服","한복"]]},{"h":"兄","m":"형","r":"형","b":"儿","s":5,"g":"8급","w":[["兄弟","형제"],["長兄","장형"]]},{"h":"火","m":"불","r":"화","b":"火","s":4,"g":"8급","w":[["火山","화산"],["火曜日","화요일"]]}]},"g7b":{"id":"g7b","name":"7급II","grade":"7급II","color":"#A9611F","items":[{"h":"家","m":"집","r":"가","b":"宀","s":10,"g":"7급II","w":[["家族","가족"],["國家","국가"]]},{"h":"間","m":"사이","r":"간","b":"門","s":12,"g":"7급II","w":[["時間","시간"],["人間","인간"]]},{"h":"江","m":"강","r":"강","b":"水","s":6,"g":"7급II","w":[["漢江","한강"],["江村","강촌"]]},{"h":"車","m":"수레","r":"거","b":"車","s":7,"g":"7급II","w":[["自動車","자동차"],["汽車","기차"]]},{"h":"工","m":"장인","r":"공","b":"工","s":3,"g":"7급II","w":[["工場","공장"],["工夫","공부"]]},{"h":"空","m":"빌","r":"공","b":"穴","s":8,"g":"7급II","w":[["空氣","공기"],["空間","공간"]]},{"h":"氣","m":"기운","r":"기","b":"气","s":10,"g":"7급II","w":[["空氣","공기"],["氣分","기분"]]},{"h":"記","m":"기록할","r":"기","b":"言","s":10,"g":"7급II","w":[["日記","일기"],["記念","기념"]]},{"h":"男","m":"사내","r":"남","b":"田","s":7,"g":"7급II","w":[["男子","남자"],["男女","남녀"]]},{"h":"內","m":"안","r":"내","b":"入","s":4,"g":"7급II","w":[["內外","내외"],["室內","실내"]]},{"h":"農","m":"농사","r":"농","b":"辰","s":13,"g":"7급II","w":[["農事","농사"],["農民","농민"]]},{"h":"答","m":"대답","r":"답","b":"竹","s":12,"g":"7급II","w":[["答禮","답례"],["對答","대답"]]},{"h":"道","m":"길","r":"도","b":"辵","s":13,"g":"7급II","w":[["道路","도로"],["道德","도덕"]]},{"h":"動","m":"움직일","r":"동","b":"力","s":11,"g":"7급II","w":[["動物","동물"],["運動","운동"]]},{"h":"力","m":"힘","r":"력","b":"力","s":2,"g":"7급II","w":[["力士","역사"],["力量","역량"]]},{"h":"立","m":"설","r":"립","b":"立","s":5,"g":"7급II","w":[["立春","입춘"],["獨立","독립"]]},{"h":"每","m":"매양","r":"매","b":"毋","s":7,"g":"7급II","w":[["每日","매일"],["每番","매번"]]},{"h":"名","m":"이름","r":"명","b":"口","s":6,"g":"7급II","w":[["姓名","성명"],["名士","명사"]]},{"h":"物","m":"물건","r":"물","b":"牛","s":8,"g":"7급II","w":[["動物","동물"],["物品","물품"]]},{"h":"方","m":"모","r":"방","b":"方","s":4,"g":"7급II","w":[["方向","방향"],["四方","사방"]]},{"h":"不","m":"아닐","r":"불","b":"一","s":4,"g":"7급II","w":[["不安","불안"],["不足","부족"]]},{"h":"事","m":"일","r":"사","b":"亅","s":8,"g":"7급II","w":[["農事","농사"],["事實","사실"]]},{"h":"上","m":"윗","r":"상","b":"一","s":3,"g":"7급II","w":[["上下","상하"],["以上","이상"]]},{"h":"姓","m":"성","r":"성","b":"女","s":8,"g":"7급II","w":[["姓名","성명"],["姓氏","성씨"]]},{"h":"世","m":"인간","r":"세","b":"一","s":5,"g":"7급II","w":[["世上","세상"],["世界","세계"]]},{"h":"手","m":"손","r":"수","b":"手","s":4,"g":"7급II","w":[["手足","수족"],["歌手","가수"]]},{"h":"時","m":"때","r":"시","b":"日","s":10,"g":"7급II","w":[["時間","시간"],["時計","시계"]]},{"h":"市","m":"저자","r":"시","b":"巾","s":5,"g":"7급II","w":[["市場","시장"],["市民","시민"]]},{"h":"食","m":"밥","r":"식","b":"食","s":9,"g":"7급II","w":[["食事","식사"],["食堂","식당"]]},{"h":"安","m":"편안","r":"안","b":"宀","s":6,"g":"7급II","w":[["安全","안전"],["不安","불안"]]},{"h":"午","m":"낮","r":"오","b":"十","s":4,"g":"7급II","w":[["午後","오후"],["午前","오전"]]},{"h":"右","m":"오른쪽","r":"우","b":"口","s":5,"g":"7급II","w":[["左右","좌우"],["右側","우측"]]},{"h":"子","m":"아들","r":"자","b":"子","s":3,"g":"7급II","w":[["男子","남자"],["子女","자녀"]]},{"h":"自","m":"스스로","r":"자","b":"自","s":6,"g":"7급II","w":[["自己","자기"],["自由","자유"]]},{"h":"場","m":"마당","r":"장","b":"土","s":12,"g":"7급II","w":[["市場","시장"],["入場","입장"]]},{"h":"電","m":"번개","r":"전","b":"雨","s":13,"g":"7급II","w":[["電氣","전기"],["電話","전화"]]},{"h":"前","m":"앞","r":"전","b":"刀","s":9,"g":"7급II","w":[["午前","오전"],["前後","전후"]]},{"h":"全","m":"온전","r":"전","b":"入","s":6,"g":"7급II","w":[["全部","전부"],["安全","안전"]]},{"h":"正","m":"바를","r":"정","b":"止","s":5,"g":"7급II","w":[["正月","정월"],["正確","정확"]]},{"h":"足","m":"발","r":"족","b":"足","s":7,"g":"7급II","w":[["手足","수족"],["不足","부족"]]},{"h":"左","m":"왼","r":"좌","b":"工","s":5,"g":"7급II","w":[["左右","좌우"],["左側","좌측"]]},{"h":"直","m":"곧을","r":"직","b":"目","s":8,"g":"7급II","w":[["正直","정직"],["直線","직선"]]},{"h":"平","m":"평평할","r":"평","b":"干","s":5,"g":"7급II","w":[["平等","평등"],["平日","평일"]]},{"h":"下","m":"아래","r":"하","b":"一","s":3,"g":"7급II","w":[["上下","상하"],["以下","이하"]]},{"h":"漢","m":"한나라","r":"한","b":"水","s":14,"g":"7급II","w":[["漢江","한강"],["漢字","한자"]]},{"h":"海","m":"바다","r":"해","b":"水","s":10,"g":"7급II","w":[["海水","해수"],["東海","동해"]]},{"h":"話","m":"말씀","r":"화","b":"言","s":13,"g":"7급II","w":[["電話","전화"],["會話","회화"]]},{"h":"活","m":"살","r":"활","b":"水","s":9,"g":"7급II","w":[["生活","생활"],["活氣","활기"]]},{"h":"孝","m":"효도","r":"효","b":"子","s":7,"g":"7급II","w":[["孝道","효도"],["孝子","효자"]]},{"h":"後","m":"뒤","r":"후","b":"彳","s":9,"g":"7급II","w":[["午後","오후"],["前後","전후"]]}]},"g7":{"id":"g7","name":"7급","grade":"7급","color":"#A9611F","items":[{"h":"歌","m":"노래","r":"가","b":"欠","s":14,"g":"7급","w":[["歌手","가수"],["歌謠","가요"]]},{"h":"口","m":"입","r":"구","b":"口","s":3,"g":"7급","w":[["入口","입구"],["出口","출구"]]},{"h":"旗","m":"기","r":"기","b":"方","s":14,"g":"7급","w":[["國旗","국기"],["旗手","기수"]]},{"h":"同","m":"한가지","r":"동","b":"口","s":6,"g":"7급","w":[["共同","공동"],["同生","동생"]]},{"h":"洞","m":"골","r":"동","b":"水","s":9,"g":"7급","w":[["洞窟","동굴"],["洞內","동내"]]},{"h":"冬","m":"겨울","r":"동","b":"冫","s":5,"g":"7급","w":[["冬至","동지"],["冬眠","동면"]]},{"h":"登","m":"오를","r":"등","b":"癶","s":12,"g":"7급","w":[["登校","등교"],["登山","등산"]]},{"h":"來","m":"올","r":"래","b":"人","s":8,"g":"7급","w":[["往來","왕래"],["未來","미래"]]},{"h":"老","m":"늙을","r":"로","b":"老","s":6,"g":"7급","w":[["老人","노인"],["老後","노후"]]},{"h":"里","m":"마을","r":"리","b":"里","s":7,"g":"7급","w":[["十里","십리"],["里程","이정"]]},{"h":"林","m":"수풀","r":"림","b":"木","s":8,"g":"7급","w":[["森林","삼림"],["竹林","죽림"]]},{"h":"面","m":"낯","r":"면","b":"面","s":9,"g":"7급","w":[["面會","면회"],["方面","방면"]]},{"h":"命","m":"목숨","r":"명","b":"口","s":8,"g":"7급","w":[["生命","생명"],["運命","운명"]]},{"h":"文","m":"글월","r":"문","b":"文","s":4,"g":"7급","w":[["文化","문화"],["文章","문장"]]},{"h":"問","m":"물을","r":"문","b":"口","s":11,"g":"7급","w":[["質問","질문"],["問答","문답"]]},{"h":"百","m":"일백","r":"백","b":"白","s":6,"g":"7급","w":[["百萬","백만"],["百姓","백성"]]},{"h":"夫","m":"지아비","r":"부","b":"大","s":4,"g":"7급","w":[["夫婦","부부"],["工夫","공부"]]},{"h":"算","m":"셈","r":"산","b":"竹","s":14,"g":"7급","w":[["計算","계산"],["算數","산수"]]},{"h":"色","m":"빛","r":"색","b":"色","s":6,"g":"7급","w":[["特色","특색"],["白色","백색"]]},{"h":"夕","m":"저녁","r":"석","b":"夕","s":3,"g":"7급","w":[["朝夕","조석"],["七夕","칠석"]]},{"h":"少","m":"적을","r":"소","b":"小","s":4,"g":"7급","w":[["少年","소년"],["多少","다소"]]},{"h":"所","m":"바","r":"소","b":"戶","s":8,"g":"7급","w":[["住所","주소"],["場所","장소"]]},{"h":"數","m":"셈","r":"수","b":"攴","s":15,"g":"7급","w":[["算數","산수"],["數學","수학"]]},{"h":"植","m":"심을","r":"식","b":"木","s":12,"g":"7급","w":[["植物","식물"],["植樹","식수"]]},{"h":"心","m":"마음","r":"심","b":"心","s":4,"g":"7급","w":[["中心","중심"],["安心","안심"]]},{"h":"語","m":"말씀","r":"어","b":"言","s":14,"g":"7급","w":[["言語","언어"],["日本語","일본어"]]},{"h":"然","m":"그럴","r":"연","b":"火","s":12,"g":"7급","w":[["自然","자연"],["天然","천연"]]},{"h":"有","m":"있을","r":"유","b":"月","s":6,"g":"7급","w":[["有無","유무"],["有名","유명"]]},{"h":"育","m":"기를","r":"육","b":"肉","s":8,"g":"7급","w":[["敎育","교육"],["體育","체육"]]},{"h":"邑","m":"고을","r":"읍","b":"邑","s":7,"g":"7급","w":[["邑內","읍내"],["都邑","도읍"]]},{"h":"入","m":"들","r":"입","b":"入","s":2,"g":"7급","w":[["入口","입구"],["出入","출입"]]},{"h":"字","m":"글자","r":"자","b":"子","s":6,"g":"7급","w":[["漢字","한자"],["文字","문자"]]},{"h":"祖","m":"할아버지","r":"조","b":"示","s":10,"g":"7급","w":[["祖父","조부"],["祖母","조모"]]},{"h":"住","m":"살","r":"주","b":"人","s":7,"g":"7급","w":[["住所","주소"],["居住","거주"]]},{"h":"主","m":"주인","r":"주","b":"丶","s":5,"g":"7급","w":[["主人","주인"],["民主","민주"]]},{"h":"重","m":"무거울","r":"중","b":"里","s":9,"g":"7급","w":[["重要","중요"],["重心","중심"]]},{"h":"紙","m":"종이","r":"지","b":"糸","s":10,"g":"7급","w":[["白紙","백지"],["新聞紙","신문지"]]},{"h":"地","m":"땅","r":"지","b":"土","s":6,"g":"7급","w":[["土地","토지"],["地球","지구"]]},{"h":"千","m":"일천","r":"천","b":"十","s":3,"g":"7급","w":[["千萬","천만"],["千里","천리"]]},{"h":"天","m":"하늘","r":"천","b":"大","s":4,"g":"7급","w":[["天氣","천기"],["天然","천연"]]},{"h":"川","m":"내","r":"천","b":"巛","s":3,"g":"7급","w":[["山川","산천"],["河川","하천"]]},{"h":"草","m":"풀","r":"초","b":"艸","s":10,"g":"7급","w":[["草木","초목"],["除草","제초"]]},{"h":"村","m":"마을","r":"촌","b":"木","s":7,"g":"7급","w":[["山村","산촌"],["村長","촌장"]]},{"h":"秋","m":"가을","r":"추","b":"禾","s":9,"g":"7급","w":[["秋夕","추석"],["中秋","중추"]]},{"h":"春","m":"봄","r":"춘","b":"日","s":9,"g":"7급","w":[["春分","춘분"],["立春","입춘"]]},{"h":"出","m":"날","r":"출","b":"凵","s":5,"g":"7급","w":[["出入","출입"],["出口","출구"]]},{"h":"便","m":"편할","r":"편","b":"人","s":9,"g":"7급","w":[["便紙","편지"],["便安","편안"]]},{"h":"夏","m":"여름","r":"하","b":"夊","s":10,"g":"7급","w":[["夏至","하지"],["夏節","하절"]]},{"h":"花","m":"꽃","r":"화","b":"艸","s":8,"g":"7급","w":[["花盆","화분"],["無窮花","무궁화"]]},{"h":"休","m":"쉴","r":"휴","b":"人","s":6,"g":"7급","w":[["休日","휴일"],["休息","휴식"]]}]},"g6b":{"id":"g6b","name":"6급II","grade":"6급II","color":"#9E4560","items":[{"h":"各","m":"각각","r":"각","b":"口","s":6,"g":"6급II","w":[["各各","각각"],["各自","각자"]]},{"h":"角","m":"뿔","r":"각","b":"角","s":7,"g":"6급II","w":[["三角","삼각"],["角度","각도"]]},{"h":"界","m":"지경","r":"계","b":"田","s":9,"g":"6급II","w":[["世界","세계"],["境界","경계"]]},{"h":"計","m":"셀","r":"계","b":"言","s":9,"g":"6급II","w":[["計算","계산"],["時計","시계"]]},{"h":"高","m":"높을","r":"고","b":"高","s":10,"g":"6급II","w":[["高等","고등"],["最高","최고"]]},{"h":"公","m":"공평할","r":"공","b":"八","s":4,"g":"6급II","w":[["公園","공원"],["公立","공립"]]},{"h":"共","m":"한가지","r":"공","b":"八","s":6,"g":"6급II","w":[["共同","공동"],["共感","공감"]]},{"h":"功","m":"공","r":"공","b":"力","s":5,"g":"6급II","w":[["功勞","공로"],["成功","성공"]]},{"h":"果","m":"실과","r":"과","b":"木","s":8,"g":"6급II","w":[["果實","과실"],["結果","결과"]]},{"h":"科","m":"과목","r":"과","b":"禾","s":9,"g":"6급II","w":[["科目","과목"],["科學","과학"]]},{"h":"光","m":"빛","r":"광","b":"儿","s":6,"g":"6급II","w":[["光線","광선"],["太陽光","태양광"]]},{"h":"球","m":"공","r":"구","b":"玉","s":11,"g":"6급II","w":[["地球","지구"],["野球","야구"]]},{"h":"今","m":"이제","r":"금","b":"人","s":4,"g":"6급II","w":[["今日","금일"],["今年","금년"]]},{"h":"急","m":"급할","r":"급","b":"心","s":9,"g":"6급II","w":[["急行","급행"],["緊急","긴급"]]},{"h":"短","m":"짧을","r":"단","b":"矢","s":12,"g":"6급II","w":[["短點","단점"],["長短","장단"]]},{"h":"堂","m":"집","r":"당","b":"土","s":11,"g":"6급II","w":[["食堂","식당"],["講堂","강당"]]},{"h":"代","m":"대신할","r":"대","b":"人","s":5,"g":"6급II","w":[["代表","대표"],["時代","시대"]]},{"h":"對","m":"대할","r":"대","b":"寸","s":14,"g":"6급II","w":[["對答","대답"],["反對","반대"]]},{"h":"圖","m":"그림","r":"도","b":"囗","s":14,"g":"6급II","w":[["地圖","지도"],["圖書館","도서관"]]},{"h":"讀","m":"읽을","r":"독","b":"言","s":22,"g":"6급II","w":[["讀書","독서"],["讀者","독자"]]},{"h":"童","m":"아이","r":"동","b":"立","s":12,"g":"6급II","w":[["兒童","아동"],["童話","동화"]]},{"h":"等","m":"무리","r":"등","b":"竹","s":12,"g":"6급II","w":[["平等","평등"],["一等","일등"]]},{"h":"樂","m":"즐길","r":"락","b":"木","s":15,"g":"6급II","w":[["快樂","쾌락"],["享樂","향락"]]},{"h":"利","m":"이할","r":"리","b":"刀","s":7,"g":"6급II","w":[["利用","이용"],["便利","편리"]]},{"h":"理","m":"다스릴","r":"리","b":"玉","s":11,"g":"6급II","w":[["理由","이유"],["料理","요리"]]},{"h":"明","m":"밝을","r":"명","b":"日","s":8,"g":"6급II","w":[["明白","명백"],["說明","설명"]]},{"h":"聞","m":"들을","r":"문","b":"耳","s":14,"g":"6급II","w":[["新聞","신문"],["見聞","견문"]]},{"h":"半","m":"반","r":"반","b":"十","s":5,"g":"6급II","w":[["半島","반도"],["折半","절반"]]},{"h":"反","m":"돌이킬","r":"반","b":"又","s":4,"g":"6급II","w":[["反對","반대"],["反應","반응"]]},{"h":"班","m":"나눌","r":"반","b":"玉","s":10,"g":"6급II","w":[["班長","반장"],["作業班","작업반"]]},{"h":"發","m":"필","r":"발","b":"癶","s":12,"g":"6급II","w":[["出發","출발"],["發表","발표"]]},{"h":"放","m":"놓을","r":"방","b":"攴","s":8,"g":"6급II","w":[["放學","방학"],["開放","개방"]]},{"h":"部","m":"떼","r":"부","b":"邑","s":11,"g":"6급II","w":[["全部","전부"],["部長","부장"]]},{"h":"分","m":"나눌","r":"분","b":"刀","s":4,"g":"6급II","w":[["充分","충분"],["分數","분수"]]},{"h":"社","m":"모일","r":"사","b":"示","s":8,"g":"6급II","w":[["社會","사회"],["會社","회사"]]},{"h":"書","m":"글","r":"서","b":"曰","s":10,"g":"6급II","w":[["書店","서점"],["讀書","독서"]]},{"h":"線","m":"줄","r":"선","b":"糸","s":15,"g":"6급II","w":[["直線","직선"],["線路","선로"]]},{"h":"雪","m":"눈","r":"설","b":"雨","s":11,"g":"6급II","w":[["雪景","설경"],["大雪","대설"]]},{"h":"成","m":"이룰","r":"성","b":"戈","s":7,"g":"6급II","w":[["成功","성공"],["成人","성인"]]},{"h":"省","m":"살필","r":"성","b":"目","s":9,"g":"6급II","w":[["反省","반성"],["省察","성찰"]]},{"h":"消","m":"사라질","r":"소","b":"水","s":10,"g":"6급II","w":[["消耗","소모"],["消火","소화"]]},{"h":"術","m":"재주","r":"술","b":"行","s":11,"g":"6급II","w":[["美術","미술"],["技術","기술"]]},{"h":"始","m":"비로소","r":"시","b":"女","s":8,"g":"6급II","w":[["始作","시작"],["開始","개시"]]},{"h":"身","m":"몸","r":"신","b":"身","s":7,"g":"6급II","w":[["身體","신체"],["自身","자신"]]},{"h":"神","m":"귀신","r":"신","b":"示","s":10,"g":"6급II","w":[["精神","정신"],["神話","신화"]]},{"h":"信","m":"믿을","r":"신","b":"人","s":9,"g":"6급II","w":[["信賴","신뢰"],["信用","신용"]]},{"h":"新","m":"새","r":"신","b":"斤","s":13,"g":"6급II","w":[["新聞","신문"],["新年","신년"]]},{"h":"弱","m":"약할","r":"약","b":"弓","s":10,"g":"6급II","w":[["弱者","약자"],["弱點","약점"]]},{"h":"藥","m":"약","r":"약","b":"艸","s":19,"g":"6급II","w":[["藥局","약국"],["藥物","약물"]]},{"h":"業","m":"업","r":"업","b":"木","s":13,"g":"6급II","w":[["作業","작업"],["企業","기업"]]},{"h":"勇","m":"날랠","r":"용","b":"力","s":9,"g":"6급II","w":[["勇氣","용기"],["勇敢","용감"]]},{"h":"用","m":"쓸","r":"용","b":"用","s":5,"g":"6급II","w":[["使用","사용"],["利用","이용"]]},{"h":"運","m":"옮길","r":"운","b":"辵","s":13,"g":"6급II","w":[["運動","운동"],["運命","운명"]]},{"h":"音","m":"소리","r":"음","b":"音","s":9,"g":"6급II","w":[["音樂","음악"],["音聲","음성"]]},{"h":"飮","m":"마실","r":"음","b":"食","s":13,"g":"6급II","w":[["飮食","음식"],["飮料","음료"]]},{"h":"意","m":"뜻","r":"의","b":"心","s":13,"g":"6급II","w":[["意見","의견"],["意思","의사"]]},{"h":"作","m":"지을","r":"작","b":"人","s":7,"g":"6급II","w":[["作業","작업"],["作品","작품"]]},{"h":"昨","m":"어제","r":"작","b":"日","s":9,"g":"6급II","w":[["昨日","작일"],["昨年","작년"]]},{"h":"才","m":"재주","r":"재","b":"手","s":3,"g":"6급II","w":[["天才","천재"],["才能","재능"]]},{"h":"戰","m":"싸움","r":"전","b":"戈","s":16,"g":"6급II","w":[["戰爭","전쟁"],["挑戰","도전"]]},{"h":"庭","m":"뜰","r":"정","b":"广","s":10,"g":"6급II","w":[["家庭","가정"],["庭園","정원"]]},{"h":"第","m":"차례","r":"제","b":"竹","s":11,"g":"6급II","w":[["第一","제일"],["第二","제이"]]},{"h":"題","m":"제목","r":"제","b":"頁","s":18,"g":"6급II","w":[["題目","제목"],["問題","문제"]]},{"h":"注","m":"부을","r":"주","b":"水","s":8,"g":"6급II","w":[["注意","주의"],["注文","주문"]]},{"h":"集","m":"모을","r":"집","b":"隹","s":12,"g":"6급II","w":[["集合","집합"],["集中","집중"]]},{"h":"窓","m":"창","r":"창","b":"穴","s":11,"g":"6급II","w":[["窓門","창문"],["同窓","동창"]]},{"h":"淸","m":"맑을","r":"청","b":"水","s":11,"g":"6급II","w":[["淸掃","청소"],["淸淨","청정"]]},{"h":"體","m":"몸","r":"체","b":"骨","s":23,"g":"6급II","w":[["身體","신체"],["體育","체육"]]},{"h":"表","m":"겉","r":"표","b":"衣","s":8,"g":"6급II","w":[["表面","표면"],["發表","발표"]]},{"h":"風","m":"바람","r":"풍","b":"風","s":9,"g":"6급II","w":[["風船","풍선"],["風俗","풍속"]]},{"h":"幸","m":"다행","r":"행","b":"干","s":8,"g":"6급II","w":[["幸福","행복"],["不幸","불행"]]},{"h":"現","m":"나타날","r":"현","b":"玉","s":11,"g":"6급II","w":[["現在","현재"],["表現","표현"]]},{"h":"形","m":"모양","r":"형","b":"彡","s":7,"g":"6급II","w":[["形態","형태"],["圖形","도형"]]},{"h":"和","m":"화할","r":"화","b":"口","s":8,"g":"6급II","w":[["平和","평화"],["和解","화해"]]},{"h":"會","m":"모일","r":"회","b":"曰","s":13,"g":"6급II","w":[["會社","회사"],["會話","회화"]]}]},"g6":{"id":"g6","name":"6급","grade":"6급","color":"#9E4560","items":[{"h":"感","m":"느낄","r":"감","b":"心","s":13,"g":"6급","w":[["感覺","감각"],["感謝","감사"]]},{"h":"強","m":"강할","r":"강","b":"弓","s":11,"g":"6급","w":[["強力","강력"],["最強","최강"]]},{"h":"開","m":"열","r":"개","b":"門","s":12,"g":"6급","w":[["開發","개발"],["開學","개학"]]},{"h":"京","m":"서울","r":"경","b":"亠","s":8,"g":"6급","w":[["北京","북경"],["京畿","경기"]]},{"h":"古","m":"예","r":"고","b":"口","s":5,"g":"6급","w":[["古代","고대"],["古今","고금"]]},{"h":"苦","m":"쓸","r":"고","b":"艸","s":9,"g":"6급","w":[["苦痛","고통"],["苦生","고생"]]},{"h":"交","m":"사귈","r":"교","b":"亠","s":6,"g":"6급","w":[["交通","교통"],["交換","교환"]]},{"h":"區","m":"구분할","r":"구","b":"匸","s":11,"g":"6급","w":[["區分","구분"],["區廳","구청"]]},{"h":"郡","m":"고을","r":"군","b":"邑","s":10,"g":"6급","w":[["郡民","군민"],["郡守","군수"]]},{"h":"根","m":"뿌리","r":"근","b":"木","s":10,"g":"6급","w":[["根本","근본"],["根性","근성"]]},{"h":"近","m":"가까울","r":"근","b":"辵","s":8,"g":"6급","w":[["近處","근처"],["最近","최근"]]},{"h":"級","m":"등급","r":"급","b":"糸","s":10,"g":"6급","w":[["等級","등급"],["高級","고급"]]},{"h":"多","m":"많을","r":"다","b":"夕","s":6,"g":"6급","w":[["多數","다수"],["多少","다소"]]},{"h":"待","m":"기다릴","r":"대","b":"彳","s":9,"g":"6급","w":[["待機","대기"],["期待","기대"]]},{"h":"度","m":"법도","r":"도","b":"广","s":9,"g":"6급","w":[["溫度","온도"],["角度","각도"]]},{"h":"頭","m":"머리","r":"두","b":"頁","s":16,"g":"6급","w":[["頭腦","두뇌"],["街頭","가두"]]},{"h":"例","m":"법식","r":"례","b":"人","s":8,"g":"6급","w":[["例外","예외"],["前例","전례"]]},{"h":"禮","m":"예도","r":"례","b":"示","s":18,"g":"6급","w":[["禮節","예절"],["敬禮","경례"]]},{"h":"路","m":"길","r":"로","b":"足","s":13,"g":"6급","w":[["道路","도로"],["路線","노선"]]},{"h":"綠","m":"푸를","r":"록","b":"糸","s":14,"g":"6급","w":[["綠色","녹색"],["綠茶","녹차"]]},{"h":"李","m":"오얏","r":"리","b":"木","s":7,"g":"6급","w":[["李氏","이씨"],["李花","이화"]]},{"h":"目","m":"눈","r":"목","b":"目","s":5,"g":"6급","w":[["目的","목적"],["注目","주목"]]},{"h":"美","m":"아름다울","r":"미","b":"羊","s":9,"g":"6급","w":[["美術","미술"],["美人","미인"]]},{"h":"米","m":"쌀","r":"미","b":"米","s":6,"g":"6급","w":[["米國","미국"],["白米","백미"]]},{"h":"朴","m":"성","r":"박","b":"木","s":6,"g":"6급","w":[["朴氏","박씨"],["純朴","순박"]]},{"h":"番","m":"차례","r":"번","b":"田","s":12,"g":"6급","w":[["番號","번호"],["一番","일번"]]},{"h":"別","m":"다를","r":"별","b":"刀","s":7,"g":"6급","w":[["別名","별명"],["特別","특별"]]},{"h":"病","m":"병","r":"병","b":"疒","s":10,"g":"6급","w":[["病院","병원"],["疾病","질병"]]},{"h":"服","m":"옷","r":"복","b":"月","s":8,"g":"6급","w":[["衣服","의복"],["服裝","복장"]]},{"h":"本","m":"근본","r":"본","b":"木","s":5,"g":"6급","w":[["日本","일본"],["根本","근본"]]},{"h":"使","m":"하여금","r":"사","b":"人","s":8,"g":"6급","w":[["使用","사용"],["大使","대사"]]},{"h":"死","m":"죽을","r":"사","b":"歹","s":6,"g":"6급","w":[["死亡","사망"],["生死","생사"]]},{"h":"席","m":"자리","r":"석","b":"巾","s":10,"g":"6급","w":[["出席","출석"],["座席","좌석"]]},{"h":"石","m":"돌","r":"석","b":"石","s":5,"g":"6급","w":[["石油","석유"],["岩石","암석"]]},{"h":"速","m":"빠를","r":"속","b":"辵","s":11,"g":"6급","w":[["速度","속도"],["急速","급속"]]},{"h":"孫","m":"손자","r":"손","b":"子","s":10,"g":"6급","w":[["子孫","자손"],["孫子","손자"]]},{"h":"樹","m":"나무","r":"수","b":"木","s":16,"g":"6급","w":[["樹木","수목"],["果樹","과수"]]},{"h":"習","m":"익힐","r":"습","b":"羽","s":11,"g":"6급","w":[["學習","학습"],["練習","연습"]]},{"h":"勝","m":"이길","r":"승","b":"力","s":12,"g":"6급","w":[["勝負","승부"],["勝利","승리"]]},{"h":"式","m":"법","r":"식","b":"弋","s":6,"g":"6급","w":[["方式","방식"],["公式","공식"]]},{"h":"失","m":"잃을","r":"실","b":"大","s":5,"g":"6급","w":[["失手","실수"],["失望","실망"]]},{"h":"愛","m":"사랑","r":"애","b":"心","s":13,"g":"6급","w":[["愛國","애국"],["愛情","애정"]]},{"h":"夜","m":"밤","r":"야","b":"夕","s":8,"g":"6급","w":[["夜間","야간"],["晝夜","주야"]]},{"h":"野","m":"들","r":"야","b":"里","s":11,"g":"6급","w":[["野球","야구"],["野外","야외"]]},{"h":"陽","m":"볕","r":"양","b":"阜","s":12,"g":"6급","w":[["太陽","태양"],["陽曆","양력"]]},{"h":"洋","m":"큰바다","r":"양","b":"水","s":9,"g":"6급","w":[["大洋","대양"],["海洋","해양"]]},{"h":"言","m":"말씀","r":"언","b":"言","s":7,"g":"6급","w":[["言語","언어"],["宣言","선언"]]},{"h":"英","m":"꽃부리","r":"영","b":"艸","s":9,"g":"6급","w":[["英語","영어"],["英雄","영웅"]]},{"h":"永","m":"길","r":"영","b":"水","s":5,"g":"6급","w":[["永遠","영원"],["永住","영주"]]},{"h":"溫","m":"따뜻할","r":"온","b":"水","s":13,"g":"6급","w":[["溫氣","온기"],["溫度","온도"]]},{"h":"園","m":"동산","r":"원","b":"囗","s":13,"g":"6급","w":[["公園","공원"],["庭園","정원"]]},{"h":"遠","m":"멀","r":"원","b":"辵","s":14,"g":"6급","w":[["遠近","원근"],["永遠","영원"]]},{"h":"由","m":"말미암을","r":"유","b":"田","s":5,"g":"6급","w":[["理由","이유"],["自由","자유"]]},{"h":"油","m":"기름","r":"유","b":"水","s":8,"g":"6급","w":[["石油","석유"],["油類","유류"]]},{"h":"銀","m":"은","r":"은","b":"金","s":14,"g":"6급","w":[["銀行","은행"],["白銀","백은"]]},{"h":"醫","m":"의원","r":"의","b":"酉","s":18,"g":"6급","w":[["醫師","의사"],["醫學","의학"]]},{"h":"衣","m":"옷","r":"의","b":"衣","s":6,"g":"6급","w":[["衣服","의복"],["上衣","상의"]]},{"h":"者","m":"사람","r":"자","b":"老","s":9,"g":"6급","w":[["讀者","독자"],["學者","학자"]]},{"h":"章","m":"글","r":"장","b":"立","s":11,"g":"6급","w":[["文章","문장"],["憲章","헌장"]]},{"h":"在","m":"있을","r":"재","b":"土","s":6,"g":"6급","w":[["存在","존재"],["現在","현재"]]},{"h":"定","m":"정할","r":"정","b":"宀","s":8,"g":"6급","w":[["決定","결정"],["一定","일정"]]},{"h":"朝","m":"아침","r":"조","b":"月","s":12,"g":"6급","w":[["朝夕","조석"],["王朝","왕조"]]},{"h":"族","m":"겨레","r":"족","b":"方","s":11,"g":"6급","w":[["民族","민족"],["家族","가족"]]},{"h":"晝","m":"낮","r":"주","b":"日","s":11,"g":"6급","w":[["晝夜","주야"],["晝間","주간"]]},{"h":"親","m":"친할","r":"친","b":"見","s":16,"g":"6급","w":[["親舊","친구"],["父親","부친"]]},{"h":"太","m":"클","r":"태","b":"大","s":4,"g":"6급","w":[["太陽","태양"],["太初","태초"]]},{"h":"通","m":"통할","r":"통","b":"辵","s":11,"g":"6급","w":[["交通","교통"],["通信","통신"]]},{"h":"特","m":"특별할","r":"특","b":"牛","s":10,"g":"6급","w":[["特別","특별"],["特色","특색"]]},{"h":"合","m":"합할","r":"합","b":"口","s":6,"g":"6급","w":[["合格","합격"],["合計","합계"]]},{"h":"行","m":"다닐","r":"행","b":"行","s":6,"g":"6급","w":[["行動","행동"],["旅行","여행"]]},{"h":"向","m":"향할","r":"향","b":"口","s":6,"g":"6급","w":[["方向","방향"],["向上","향상"]]},{"h":"號","m":"이름","r":"호","b":"虍","s":13,"g":"6급","w":[["番號","번호"],["稱號","칭호"]]},{"h":"畫","m":"그림","r":"화","b":"田","s":12,"g":"6급","w":[["映畫","영화"],["圖畫","도화"]]},{"h":"黃","m":"누를","r":"황","b":"黃","s":12,"g":"6급","w":[["黃土","황토"],["黃色","황색"]]},{"h":"訓","m":"가르칠","r":"훈","b":"言","s":10,"g":"6급","w":[["訓長","훈장"],["敎訓","교훈"]]}]},"g4":{"id":"g4","name":"4급","grade":"4급","color":"#2E6B60","items":[{"h":"暇","m":"겨를","r":"가","b":"日","s":13,"g":"4급","w":[["餘暇","여가"],["休暇","휴가"]]},{"h":"刻","m":"새길","r":"각","b":"刀","s":8,"g":"4급","w":[["時刻","시각"],["定刻","정각"]]},{"h":"覺","m":"깨달을","r":"각","b":"見","s":20,"g":"4급","w":[["感覺","감각"],["覺悟","각오"]]},{"h":"簡","m":"대쪽","r":"간","b":"竹","s":18,"g":"4급","w":[["簡單","간단"],["簡略","간략"]]},{"h":"看","m":"볼","r":"간","b":"目","s":9,"g":"4급","w":[["看護","간호"],["看板","간판"]]},{"h":"干","m":"방패","r":"간","b":"干","s":3,"g":"4급","w":[["干預","간여"],["干涉","간섭"]]},{"h":"甘","m":"달","r":"감","b":"甘","s":5,"g":"4급","w":[["甘味","감미"],["甘酒","감주"]]},{"h":"敢","m":"감히","r":"감","b":"攴","s":12,"g":"4급","w":[["勇敢","용감"],["敢行","감행"]]},{"h":"甲","m":"갑옷","r":"갑","b":"田","s":5,"g":"4급","w":[["甲申","갑신"],["甲殼","갑각"]]},{"h":"降","m":"내릴","r":"강","b":"阜","s":9,"g":"4급","w":[["降下","강하"],["下降","하강"]]},{"h":"拒","m":"막을","r":"거","b":"手","s":8,"g":"4급","w":[["拒否","거부"],["拒絕","거절"]]},{"h":"居","m":"살","r":"거","b":"尸","s":8,"g":"4급","w":[["居住","거주"],["同居","동거"]]},{"h":"據","m":"근거","r":"거","b":"手","s":16,"g":"4급","w":[["據點","거점"],["根據","근거"]]},{"h":"巨","m":"클","r":"거","b":"工","s":5,"g":"4급","w":[["巨人","거인"],["巨大","거대"]]},{"h":"傑","m":"뛰어날","r":"걸","b":"人","s":12,"g":"4급","w":[["傑作","걸작"],["傑出","걸출"]]},{"h":"儉","m":"검소할","r":"검","b":"人","s":15,"g":"4급","w":[["儉素","검소"],["節儉","절검"]]},{"h":"擊","m":"칠","r":"격","b":"手","s":17,"g":"4급","w":[["攻擊","공격"],["打擊","타격"]]},{"h":"激","m":"격할","r":"격","b":"水","s":16,"g":"4급","w":[["感激","감격"],["激烈","격렬"]]},{"h":"堅","m":"굳을","r":"견","b":"土","s":11,"g":"4급","w":[["堅固","견고"],["堅持","견지"]]},{"h":"犬","m":"개","r":"견","b":"犬","s":4,"g":"4급","w":[["犬舍","견사"],["忠犬","충견"]]},{"h":"驚","m":"놀랄","r":"경","b":"馬","s":23,"g":"4급","w":[["驚愕","경악"],["驚異","경이"]]},{"h":"更","m":"고칠","r":"경","b":"曰","s":7,"g":"4급","w":[["更生","갱생"],["變更","변경"]]},{"h":"傾","m":"기울","r":"경","b":"人","s":13,"g":"4급","w":[["傾向","경향"],["傾斜","경사"]]},{"h":"鏡","m":"거울","r":"경","b":"金","s":19,"g":"4급","w":[["眼鏡","안경"],["望遠鏡","망원경"]]},{"h":"階","m":"섬돌","r":"계","b":"阜","s":12,"g":"4급","w":[["階級","계급"],["階段","계단"]]},{"h":"鷄","m":"닭","r":"계","b":"鳥","s":21,"g":"4급","w":[["鷄卵","계란"],["鷄肉","계육"]]},{"h":"季","m":"계절","r":"계","b":"子","s":8,"g":"4급","w":[["季節","계절"],["四季","사계"]]},{"h":"系","m":"이어맬","r":"계","b":"糸","s":7,"g":"4급","w":[["體系","체계"],["系譜","계보"]]},{"h":"繼","m":"이을","r":"계","b":"糸","s":20,"g":"4급","w":[["繼續","계속"],["後繼","후계"]]},{"h":"戒","m":"경계할","r":"계","b":"戈","s":7,"g":"4급","w":[["警戒","경계"],["戒律","계율"]]},{"h":"孤","m":"외로울","r":"고","b":"子","s":8,"g":"4급","w":[["孤獨","고독"],["孤立","고립"]]},{"h":"庫","m":"곳집","r":"고","b":"广","s":10,"g":"4급","w":[["倉庫","창고"],["車庫","차고"]]},{"h":"穀","m":"곡식","r":"곡","b":"禾","s":15,"g":"4급","w":[["穀物","곡물"],["米穀","미곡"]]},{"h":"困","m":"곤할","r":"곤","b":"囗","s":7,"g":"4급","w":[["困難","곤란"],["貧困","빈곤"]]},{"h":"骨","m":"뼈","r":"골","b":"骨","s":10,"g":"4급","w":[["骨格","골격"],["骨髓","골수"]]},{"h":"孔","m":"구멍","r":"공","b":"子","s":4,"g":"4급","w":[["孔子","공자"],["孔雀","공작"]]},{"h":"攻","m":"칠","r":"공","b":"攴","s":7,"g":"4급","w":[["攻擊","공격"],["攻勢","공세"]]},{"h":"管","m":"대롱","r":"관","b":"竹","s":14,"g":"4급","w":[["管理","관리"],["血管","혈관"]]},{"h":"鑛","m":"쇳돌","r":"광","b":"金","s":23,"g":"4급","w":[["鑛物","광물"],["鑛山","광산"]]},{"h":"構","m":"얽을","r":"구","b":"木","s":14,"g":"4급","w":[["構造","구조"],["構想","구상"]]},{"h":"君","m":"임금","r":"군","b":"口","s":7,"g":"4급","w":[["君主","군주"],["夫君","부군"]]},{"h":"群","m":"무리","r":"군","b":"羊","s":13,"g":"4급","w":[["群衆","군중"],["群集","군집"]]},{"h":"屈","m":"굽힐","r":"굴","b":"尸","s":8,"g":"4급","w":[["屈辱","굴욕"],["屈服","굴복"]]},{"h":"窮","m":"다할","r":"궁","b":"穴","s":15,"g":"4급","w":[["窮極","궁극"],["無窮","무궁"]]},{"h":"券","m":"문서","r":"권","b":"刀","s":8,"g":"4급","w":[["入場券","입장권"],["證券","증권"]]},{"h":"勸","m":"권할","r":"권","b":"力","s":20,"g":"4급","w":[["勸誘","권유"],["勸告","권고"]]},{"h":"卷","m":"책","r":"권","b":"卩","s":8,"g":"4급","w":[["一卷","일권"],["卷末","권말"]]},{"h":"歸","m":"돌아갈","r":"귀","b":"止","s":18,"g":"4급","w":[["歸家","귀가"],["歸國","귀국"]]},{"h":"均","m":"고를","r":"균","b":"土","s":7,"g":"4급","w":[["平均","평균"],["均等","균등"]]},{"h":"劇","m":"심할","r":"극","b":"刀","s":15,"g":"4급","w":[["演劇","연극"],["劇場","극장"]]},{"h":"勤","m":"부지런할","r":"근","b":"力","s":13,"g":"4급","w":[["勤勉","근면"],["勤勞","근로"]]},{"h":"筋","m":"힘줄","r":"근","b":"竹","s":12,"g":"4급","w":[["筋肉","근육"],["鐵筋","철근"]]},{"h":"機","m":"틀","r":"기","b":"木","s":16,"g":"4급","w":[["機械","기계"],["機會","기회"]]},{"h":"寄","m":"부칠","r":"기","b":"宀","s":11,"g":"4급","w":[["寄附","기부"],["寄宿","기숙"]]},{"h":"奇","m":"기특할","r":"기","b":"大","s":8,"g":"4급","w":[["奇異","기이"],["奇跡","기적"]]},{"h":"紀","m":"벼리","r":"기","b":"糸","s":9,"g":"4급","w":[["紀念","기념"],["世紀","세기"]]},{"h":"納","m":"들일","r":"납","b":"糸","s":10,"g":"4급","w":[["納入","납입"],["納稅","납세"]]},{"h":"段","m":"층계","r":"단","b":"殳","s":9,"g":"4급","w":[["段階","단계"],["段落","단락"]]},{"h":"徒","m":"무리","r":"도","b":"彳","s":10,"g":"4급","w":[["徒黨","도당"],["生徒","생도"]]},{"h":"盜","m":"도둑","r":"도","b":"皿","s":12,"g":"4급","w":[["盜賊","도적"],["強盜","강도"]]},{"h":"逃","m":"도망할","r":"도","b":"辵","s":10,"g":"4급","w":[["逃亡","도망"],["逃避","도피"]]},{"h":"亂","m":"어지러울","r":"란","b":"乙","s":13,"g":"4급","w":[["亂動","난동"],["混亂","혼란"]]},{"h":"卵","m":"알","r":"란","b":"卩","s":7,"g":"4급","w":[["鷄卵","계란"],["卵子","난자"]]},{"h":"覽","m":"볼","r":"람","b":"見","s":21,"g":"4급","w":[["觀覽","관람"],["展覽","전람"]]},{"h":"略","m":"간략할","r":"략","b":"田","s":11,"g":"4급","w":[["戰略","전략"],["省略","생략"]]},{"h":"糧","m":"양식","r":"량","b":"米","s":18,"g":"4급","w":[["糧食","양식"],["食糧","식량"]]},{"h":"慮","m":"생각할","r":"려","b":"心","s":15,"g":"4급","w":[["考慮","고려"],["憂慮","우려"]]},{"h":"烈","m":"매울","r":"렬","b":"火","s":10,"g":"4급","w":[["熱烈","열렬"],["烈女","열녀"]]},{"h":"龍","m":"용","r":"룡","b":"龍","s":16,"g":"4급","w":[["龍宮","용궁"],["恐龍","공룡"]]},{"h":"柳","m":"버들","r":"류","b":"木","s":9,"g":"4급","w":[["柳樹","유수"],["楊柳","양류"]]},{"h":"輪","m":"바퀴","r":"륜","b":"車","s":15,"g":"4급","w":[["車輪","차륜"],["輪郭","윤곽"]]},{"h":"離","m":"떠날","r":"리","b":"隹","s":19,"g":"4급","w":[["離別","이별"],["距離","거리"]]},{"h":"妹","m":"누이","r":"매","b":"女","s":8,"g":"4급","w":[["姊妹","자매"],["妹弟","매제"]]},{"h":"勉","m":"힘쓸","r":"면","b":"力","s":9,"g":"4급","w":[["勉學","면학"],["勤勉","근면"]]},{"h":"鳴","m":"울","r":"명","b":"鳥","s":14,"g":"4급","w":[["悲鳴","비명"],["鳴禽","명금"]]},{"h":"模","m":"본뜰","r":"모","b":"木","s":15,"g":"4급","w":[["模型","모형"],["模倣","모방"]]},{"h":"墓","m":"무덤","r":"묘","b":"土","s":14,"g":"4급","w":[["墓地","묘지"],["墓石","묘석"]]},{"h":"妙","m":"묘할","r":"묘","b":"女","s":7,"g":"4급","w":[["妙藥","묘약"],["奇妙","기묘"]]},{"h":"舞","m":"춤출","r":"무","b":"舛","s":14,"g":"4급","w":[["舞蹈","무도"],["舞臺","무대"]]},{"h":"拍","m":"칠","r":"박","b":"手","s":8,"g":"4급","w":[["拍手","박수"],["拍子","박자"]]},{"h":"髮","m":"터럭","r":"발","b":"髟","s":15,"g":"4급","w":[["頭髮","두발"],["白髮","백발"]]},{"h":"妨","m":"방해할","r":"방","b":"女","s":7,"g":"4급","w":[["妨害","방해"],["無妨","무방"]]},{"h":"犯","m":"범할","r":"범","b":"犬","s":5,"g":"4급","w":[["犯罪","범죄"],["侵犯","침범"]]},{"h":"範","m":"법","r":"범","b":"竹","s":15,"g":"4급","w":[["範圍","범위"],["模範","모범"]]},{"h":"辯","m":"말씀","r":"변","b":"辛","s":21,"g":"4급","w":[["辯論","변론"],["答辯","답변"]]},{"h":"普","m":"넓을","r":"보","b":"日","s":12,"g":"4급","w":[["普通","보통"],["普及","보급"]]},{"h":"伏","m":"엎드릴","r":"복","b":"人","s":6,"g":"4급","w":[["伏兵","복병"],["降伏","항복"]]},{"h":"複","m":"겹칠","r":"복","b":"衣","s":14,"g":"4급","w":[["複雜","복잡"],["重複","중복"]]},{"h":"否","m":"아닐","r":"부","b":"口","s":7,"g":"4급","w":[["否定","부정"],["可否","가부"]]},{"h":"負","m":"질","r":"부","b":"貝","s":9,"g":"4급","w":[["負擔","부담"],["勝負","승부"]]},{"h":"粉","m":"가루","r":"분","b":"米","s":10,"g":"4급","w":[["粉紅","분홍"],["粉末","분말"]]},{"h":"憤","m":"분할","r":"분","b":"心","s":15,"g":"4급","w":[["憤慨","분개"],["憤怒","분노"]]},{"h":"批","m":"비평할","r":"비","b":"手","s":7,"g":"4급","w":[["批判","비판"],["批評","비평"]]},{"h":"祕","m":"숨길","r":"비","b":"示","s":10,"g":"4급","w":[["祕密","비밀"],["祕訣","비결"]]},{"h":"碑","m":"비석","r":"비","b":"石","s":13,"g":"4급","w":[["石碑","석비"],["碑文","비문"]]},{"h":"辭","m":"말씀","r":"사","b":"辛","s":19,"g":"4급","w":[["辭典","사전"],["辭職","사직"]]},{"h":"私","m":"사사","r":"사","b":"禾","s":7,"g":"4급","w":[["私立","사립"],["私生活","사생활"]]},{"h":"絲","m":"실","r":"사","b":"糸","s":12,"g":"4급","w":[["生絲","생사"],["蠶絲","잠사"]]},{"h":"射","m":"쏠","r":"사","b":"寸","s":10,"g":"4급","w":[["射擊","사격"],["放射","방사"]]},{"h":"散","m":"흩을","r":"산","b":"攴","s":12,"g":"4급","w":[["散步","산책"],["解散","해산"]]},{"h":"傷","m":"다칠","r":"상","b":"人","s":13,"g":"4급","w":[["傷處","상처"],["負傷","부상"]]},{"h":"象","m":"코끼리","r":"상","b":"豕","s":12,"g":"4급","w":[["象徵","상징"],["對象","대상"]]},{"h":"宣","m":"베풀","r":"선","b":"宀","s":9,"g":"4급","w":[["宣言","선언"],["宣傳","선전"]]},{"h":"舌","m":"혀","r":"설","b":"舌","s":6,"g":"4급","w":[["口舌","구설"],["舌戰","설전"]]},{"h":"屬","m":"붙일","r":"속","b":"尸","s":21,"g":"4급","w":[["附屬","부속"],["所屬","소속"]]},{"h":"損","m":"덜","r":"손","b":"手","s":13,"g":"4급","w":[["損害","손해"],["損失","손실"]]},{"h":"頌","m":"기릴","r":"송","b":"頁","s":13,"g":"4급","w":[["頌歌","송가"],["讚頌","찬송"]]},{"h":"松","m":"소나무","r":"송","b":"木","s":8,"g":"4급","w":[["松樹","송수"],["松林","송림"]]},{"h":"秀","m":"빼어날","r":"수","b":"禾","s":7,"g":"4급","w":[["優秀","우수"],["秀麗","수려"]]},{"h":"叔","m":"아재비","r":"숙","b":"又","s":8,"g":"4급","w":[["叔父","숙부"],["叔母","숙모"]]},{"h":"肅","m":"엄숙할","r":"숙","b":"聿","s":13,"g":"4급","w":[["嚴肅","엄숙"],["肅清","숙청"]]},{"h":"崇","m":"높을","r":"숭","b":"山","s":11,"g":"4급","w":[["崇拜","숭배"],["崇高","숭고"]]},{"h":"氏","m":"성씨","r":"씨","b":"氏","s":4,"g":"4급","w":[["姓氏","성씨"],["氏族","씨족"]]},{"h":"額","m":"이마","r":"액","b":"頁","s":18,"g":"4급","w":[["金額","금액"],["額面","액면"]]},{"h":"樣","m":"모양","r":"양","b":"木","s":15,"g":"4급","w":[["模樣","모양"],["樣式","양식"]]},{"h":"嚴","m":"엄할","r":"엄","b":"口","s":20,"g":"4급","w":[["嚴格","엄격"],["嚴肅","엄숙"]]},{"h":"與","m":"더불","r":"여","b":"臼","s":14,"g":"4급","w":[["與否","여부"],["給與","급여"]]},{"h":"域","m":"지경","r":"역","b":"土","s":11,"g":"4급","w":[["地域","지역"],["區域","구역"]]},{"h":"易","m":"바꿀","r":"역","b":"日","s":8,"g":"4급","w":[["貿易","무역"],["交易","교역"]]},{"h":"燃","m":"탈","r":"연","b":"火","s":16,"g":"4급","w":[["燃料","연료"],["燃燒","연소"]]},{"h":"鉛","m":"납","r":"연","b":"金","s":13,"g":"4급","w":[["鉛筆","연필"],["亞鉛","아연"]]},{"h":"緣","m":"인연","r":"연","b":"糸","s":15,"g":"4급","w":[["緣故","연고"],["因緣","인연"]]},{"h":"延","m":"늘일","r":"연","b":"廴","s":7,"g":"4급","w":[["延長","연장"],["延期","연기"]]},{"h":"迎","m":"맞을","r":"영","b":"辵","s":8,"g":"4급","w":[["歡迎","환영"],["迎接","영접"]]},{"h":"映","m":"비칠","r":"영","b":"日","s":9,"g":"4급","w":[["映畫","영화"],["反映","반영"]]},{"h":"營","m":"경영할","r":"영","b":"火","s":17,"g":"4급","w":[["經營","경영"],["陣營","진영"]]},{"h":"豫","m":"미리","r":"예","b":"豕","s":16,"g":"4급","w":[["豫防","예방"],["豫告","예고"]]},{"h":"優","m":"넉넉할","r":"우","b":"人","s":17,"g":"4급","w":[["優秀","우수"],["優雅","우아"]]},{"h":"遇","m":"만날","r":"우","b":"辵","s":13,"g":"4급","w":[["待遇","대우"],["遭遇","조우"]]},{"h":"郵","m":"우편","r":"우","b":"邑","s":11,"g":"4급","w":[["郵便","우편"],["郵票","우표"]]},{"h":"怨","m":"원망할","r":"원","b":"心","s":9,"g":"4급","w":[["怨恨","원한"],["怨望","원망"]]},{"h":"援","m":"도울","r":"원","b":"手","s":12,"g":"4급","w":[["援助","원조"],["支援","지원"]]},{"h":"源","m":"근원","r":"원","b":"水","s":13,"g":"4급","w":[["源泉","원천"],["資源","자원"]]},{"h":"圍","m":"에워쌀","r":"위","b":"囗","s":12,"g":"4급","w":[["周圍","주위"],["包圍","포위"]]},{"h":"委","m":"맡길","r":"위","b":"女","s":8,"g":"4급","w":[["委任","위임"],["委員","위원"]]},{"h":"威","m":"위엄","r":"위","b":"女","s":9,"g":"4급","w":[["威嚴","위엄"],["威力","위력"]]},{"h":"慰","m":"위로할","r":"위","b":"心","s":15,"g":"4급","w":[["慰勞","위로"],["慰安","위안"]]},{"h":"危","m":"위태할","r":"위","b":"卩","s":6,"g":"4급","w":[["危險","위험"],["危殆","위태"]]},{"h":"遊","m":"놀","r":"유","b":"辵","s":13,"g":"4급","w":[["遊覽","유람"],["遊園地","유원지"]]},{"h":"乳","m":"젖","r":"유","b":"乙","s":8,"g":"4급","w":[["牛乳","우유"],["乳房","유방"]]},{"h":"儒","m":"선비","r":"유","b":"人","s":16,"g":"4급","w":[["儒生","유생"],["儒學","유학"]]},{"h":"遺","m":"남길","r":"유","b":"辵","s":16,"g":"4급","w":[["遺産","유산"],["遺跡","유적"]]},{"h":"隱","m":"숨을","r":"은","b":"阜","s":17,"g":"4급","w":[["隱身","은신"],["隱語","은어"]]},{"h":"依","m":"의지할","r":"의","b":"人","s":8,"g":"4급","w":[["依支","의지"],["依存","의존"]]},{"h":"儀","m":"거동","r":"의","b":"人","s":15,"g":"4급","w":[["儀式","의식"],["儀禮","의례"]]},{"h":"疑","m":"의심할","r":"의","b":"疋","s":14,"g":"4급","w":[["疑心","의심"],["疑問","의문"]]},{"h":"異","m":"다를","r":"이","b":"田","s":11,"g":"4급","w":[["異常","이상"],["差異","차이"]]},{"h":"仁","m":"어질","r":"인","b":"人","s":4,"g":"4급","w":[["仁義","인의"],["仁川","인천"]]},{"h":"資","m":"재물","r":"자","b":"貝","s":13,"g":"4급","w":[["資本","자본"],["資料","자료"]]},{"h":"姿","m":"모양","r":"자","b":"女","s":9,"g":"4급","w":[["姿勢","자세"],["姿態","자태"]]},{"h":"姉","m":"손윗누이","r":"자","b":"女","s":8,"g":"4급","w":[["姉妹","자매"],["長姉","장자"]]},{"h":"殘","m":"남을","r":"잔","b":"歹","s":12,"g":"4급","w":[["殘忍","잔인"],["殘留","잔류"]]},{"h":"雜","m":"섞일","r":"잡","b":"隹","s":18,"g":"4급","w":[["複雜","복잡"],["雜誌","잡지"]]},{"h":"獎","m":"장려할","r":"장","b":"犬","s":15,"g":"4급","w":[["獎學","장학"],["受獎","수상"]]},{"h":"裝","m":"꾸밀","r":"장","b":"衣","s":13,"g":"4급","w":[["服裝","복장"],["裝飾","장식"]]},{"h":"腸","m":"창자","r":"장","b":"肉","s":13,"g":"4급","w":[["大腸","대장"],["腸炎","장염"]]},{"h":"張","m":"베풀","r":"장","b":"弓","s":11,"g":"4급","w":[["主張","주장"],["緊張","긴장"]]},{"h":"壯","m":"장할","r":"장","b":"士","s":7,"g":"4급","w":[["壯年","장년"],["強壯","강장"]]},{"h":"帳","m":"장막","r":"장","b":"巾","s":11,"g":"4급","w":[["帳幕","장막"],["手帳","수첩"]]},{"h":"底","m":"밑","r":"저","b":"广","s":8,"g":"4급","w":[["底部","저부"],["海底","해저"]]},{"h":"積","m":"쌓을","r":"적","b":"禾","s":16,"g":"4급","w":[["積極","적극"],["面積","면적"]]},{"h":"籍","m":"문서","r":"적","b":"竹","s":20,"g":"4급","w":[["書籍","서적"],["戶籍","호적"]]},{"h":"適","m":"맞을","r":"적","b":"辵","s":15,"g":"4급","w":[["適當","적당"],["適合","적합"]]},{"h":"績","m":"길쌈","r":"적","b":"糸","s":17,"g":"4급","w":[["成績","성적"],["實績","실적"]]},{"h":"賊","m":"도둑","r":"적","b":"貝","s":13,"g":"4급","w":[["盜賊","도적"],["賊輩","적배"]]},{"h":"專","m":"오로지","r":"전","b":"寸","s":11,"g":"4급","w":[["專門","전문"],["專攻","전공"]]},{"h":"轉","m":"구를","r":"전","b":"車","s":18,"g":"4급","w":[["回轉","회전"],["轉換","전환"]]},{"h":"錢","m":"돈","r":"전","b":"金","s":16,"g":"4급","w":[["金錢","금전"],["銅錢","동전"]]},{"h":"折","m":"꺾을","r":"절","b":"手","s":7,"g":"4급","w":[["折半","절반"],["曲折","굴절"]]},{"h":"點","m":"점","r":"점","b":"黑","s":17,"g":"4급","w":[["地點","지점"],["觀點","관점"]]},{"h":"占","m":"점령할","r":"점","b":"卜","s":5,"g":"4급","w":[["占領","점령"],["占有","점유"]]},{"h":"靜","m":"고요할","r":"정","b":"靑","s":16,"g":"4급","w":[["靜止","정지"],["冷靜","냉정"]]},{"h":"丁","m":"고무래","r":"정","b":"一","s":2,"g":"4급","w":[["丁字","정자"],["壯丁","장정"]]},{"h":"整","m":"가지런할","r":"정","b":"攴","s":16,"g":"4급","w":[["整理","정리"],["調整","조정"]]},{"h":"帝","m":"임금","r":"제","b":"巾","s":9,"g":"4급","w":[["皇帝","황제"],["帝國","제국"]]},{"h":"條","m":"가지","r":"조","b":"木","s":11,"g":"4급","w":[["條件","조건"],["條約","조약"]]},{"h":"潮","m":"밀물","r":"조","b":"水","s":15,"g":"4급","w":[["潮水","조수"],["潮流","조류"]]},{"h":"組","m":"짤","r":"조","b":"糸","s":11,"g":"4급","w":[["組合","조합"],["組織","조직"]]},{"h":"存","m":"있을","r":"존","b":"子","s":6,"g":"4급","w":[["存在","존재"],["保存","보존"]]},{"h":"鍾","m":"쇠북","r":"종","b":"金","s":17,"g":"4급","w":[["鍾乳石","종유석"],["鍾乳洞","종유동"]]},{"h":"從","m":"좇을","r":"종","b":"彳","s":11,"g":"4급","w":[["從事","종사"],["服從","복종"]]},{"h":"座","m":"자리","r":"좌","b":"广","s":10,"g":"4급","w":[["座席","좌석"],["講座","강좌"]]},{"h":"酒","m":"술","r":"주","b":"酉","s":10,"g":"4급","w":[["飮酒","음주"],["酒類","주류"]]},{"h":"朱","m":"붉을","r":"주","b":"木","s":6,"g":"4급","w":[["朱色","주색"],["朱雀","주작"]]},{"h":"周","m":"두루","r":"주","b":"口","s":8,"g":"4급","w":[["周圍","주위"],["周邊","주변"]]},{"h":"證","m":"증거","r":"증","b":"言","s":19,"g":"4급","w":[["證據","증거"],["證明","증명"]]},{"h":"持","m":"가질","r":"지","b":"手","s":9,"g":"4급","w":[["支持","지지"],["維持","유지"]]},{"h":"智","m":"슬기","r":"지","b":"日","s":12,"g":"4급","w":[["智慧","지혜"],["智謀","지모"]]},{"h":"誌","m":"기록할","r":"지","b":"言","s":14,"g":"4급","w":[["雜誌","잡지"],["日誌","일지"]]},{"h":"織","m":"짤","r":"직","b":"糸","s":18,"g":"4급","w":[["組織","조직"],["織物","직물"]]},{"h":"珍","m":"보배","r":"진","b":"玉","s":9,"g":"4급","w":[["珍貴","진귀"],["珍品","진품"]]},{"h":"盡","m":"다할","r":"진","b":"皿","s":14,"g":"4급","w":[["盡力","진력"],["無盡","무진"]]},{"h":"陣","m":"진칠","r":"진","b":"阜","s":10,"g":"4급","w":[["陣地","진지"],["陣容","진용"]]},{"h":"差","m":"다를","r":"차","b":"工","s":10,"g":"4급","w":[["差異","차이"],["差別","차별"]]},{"h":"讚","m":"기릴","r":"찬","b":"言","s":26,"g":"4급","w":[["讚美","찬미"],["讚成","찬성"]]},{"h":"採","m":"캘","r":"채","b":"手","s":11,"g":"4급","w":[["採用","채용"],["採集","채집"]]},{"h":"冊","m":"책","r":"책","b":"冂","s":5,"g":"4급","w":[["冊房","책방"],["書冊","서책"]]},{"h":"泉","m":"샘","r":"천","b":"水","s":9,"g":"4급","w":[["溫泉","온천"],["泉水","천수"]]},{"h":"聽","m":"들을","r":"청","b":"耳","s":22,"g":"4급","w":[["聽取","청취"],["聽覺","청각"]]},{"h":"廳","m":"관청","r":"청","b":"广","s":25,"g":"4급","w":[["官廳","관청"],["區廳","구청"]]},{"h":"招","m":"부를","r":"초","b":"手","s":8,"g":"4급","w":[["招待","초대"],["招請","초청"]]},{"h":"推","m":"밀","r":"추","b":"手","s":11,"g":"4급","w":[["推薦","추천"],["推測","추측"]]},{"h":"縮","m":"줄일","r":"축","b":"糸","s":17,"g":"4급","w":[["縮小","축소"],["壓縮","압축"]]},{"h":"就","m":"나아갈","r":"취","b":"尢","s":12,"g":"4급","w":[["就職","취직"],["成就","성취"]]},{"h":"趣","m":"뜻","r":"취","b":"走","s":15,"g":"4급","w":[["趣味","취미"],["趣旨","취지"]]},{"h":"層","m":"층","r":"층","b":"尸","s":15,"g":"4급","w":[["高層","고층"],["階層","계층"]]},{"h":"寢","m":"잘","r":"침","b":"宀","s":14,"g":"4급","w":[["寢室","침실"],["寢牀","침상"]]},{"h":"針","m":"바늘","r":"침","b":"金","s":10,"g":"4급","w":[["方針","방침"],["針葉","침엽"]]},{"h":"稱","m":"일컬을","r":"칭","b":"禾","s":14,"g":"4급","w":[["稱讚","칭찬"],["名稱","명칭"]]},{"h":"歎","m":"탄식할","r":"탄","b":"欠","s":15,"g":"4급","w":[["感歎","감탄"],["歎息","탄식"]]},{"h":"彈","m":"탄알","r":"탄","b":"弓","s":15,"g":"4급","w":[["彈力","탄력"],["爆彈","폭탄"]]},{"h":"脫","m":"벗을","r":"탈","b":"肉","s":11,"g":"4급","w":[["脫出","탈출"],["脫落","탈락"]]},{"h":"探","m":"찾을","r":"탐","b":"手","s":11,"g":"4급","w":[["探險","탐험"],["探問","탐문"]]},{"h":"擇","m":"가릴","r":"택","b":"手","s":16,"g":"4급","w":[["選擇","선택"],["擇日","택일"]]},{"h":"討","m":"칠","r":"토","b":"言","s":10,"g":"4급","w":[["討論","토론"],["討伐","토벌"]]},{"h":"痛","m":"아플","r":"통","b":"疒","s":12,"g":"4급","w":[["痛症","통증"],["苦痛","고통"]]},{"h":"投","m":"던질","r":"투","b":"手","s":7,"g":"4급","w":[["投資","투자"],["投入","투입"]]},{"h":"鬪","m":"싸움","r":"투","b":"鬥","s":20,"g":"4급","w":[["鬪爭","투쟁"],["決鬪","결투"]]},{"h":"派","m":"갈래","r":"파","b":"水","s":9,"g":"4급","w":[["流派","유파"],["派出","파출"]]},{"h":"判","m":"판단할","r":"판","b":"刀","s":7,"g":"4급","w":[["判斷","판단"],["裁判","재판"]]},{"h":"篇","m":"책","r":"편","b":"竹","s":15,"g":"4급","w":[["長篇","장편"],["短篇","단편"]]},{"h":"評","m":"평할","r":"평","b":"言","s":12,"g":"4급","w":[["評論","평론"],["評價","평가"]]},{"h":"閉","m":"닫을","r":"폐","b":"門","s":11,"g":"4급","w":[["閉會","폐회"],["閉店","폐점"]]},{"h":"胞","m":"세포","r":"포","b":"肉","s":9,"g":"4급","w":[["細胞","세포"],["胞子","포자"]]},{"h":"爆","m":"불터질","r":"폭","b":"火","s":19,"g":"4급","w":[["爆發","폭발"],["爆彈","폭탄"]]},{"h":"標","m":"표할","r":"표","b":"木","s":15,"g":"4급","w":[["目標","목표"],["標識","표지"]]},{"h":"疲","m":"피곤할","r":"피","b":"疒","s":10,"g":"4급","w":[["疲勞","피로"],["疲困","피곤"]]},{"h":"避","m":"피할","r":"피","b":"辵","s":17,"g":"4급","w":[["避難","피난"],["逃避","도피"]]},{"h":"閑","m":"한가할","r":"한","b":"門","s":12,"g":"4급","w":[["閑暇","한가"],["農閑","농한"]]},{"h":"恨","m":"한","r":"한","b":"心","s":9,"g":"4급","w":[["怨恨","원한"],["悔恨","회한"]]},{"h":"抗","m":"겨룰","r":"항","b":"手","s":7,"g":"4급","w":[["抵抗","저항"],["抗議","항의"]]},{"h":"核","m":"씨","r":"핵","b":"木","s":10,"g":"4급","w":[["細胞核","세포핵"],["核心","핵심"]]},{"h":"憲","m":"법","r":"헌","b":"心","s":16,"g":"4급","w":[["憲法","헌법"],["憲章","헌장"]]},{"h":"險","m":"험할","r":"험","b":"阜","s":16,"g":"4급","w":[["危險","위험"],["險峻","험준"]]},{"h":"革","m":"가죽","r":"혁","b":"革","s":9,"g":"4급","w":[["革命","혁명"],["皮革","피혁"]]},{"h":"顯","m":"나타날","r":"현","b":"頁","s":23,"g":"4급","w":[["顯著","현저"],["顯微鏡","현미경"]]},{"h":"刑","m":"형벌","r":"형","b":"刀","s":6,"g":"4급","w":[["刑罰","형벌"],["死刑","사형"]]},{"h":"或","m":"혹","r":"혹","b":"戈","s":8,"g":"4급","w":[["或者","혹자"],["或問","혹문"]]},{"h":"婚","m":"혼인할","r":"혼","b":"女","s":11,"g":"4급","w":[["婚姻","혼인"],["結婚","결혼"]]},{"h":"混","m":"섞을","r":"혼","b":"水","s":11,"g":"4급","w":[["混合","혼합"],["混亂","혼란"]]},{"h":"紅","m":"붉을","r":"홍","b":"糸","s":9,"g":"4급","w":[["紅色","홍색"],["紅茶","홍차"]]},{"h":"華","m":"빛날","r":"화","b":"艸","s":11,"g":"4급","w":[["華麗","화려"],["中華","중화"]]},{"h":"歡","m":"기쁠","r":"환","b":"欠","s":22,"g":"4급","w":[["歡迎","환영"],["歡喜","환희"]]},{"h":"環","m":"고리","r":"환","b":"玉","s":17,"g":"4급","w":[["環境","환경"],["循環","순환"]]},{"h":"況","m":"상황","r":"황","b":"水","s":8,"g":"4급","w":[["狀況","상황"],["情況","정황"]]},{"h":"灰","m":"재","r":"회","b":"火","s":6,"g":"4급","w":[["灰色","회색"],["石灰","석회"]]},{"h":"厚","m":"두터울","r":"후","b":"厂","s":9,"g":"4급","w":[["厚意","후의"],["溫厚","온후"]]},{"h":"候","m":"기후","r":"후","b":"人","s":10,"g":"4급","w":[["氣候","기후"],["候補","후보"]]},{"h":"揮","m":"휘두를","r":"휘","b":"手","s":12,"g":"4급","w":[["指揮","지휘"],["發揮","발휘"]]},{"h":"喜","m":"기쁠","r":"희","b":"口","s":12,"g":"4급","w":[["喜劇","희극"],["歡喜","환희"]]}]}};
+const GRADE_ORDER = ['g8','g7b','g7','g6b','g6','g4'];
+const QUIZ_LEN = 10;
+const $ = (id) => document.getElementById(id);
+
+/* ---------- 저장소 ---------- */
+const store = (k,v) => { try{ localStorage.setItem(k,v); }catch(e){} };
+const load  = (k) => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
+const drop  = (k) => { try{ localStorage.removeItem(k); }catch(e){} };
+const ssGet = (k) => { try{ return sessionStorage.getItem(k); }catch(e){ return null; } };
+const ssSet = (k,v) => { try{ sessionStorage.setItem(k,v); }catch(e){} };
+
+const cp = (ch) => 'U+' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4,'0');
+const learnedKey = (it, g) => 'hanja_' + (g || gid) + '_' + cp(it.h);
+const wrongKey   = (it, g) => 'hanjaquiz_wrong_' + (g || gid) + '_' + cp(it.h);
+
+/* ---------- 상태 ---------- */
+let gid = ssGet('hanja_grade');
+if(!DATA[gid]) gid = GRADE_ORDER[0];
+const idxMap = Object.fromEntries(GRADE_ORDER.map(g => [g, 0]));
+let idx = 0;
+let peeked = false;
+let hideOn = load('hanja_hide_' + gid) !== '0';
+let quiz = null;
+let wq = null;
+
+const items = () => DATA[gid].items;
+const item  = () => items()[idx];
+const label = (it) => it.m + ' ' + it.r;
+
+function isLearned(it, g){ return load(learnedKey(it, g)) === '1'; }
+function learnedCount(g){
+  g = g || gid;
+  return DATA[g].items.filter(it => isLearned(it, g)).length;
+}
+function wrongPool(g){
+  g = g || gid;
+  return DATA[g].items.filter(it => load(wrongKey(it, g)) === '1');
+}
+
+/* ---------- 그리기: 탭 ---------- */
+function renderTabs(){
+  document.querySelectorAll('.tab').forEach(b => {
+    const g = b.dataset.grade;
+    if(!DATA[g]) return;
+    b.setAttribute('aria-selected', g === gid ? 'true' : 'false');
+    const meta = b.querySelector('.t-meta');
+    if(meta) meta.textContent = learnedCount(g) + ' / ' + DATA[g].items.length;
+  });
+}
+
+/* ---------- 그리기: 카드 ---------- */
+function renderReading(){
+  const it = item();
+  const el = $('reading');
+  if(hideOn && !peeked){
+    el.className = 'reading masked';
+    el.innerHTML = '<span class="mask">한자를 눌러 훈·음 보기</span>';
+  }else{
+    el.className = 'reading';
+    el.innerHTML = '<span class="hun">' + it.m + '</span><span class="eum">' + it.r + '</span>';
+  }
+  const t = $('hideToggle');
+  t.textContent = hideOn ? '훈·음 보이기' : '훈·음 가리기';
+  t.setAttribute('aria-pressed', hideOn ? 'true' : 'false');
+}
+
+function renderCard(){
+  const it = item();
+  const total = items().length;
+  $('gradePill').textContent = DATA[gid].grade;
+  $('idxLabel').textContent = (idx + 1) + ' / ' + total;
+  $('glyphText').textContent = it.h;
+  $('busu').textContent = it.b;
+  $('strokes').textContent = it.s;
+  $('words').innerHTML = it.w.map(w =>
+    '<span class="word"><b>' + w[0] + '</b><i>(' + w[1] + ')</i></span>').join('');
+  renderReading();
+
+  const n = learnedCount();
+  $('barFill').style.width = (total ? (n / total * 100) : 0).toFixed(1) + '%';
+  $('progressLabel').textContent = n + ' / ' + total;
+  $('barEl').setAttribute('aria-valuemax', String(total));
+  $('barEl').setAttribute('aria-valuenow', String(n));
+
+  const on = isLearned(it);
+  const lb = $('learnedBtn');
+  lb.classList.toggle('on', on);
+  lb.textContent = on ? '외웠어요 ✓' : '외웠어요';
+  lb.setAttribute('aria-pressed', on ? 'true' : 'false');
+
+  $('writeChar').textContent = it.h + ' · ' + it.m + ' ' + it.r;
+  $('prevBtn').disabled = idx === 0;
+  $('nextBtn').disabled = idx === total - 1;
+}
+
+/* ---------- 그리기: 목록 ---------- */
+function renderGrid(){
+  const g = $('charGrid');
+  const frag = document.createDocumentFragment();
+  items().forEach((it, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cell' + (isLearned(it) ? ' learned' : '') + (i === idx ? ' current' : '');
+    b.setAttribute('aria-label', it.h + ' ' + it.m + ' ' + it.r);
+    b.innerHTML = '<span class="c-h">' + it.h + '</span><span class="c-r">' + it.r + '</span>';
+    b.addEventListener('click', () => {
+      setIndex(i);
+      document.querySelector('.study').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    frag.appendChild(b);
+  });
+  g.innerHTML = '';
+  g.appendChild(frag);
+  $('listCount').textContent = items().length + '자 · ' + learnedCount() + '자 외움';
+}
+function markCurrent(){
+  const cells = $('charGrid').children;
+  for(let i = 0; i < cells.length; i++){
+    cells[i].classList.toggle('current', i === idx);
+  }
+}
+
+/* ---------- 이동 ---------- */
+function setIndex(i){
+  const max = items().length - 1;
+  idx = Math.max(0, Math.min(max, i));
+  idxMap[gid] = idx;
+  peeked = false;
+  renderCard();
+  drawPad();
+  markCurrent();
+  if($('listBox').open){
+    const cur = $('charGrid').children[idx];
+    if(cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });
+  }
+}
+function step(d){ setIndex(idx + d); }
+
+/* ---------- 따라 쓰기 캔버스 ---------- */
+const pad = $('pad');
+const ctx = pad ? pad.getContext('2d') : null;
+let drawing = false, lastPt = null, padSize = 0;
+
+function inkColor(){
+  return (getComputedStyle(document.body).getPropertyValue('--ink') || '#1C1917').trim();
+}
+function paperColor(){
+  return (getComputedStyle(document.body).getPropertyValue('--card') || '#FFFDF8').trim();
+}
+function sealColor(){
+  return (getComputedStyle(document.body).getPropertyValue('--seal') || '#B91C1C').trim();
+}
+
+function sizePad(){
+  if(!pad || !ctx) return;
+  const wrap = pad.parentElement;
+  const w = Math.max(220, Math.min(340, wrap.clientWidth));
+  const dpr = window.devicePixelRatio || 1;
+  pad.style.width = w + 'px';
+  pad.style.height = w + 'px';
+  pad.width = Math.round(w * dpr);
+  pad.height = Math.round(w * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  padSize = w;
+  drawPad();
+}
+
+function drawPad(){
+  if(!pad || !ctx || !padSize) return;
+  const w = padSize;
+  ctx.clearRect(0, 0, w, w);
+  ctx.fillStyle = paperColor();
+  ctx.fillRect(0, 0, w, w);
+
+  const inset = w * 0.06;
+  // 십자 격자
+  ctx.strokeStyle = sealColor();
+  ctx.globalAlpha = 0.34;
+  ctx.lineWidth = 1;
+  ctx.setLineDash([5, 5]);
+  ctx.beginPath();
+  ctx.moveTo(w / 2, inset); ctx.lineTo(w / 2, w - inset);
+  ctx.moveTo(inset, w / 2); ctx.lineTo(w - inset, w / 2);
+  ctx.stroke();
+  // 대각선
+  ctx.globalAlpha = 0.16;
+  ctx.setLineDash([2, 6]);
+  ctx.beginPath();
+  ctx.moveTo(inset, inset); ctx.lineTo(w - inset, w - inset);
+  ctx.moveTo(w - inset, inset); ctx.lineTo(inset, w - inset);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  // 테두리
+  ctx.globalAlpha = 0.55;
+  ctx.strokeStyle = inkColor();
+  ctx.lineWidth = 1;
+  ctx.strokeRect(inset, inset, w - 2 * inset, w - 2 * inset);
+  ctx.globalAlpha = 1;
+
+  // 연한 따라쓰기 글씨
+  if(items().length){
+    ctx.save();
+    ctx.globalAlpha = 0.13;
+    ctx.fillStyle = inkColor();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = Math.round(w * 0.64) + 'px Hahmlet, "Noto Serif KR", serif';
+    ctx.fillText(item().h, w / 2, w / 2 + w * 0.015);
+    ctx.restore();
+  }
+}
+
+function pointerPos(e){
+  const r = pad.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+function strokeTo(p){
+  ctx.strokeStyle = inkColor();
+  ctx.lineWidth = Math.max(4, padSize * 0.045);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(lastPt.x, lastPt.y);
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+}
+function dotAt(p){
+  ctx.fillStyle = inkColor();
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, Math.max(2, padSize * 0.022), 0, Math.PI * 2);
+  ctx.fill();
+}
+
+if(pad && ctx){
+  pad.addEventListener('pointerdown', (e) => {
+    if(e.button !== undefined && e.button !== 0) return;
+    drawing = true;
+    lastPt = pointerPos(e);
+    dotAt(lastPt);
+    try{ pad.setPointerCapture(e.pointerId); }catch(err){}
+    e.preventDefault();
+  });
+  pad.addEventListener('pointermove', (e) => {
+    if(!drawing) return;
+    const p = pointerPos(e);
+    strokeTo(p);
+    lastPt = p;
+    e.preventDefault();
+  });
+  const stop = () => { drawing = false; lastPt = null; };
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => pad.addEventListener(ev, stop));
+  $('clearPad').addEventListener('click', drawPad);
+}else{
+  $('padFallback').textContent = ' (이 화면은 쓰기판을 지원하지 않아요)';
+}
+
+/* ---------- 퀴즈: 공통 ---------- */
+function shuffle(a){
+  const r = a.slice();
+  for(let i = r.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = r[i]; r[i] = r[j]; r[j] = t;
+  }
+  return r;
+}
+function makeQuestion(it){
+  const dir = Math.random() < 0.5 ? 'h2m' : 'm2h';
+  const ans = dir === 'h2m' ? label(it) : it.h;
+  const opts = [ans];
+  const seen = new Set([ans]);
+  const cand = shuffle(items().filter(x => x.h !== it.h));
+  for(let i = 0; i < cand.length && opts.length < 4; i++){
+    const t = dir === 'h2m' ? label(cand[i]) : cand[i].h;
+    if(seen.has(t)) continue;
+    seen.add(t);
+    opts.push(t);
+  }
+  return { it: it, dir: dir, ans: ans, options: shuffle(opts) };
+}
+
+function updateQuizStart(){
+  const w = wrongPool().length;
+  const a = $('startRetry');
+  a.disabled = w === 0;
+  a.textContent = '틀린 한자만 다시 풀기 (' + w + ')';
+  const b = $('startRetryWrite');
+  b.disabled = w === 0;
+  b.textContent = '틀린 한자 쓰기 다시 풀기 (' + w + ')';
+  $('quizWho').textContent = DATA[gid].grade + ' · ' + items().length + '자';
+  $('quizRange').textContent = DATA[gid].grade + ' ' + items().length + '자';
+}
+
+function resetQuiz(){
+  quiz = null;
+  wq = null;
+  $('quizBody').hidden = true;
+  $('writeBody').hidden = true;
+  $('quizResult').hidden = true;
+  $('quizStart').hidden = false;
+  updateQuizStart();
+}
+
+function startQuiz(mode){
+  const base = mode === 'retry' ? wrongPool() : items();
+  if(!base.length){ resetQuiz(); return; }
+  const picked = shuffle(base).slice(0, Math.min(QUIZ_LEN, base.length));
+  wq = null;
+  quiz = { mode: mode, i: 0, score: 0, answered: false, total: picked.length,
+           questions: picked.map(makeQuestion) };
+  $('quizStart').hidden = true;
+  $('quizResult').hidden = true;
+  $('writeBody').hidden = true;
+  $('quizBody').hidden = false;
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = quiz.questions[quiz.i];
+  quiz.answered = false;
+  $('qProgress').textContent = (quiz.i + 1) + ' / ' + quiz.total;
+  $('qScore').textContent = '맞힌 ' + quiz.score + '문제';
+  $('qPrompt').innerHTML = q.dir === 'h2m'
+    ? '<span class="q-hanja">' + q.it.h + '</span>'
+    : '<span class="q-word">' + q.it.m + ' ' + q.it.r + '</span>';
+  $('qDir').textContent = q.dir === 'h2m'
+    ? '이 한자의 훈·음을 고르세요' : '이 훈·음에 맞는 한자를 고르세요';
+
+  const box = $('qOptions');
+  box.innerHTML = '';
+  q.options.forEach(t => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt' + (q.dir === 'm2h' ? ' opt-hanja' : '');
+    b.textContent = t;
+    b.addEventListener('click', () => answerQuestion(b, t));
+    box.appendChild(b);
+  });
+  const fb = $('qFeedback');
+  fb.textContent = '';
+  fb.className = 'q-feedback';
+  $('qNext').hidden = true;
+  $('qNext').textContent = quiz.i === quiz.total - 1 ? '결과 보기' : '다음 문제';
+}
+
+function answerQuestion(btn, text){
+  if(!quiz || quiz.answered) return;
+  quiz.answered = true;
+  const q = quiz.questions[quiz.i];
+  const ok = text === q.ans;
+  Array.prototype.forEach.call($('qOptions').children, n => {
+    if(n.textContent === q.ans) n.classList.add('right');
+  });
+  if(ok){
+    quiz.score++;
+    drop(wrongKey(q.it));
+  }else{
+    btn.classList.add('wrong');
+    store(wrongKey(q.it), '1');
+  }
+  const fb = $('qFeedback');
+  fb.textContent = ok ? '정답이에요!' : '아쉬워요 · 정답은 ‘' + q.ans + '’';
+  fb.className = 'q-feedback ' + (ok ? 'good' : 'bad');
+  $('qScore').textContent = '맞힌 ' + quiz.score + '문제';
+  $('qNext').hidden = false;
+  updateQuizStart();
+}
+
+function showResult(kind){
+  const st = kind === 'write' ? wq : quiz;
+  if(!st) return;
+  $('quizBody').hidden = true;
+  $('writeBody').hidden = true;
+  const r = $('quizResult');
+  r.hidden = false;
+  const wrongCount = wrongPool().length;
+  const msg = st.score === st.total ? '완벽해요!' :
+              (st.score >= st.total - 2 ? '아주 잘했어요. 틀린 한자만 한 번 더!' : '틀린 한자를 다시 풀어 볼까요?');
+  const title = kind === 'write' ? '한자 쓰기 퀴즈' : '객관식 퀴즈';
+  r.innerHTML =
+    '<div class="result">' +
+      '<p class="score">' + st.score + '<small> / ' + st.total + '</small></p>' +
+      '<p class="quiz-lead">' + title + ' · ' + msg + '</p>' +
+      '<div class="quiz-actions">' +
+        '<button class="seal-btn" id="retryAll" type="button">' + title + ' 다시 풀기</button>' +
+        '<button class="ghost" id="retryWrong" type="button"' + (wrongCount ? '' : ' disabled') + '>' +
+          (kind === 'write' ? '틀린 한자 쓰기 다시 풀기' : '틀린 한자만 다시 풀기') + ' (' + wrongCount + ')</button>' +
+        '<button class="ghost" id="quizHome" type="button">퀴즈 처음으로</button>' +
+      '</div>' +
+    '</div>';
+  $('retryAll').addEventListener('click', () => kind === 'write' ? startWriteQuiz('normal') : startQuiz('normal'));
+  $('retryWrong').addEventListener('click', () => kind === 'write' ? startWriteQuiz('retry') : startQuiz('retry'));
+  $('quizHome').addEventListener('click', resetQuiz);
+}
+
+/* ---------- 퀴즈: 한자 쓰기 ---------- */
+const wpad = $('wPad');
+const wctx = wpad ? wpad.getContext('2d') : null;
+let wdrawing = false, wlast = null, wsize = 0;
+
+function sizeWritePad(){
+  if(!wpad || !wctx) return;
+  const stage = wpad.parentElement;
+  const w = Math.max(200, Math.round(stage.clientWidth || 300));
+  const dpr = window.devicePixelRatio || 1;
+  wpad.width = Math.round(w * dpr);
+  wpad.height = Math.round(w * dpr);
+  wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  wsize = w;
+  drawWritePad();
+}
+
+function drawWritePad(){
+  if(!wpad || !wctx || !wsize) return;
+  const w = wsize;
+  wctx.clearRect(0, 0, w, w);
+  wctx.fillStyle = paperColor();
+  wctx.fillRect(0, 0, w, w);
+
+  const inset = w * 0.055;
+  wctx.strokeStyle = sealColor();
+  wctx.globalAlpha = 0.34;
+  wctx.lineWidth = 1;
+  wctx.setLineDash([5, 5]);
+  wctx.beginPath();
+  wctx.moveTo(w / 2, inset); wctx.lineTo(w / 2, w - inset);
+  wctx.moveTo(inset, w / 2); wctx.lineTo(w - inset, w / 2);
+  wctx.stroke();
+  wctx.globalAlpha = 0.16;
+  wctx.setLineDash([2, 6]);
+  wctx.beginPath();
+  wctx.moveTo(inset, inset); wctx.lineTo(w - inset, w - inset);
+  wctx.moveTo(w - inset, inset); wctx.lineTo(inset, w - inset);
+  wctx.stroke();
+  wctx.setLineDash([]);
+  wctx.globalAlpha = 0.55;
+  wctx.strokeStyle = inkColor();
+  wctx.lineWidth = 1;
+  wctx.strokeRect(inset, inset, w - 2 * inset, w - 2 * inset);
+  wctx.globalAlpha = 1;
+}
+
+function wPos(e){
+  const r = wpad.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+function wStroke(p){
+  wctx.strokeStyle = inkColor();
+  wctx.lineWidth = Math.max(3.5, wsize * 0.042);
+  wctx.lineCap = 'round';
+  wctx.lineJoin = 'round';
+  wctx.beginPath();
+  wctx.moveTo(wlast.x, wlast.y);
+  wctx.lineTo(p.x, p.y);
+  wctx.stroke();
+}
+function wDot(p){
+  wctx.fillStyle = inkColor();
+  wctx.beginPath();
+  wctx.arc(p.x, p.y, Math.max(1.8, wsize * 0.021), 0, Math.PI * 2);
+  wctx.fill();
+}
+
+if(wpad && wctx){
+  wpad.addEventListener('pointerdown', (e) => {
+    if(e.button !== undefined && e.button !== 0) return;
+    wdrawing = true;
+    wlast = wPos(e);
+    wDot(wlast);
+    try{ wpad.setPointerCapture(e.pointerId); }catch(err){}
+    e.preventDefault();
+  });
+  wpad.addEventListener('pointermove', (e) => {
+    if(!wdrawing) return;
+    const p = wPos(e);
+    wStroke(p);
+    wlast = p;
+    e.preventDefault();
+  });
+  const wstop = () => { wdrawing = false; wlast = null; };
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => wpad.addEventListener(ev, wstop));
+}
+
+function makeClue(it){
+  const own = it.w.filter(w => w[0].indexOf(it.h) >= 0);
+  const src = own.length ? own : it.w;
+  return src.slice(0, 2).map(w => {
+    const chars = Array.from(w[0]).map(ch => ch === it.h ? '<span class="blank">□</span>' : ch).join('');
+    return '<span class="clue"><b>' + chars + '</b><i>(' + w[1] + ')</i></span>';
+  }).join('');
+}
+
+function showWriteAnswer(){
+  const it = wq && wq.questions[wq.i];
+  if(!it) return;
+  $('wAnswer').classList.add('show');
+  $('wAnswerTag').classList.add('show');
+  $('wReveal').textContent = '정답 가리기';
+}
+function hideWriteAnswer(){
+  $('wAnswer').classList.remove('show');
+  $('wAnswerTag').classList.remove('show');
+  $('wReveal').textContent = '정답 보기';
+}
+
+function startWriteQuiz(mode){
+  const base = mode === 'retry' ? wrongPool() : items();
+  if(!base.length){ resetQuiz(); return; }
+  const picked = shuffle(base).slice(0, Math.min(QUIZ_LEN, base.length));
+  quiz = null;
+  wq = { mode: mode, i: 0, score: 0, graded: false, total: picked.length, questions: picked.slice() };
+  $('quizStart').hidden = true;
+  $('quizResult').hidden = true;
+  $('quizBody').hidden = true;
+  $('writeBody').hidden = false;
+  renderWriteQuestion();
+  sizeWritePad();
+}
+
+function renderWriteQuestion(){
+  if(!wq || !wq.questions.length) return;
+  const it = wq.questions[wq.i];
+  wq.graded = false;
+  $('wProgress').textContent = (wq.i + 1) + ' / ' + wq.total;
+  $('wScore').textContent = '맞힌 ' + wq.score + '문제';
+  $('wHun').textContent = it.m;
+  $('wEum').textContent = it.r;
+  $('wClue').innerHTML = makeClue(it);
+  $('wHintBox').hidden = true;
+  $('wHintBox').textContent = '부수 ' + it.b + ' · 총 ' + it.s + '획';
+  $('wHint').textContent = '부수·획수 힌트 보기';
+  $('wHint').setAttribute('aria-expanded', 'false');
+  $('wAnswer').textContent = it.h;
+  hideWriteAnswer();
+  const fb = $('wFeedback');
+  fb.textContent = '';
+  fb.className = 'q-feedback';
+  $('wNext').hidden = true;
+  $('wNext').textContent = wq.i === wq.total - 1 ? '결과 보기' : '다음 문제';
+  $('wOk').classList.remove('picked');
+  $('wNo').classList.remove('picked');
+  $('wOk').disabled = false;
+  $('wNo').disabled = false;
+  drawWritePad();
+}
+
+function gradeWrite(ok){
+  if(!wq || wq.graded) return;
+  const it = wq.questions[wq.i];
+  wq.graded = true;
+  if(ok){ wq.score++; drop(wrongKey(it)); }
+  else { store(wrongKey(it), '1'); showWriteAnswer(); }
+  const fb = $('wFeedback');
+  fb.textContent = ok
+    ? '정답이에요! ‘' + it.h + '’ (' + it.m + ' ' + it.r + ')'
+    : '아쉬워요 · 정답은 ‘' + it.h + '’ (' + it.m + ' ' + it.r + ') — 오답에 담아 뒀어요';
+  fb.className = 'q-feedback ' + (ok ? 'good' : 'bad');
+  $('wScore').textContent = '맞힌 ' + wq.score + '문제';
+  $('wOk').disabled = true;
+  $('wNo').disabled = true;
+  $('wOk').classList.toggle('picked', ok);
+  $('wNo').classList.toggle('picked', !ok);
+  $('wNext').hidden = false;
+  updateQuizStart();
+}
+
+$('startQuiz').addEventListener('click', () => startQuiz('normal'));
+$('startRetry').addEventListener('click', () => startQuiz('retry'));
+$('startWrite').addEventListener('click', () => startWriteQuiz('normal'));
+$('startRetryWrite').addEventListener('click', () => startWriteQuiz('retry'));
+$('qNext').addEventListener('click', () => {
+  if(!quiz) return;
+  if(quiz.i + 1 >= quiz.total){ showResult('normal'); }
+  else { quiz.i++; renderQuestion(); }
+});
+$('wNext').addEventListener('click', () => {
+  if(!wq) return;
+  if(wq.i + 1 >= wq.total){ showResult('write'); }
+  else { wq.i++; renderWriteQuestion(); }
+});
+$('wClear').addEventListener('click', () => { drawWritePad(); });
+$('wRewind').addEventListener('click', () => { hideWriteAnswer(); drawWritePad(); });
+$('wReveal').addEventListener('click', () => {
+  if($('wAnswer').classList.contains('show')) hideWriteAnswer(); else showWriteAnswer();
+});
+$('wHint').addEventListener('click', () => {
+  const box = $('wHintBox');
+  const on = box.hidden;
+  box.hidden = !on;
+  $('wHint').textContent = on ? '부수·획수 힌트 접기' : '부수·획수 힌트 보기';
+  $('wHint').setAttribute('aria-expanded', on ? 'true' : 'false');
+});
+$('wOk').addEventListener('click', () => gradeWrite(true));
+$('wNo').addEventListener('click', () => gradeWrite(false));
+
+/* ---------- 조작 ---------- */
+$('prevBtn').addEventListener('click', () => step(-1));
+$('nextBtn').addEventListener('click', () => step(1));
+
+$('learnedBtn').addEventListener('click', () => {
+  const it = item();
+  if(isLearned(it)){
+    drop(learnedKey(it));
+    renderCard();
+    renderGrid();
+    renderTabs();
+    return;
+  }
+  store(learnedKey(it), '1');
+  const st = $('stamp');
+  st.classList.remove('show');
+  void st.offsetWidth;
+  st.classList.add('show');
+  renderCard();
+  renderGrid();
+  renderTabs();
+  const go = idx < items().length - 1;
+  window.setTimeout(() => {
+    st.classList.remove('show');
+    if(go) setIndex(idx + 1);
+  }, 620);
+});
+
+$('hideToggle').addEventListener('click', () => {
+  hideOn = !hideOn;
+  peeked = false;
+  store('hanja_hide_' + gid, hideOn ? '1' : '0');
+  renderReading();
+});
+
+const revealPeek = () => { if(hideOn && !peeked){ peeked = true; renderReading(); } };
+const stage = $('glyphStage');
+stage.addEventListener('click', revealPeek);
+$('reading').addEventListener('click', revealPeek);
+stage.addEventListener('keydown', (e) => {
+  if(e.key === 'Enter' || e.key === ' '){
+    e.preventDefault();
+    if(hideOn && !peeked){ peeked = true; renderReading(); }
+  }
+});
+
+document.querySelectorAll('.tab').forEach(b => {
+  b.addEventListener('click', () => {
+    const g = b.dataset.grade;
+    if(!DATA[g] || g === gid) return;
+    idxMap[gid] = idx;
+    gid = g;
+    ssSet('hanja_grade', gid);
+    idx = idxMap[gid] || 0;
+    peeked = false;
+    hideOn = load('hanja_hide_' + gid) !== '0';
+    document.documentElement.style.setProperty('--accent', DATA[gid].color);
+    resetQuiz();
+    renderTabs();
+    renderCard();
+    renderGrid();
+    drawPad();
+  });
+});
+
+document.addEventListener('keydown', (e) => {
+  if(e.target && e.target.closest && e.target.closest('input, textarea, select')) return;
+  if(e.key === 'ArrowRight'){ e.preventDefault(); step(1); }
+  else if(e.key === 'ArrowLeft'){ e.preventDefault(); step(-1); }
+});
+
+/* ---------- 시작 ---------- */
+document.documentElement.style.setProperty('--accent', DATA[gid].color);
+renderTabs();
+renderCard();
+renderGrid();
+updateQuizStart();
+sizePad();
+
+window.addEventListener('resize', () => { sizePad(); if(wq) sizeWritePad(); });
+if(window.matchMedia){
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  const onScheme = () => { drawPad(); if(wq) drawWritePad(); };
+  if(mq.addEventListener) mq.addEventListener('change', onScheme);
+  else if(mq.addListener) mq.addListener(onScheme);
+}
+if(document.fonts && document.fonts.ready){
+  document.fonts.ready.then(() => { drawPad(); if(wq) drawWritePad(); });
+}
+</script>
+</body>
+</html>
