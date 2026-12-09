@@ -443,12 +443,18 @@
                repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 29px);
   }
   .screen-meta{margin:0 0 8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,241,230,.5)}
-  .screen-ja{margin:0;font-size:26px;font-weight:700;line-height:1.4;letter-spacing:.005em;color:#fff;word-break:keep-all}
+  .screen-ja{margin:0;font-size:26px;font-weight:700;line-height:1.4;letter-spacing:.005em;color:#fff;word-break:normal;overflow-wrap:anywhere}
+  .screen-ja.long{font-size:21px}
+  .screen-ja.xlong{font-size:18px;line-height:1.45}
   .screen-ja .screen-kana{display:block;margin-top:5px;font-size:13px;font-weight:400;letter-spacing:.02em;color:rgba(246,241,230,.55)}
   .screen-read{margin:7px 0 0;font-size:13px;line-height:1.4;color:rgba(246,241,230,.72)}
   .screen-ko{margin:11px 0 0;padding-top:10px;border-top:1px dashed rgba(246,241,230,.22);font-size:17px;font-weight:600;line-height:1.45;color:var(--band-fg)}
   .screen-bar{position:relative;height:3px;margin-top:14px;border-radius:2px;background:rgba(246,241,230,.14);overflow:hidden}
   .screen-bar i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#E4756A,var(--accent));transition:width .3s ease}
+  .screen-foot{display:flex;align-items:center;gap:8px;margin-top:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:rgba(246,241,230,.48)}
+  .screen-foot .stage{flex:0 0 auto;padding:2px 7px;border-radius:999px;border:1px solid rgba(246,241,230,.24);letter-spacing:.06em;transition:color .2s,border-color .2s}
+  .screen-foot .stage.ko{border-color:rgba(209,67,52,.6);color:#F2C7C0}
+  .screen-foot .tm{margin-left:auto;font-size:10px;letter-spacing:.03em}
 
   .deck-ctrl{position:relative;display:flex;align-items:center;justify-content:center;gap:20px;margin-top:13px}
   .tbtn{
@@ -593,6 +599,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<audio id="plAudio" src="all_phrases.mp3" preload="auto" playsinline aria-hidden="true"></audio>
+
+
 <script>
 (function(){
   'use strict';
@@ -729,6 +738,100 @@
   var catOf = new Map();
   ITEMS.forEach(function(it, i){ byId.set(it.id, it); orderNo.set(it.id, i + 1); });
   CATS.forEach(function(c){ catOf.set(c.id, c); });
+
+  /* 전체 듣기 MP3 구간 [일본어 시작, 일본어 끝, 한국어 시작, 한국어 끝] (초) */
+  var TL = [
+    [0.0,1.18,1.68,2.948],
+    [3.849,4.709,5.209,6.163],
+    [7.064,8.224,8.724,9.925],
+    [10.827,12.005,12.505,13.732],
+    [14.634,15.475,15.975,16.815],
+    [17.716,19.061,19.561,20.655],
+    [21.556,22.818,23.318,24.647],
+    [25.548,27.514,28.014,29.577],
+    [30.478,31.734,32.234,33.815],
+    [34.717,36.302,36.802,38.269],
+    [39.17,40.253,40.753,42.128],
+    [43.03,43.809,44.309,44.914],
+    [45.816,46.379,46.879,47.526],
+    [48.428,48.989,49.489,50.091],
+    [50.992,51.595,52.095,52.801],
+    [53.703,54.264,54.764,55.374],
+    [56.275,56.864,57.364,57.963],
+    [58.865,59.477,59.977,60.568],
+    [61.469,62.023,62.523,63.062],
+    [63.964,64.651,65.151,65.747],
+    [66.648,67.206,67.706,68.315],
+    [69.217,71.277,71.777,73.581],
+    [74.482,75.739,76.239,77.904],
+    [78.805,80.465,80.965,82.358],
+    [83.26,84.256,84.756,85.657],
+    [86.559,88.33,88.83,90.132],
+    [91.033,92.475,92.975,94.531],
+    [95.433,96.553,97.053,97.957],
+    [98.858,100.369,100.869,102.263],
+    [103.164,105.19,105.69,107.16],
+    [108.061,110.187,110.687,112.628],
+    [113.53,115.983,116.483,118.63],
+    [119.532,122.076,122.576,124.896],
+    [125.798,127.503,128.003,129.804],
+    [130.705,131.888,132.388,133.179],
+    [134.08,135.655,136.155,137.681],
+    [138.583,140.04,140.54,141.895],
+    [142.796,144.947,145.447,147.176],
+    [148.077,150.143,150.643,152.195],
+    [153.096,154.863,155.363,156.856],
+    [157.757,158.666,159.166,160.433],
+    [161.334,163.149,163.649,164.854],
+    [165.755,166.977,167.477,168.41],
+    [169.311,170.094,170.594,173.923],
+    [174.824,176.022,176.522,178.151],
+    [179.052,179.814,180.314,181.654],
+    [182.555,183.301,183.801,185.333],
+    [186.235,187.262,187.762,188.984],
+    [189.886,190.71,191.21,192.28],
+    [193.181,194.21,194.71,195.548],
+    [196.45,197.593,198.093,199.413],
+    [200.315,201.663,202.163,203.246],
+    [204.147,205.303,205.803,206.663],
+    [207.565,208.789,209.289,210.195],
+    [211.096,212.201,212.701,213.674],
+    [214.576,216.091,216.591,217.567],
+    [218.469,219.761,220.261,221.26],
+    [222.162,223.428,223.928,225.127],
+    [226.029,227.853,228.353,230.064],
+    [230.965,232.099,232.599,233.5],
+    [234.401,235.869,236.369,237.624],
+    [238.526,239.877,240.377,241.495],
+    [242.396,243.428,243.928,244.798],
+    [245.699,247.321,247.821,248.843],
+    [249.744,250.577,251.077,251.979],
+    [252.881,254.681,255.181,256.537],
+    [257.438,258.182,258.682,259.72],
+    [260.621,261.865,262.365,263.511],
+    [264.413,266.97,267.47,269.022],
+    [269.924,271.033,271.533,272.337],
+    [273.238,275.337,275.837,277.296],
+    [278.197,279.731,280.231,281.484],
+    [282.385,283.354,283.854,284.963],
+    [285.864,287.018,287.518,288.733],
+    [289.634,292.066,292.566,293.975],
+    [294.877,296.217,296.717,297.938],
+    [298.839,300.246,300.746,301.744],
+    [302.645,303.587,304.087,304.887],
+    [305.789,307.021,307.521,308.746],
+    [309.647,310.569,311.069,311.913],
+    [312.815,313.659,314.159,314.997],
+    [315.899,316.788,317.288,318.273],
+    [319.175,320.65,321.15,322.673],
+    [323.575,325.373,325.873,327.594],
+    [328.495,330.325,330.825,331.986],
+    [332.887,334.794,335.294,336.672],
+    [337.573,339.381,339.881,341.606],
+    [342.507,343.907,344.407,345.843],
+    [346.744,348.891,349.391,351.248]
+  ];
+  var TL_TOTAL = 352.151;
 
   /* =========================================================
      저장소 (아이템별 키)
@@ -1195,15 +1298,23 @@
   }
 
   /* =========================================================
-     이어듣기 · 차 안에서 (일본어 → 한국어 연속 재생)
+     이어듣기 · 차 안에서 (실제 MP3 · 일본어 → 한국어)
      ========================================================= */
+  var AU = document.getElementById('plAudio');
+  var AU_FAILED = false;
+  var pendingSeek = null;
+
   var PLAY = {
     ids: [], i: 0,
     playing: false, started: false,
     scope: 'all',        // all | cat
     mode: 'both',        // both | ja | both2
     rate: 1,
-    gen: 0, timers: [], wake: null
+    stage: 'ja',         // both2 전용: ja | ja2 | ko
+    limit: 0,            // 지금 구간의 끝(초)
+    primed: false,       // 현재 표현 위치로 오디오를 맞춰 두었는지
+    card: null,          // 카드에서 일본어만 짧게 듣는 구간
+    gen: 0, timers: []
   };
 
   var GAP_JA_KO = 500;    // 일본어 ↔ 한국어 사이
@@ -1219,10 +1330,15 @@
     var g = PLAY.gen;
     PLAY.timers.push(setTimeout(function(){ if(g === PLAY.gen) fn(); }, ms));
   }
-  function stopAudio(){
+  function stopTTS(){
     PLAY.gen++;
     clearTimers();
     try{ window.speechSynthesis.cancel(); }catch(e){}
+  }
+  function stopAudio(){
+    stopTTS();
+    PLAY.primed = false;
+    if(audioOK()){ try{ AU.pause(); }catch(e){} }
   }
 
   function playPool(){
@@ -1248,79 +1364,117 @@
     return String(s || '').replace(/[·/]/g, ', ').replace(/\s+/g, ' ').trim();
   }
 
-  function utterOnce(text, lang, rate, next){
-    var g = PLAY.gen, fired = false;
-    function fire(){ if(fired) return; fired = true; if(g === PLAY.gen) next(); }
-    if(!ttsOK){ later(next, 1400); return; }
-    var u;
-    try{ u = new SpeechSynthesisUtterance(text); }catch(e){ fire(); return; }
-    u.lang = lang;
-    u.rate = rate;
-    u.pitch = 1;
-    if(lang === 'ja-JP' && jaVoice) u.voice = jaVoice;
-    if(lang === 'ko-KR' && koVoice) u.voice = koVoice;
-    u.onend = fire;
-    u.onerror = fire;
-    try{ window.speechSynthesis.speak(u); }
-    catch(e){ fire(); return; }
-    // onend가 안 올라오는 경우(엔진 정지·무음성 등)를 위한 안전 타이머
-    var chars = String(text).replace(/\s+/g, '').length;
-    var est = 1800 + chars * (lang === 'ja-JP' ? 330 : 300) / (rate || 1);
-    PLAY.timers.push(setTimeout(function(){
-      if(fired || g !== PLAY.gen) return;
-      fired = true;
-      try{ window.speechSynthesis.cancel(); }catch(e){}
-      next();
-    }, est));
+  function tlOf(id){
+    var n = orderNo.get(id);
+    return n ? TL[n - 1] : null;
   }
 
-  function speakCurrent(){
-    if(!PLAY.ids.length) return;
-    var it = byId.get(PLAY.ids[PLAY.i]);
-    if(!it) return;
-    var steps = stepsFor();
-    var k = 0;
-    function step(){
-      if(!PLAY.playing) return;
-      if(k >= steps.length) { later(function(){ move(1, true); }, GAP_ITEM); return; }
-      var s = steps[k++];
-      if(s === 'ja'){
-        utterOnce(it.say || it.ja, 'ja-JP', PLAY.rate, function(){ later(step, GAP_JA_KO); });
-      } else {
-        utterOnce(koSpeech(it.ko), 'ko-KR', PLAY.rate, function(){ later(step, GAP_KO_JA); });
-      }
+  function fmtTime(s){
+    s = Math.max(0, Math.floor(s || 0));
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  /* ---------- 실제 MP3 엔진 ---------- */
+  function audioOK(){ return !!AU && !AU_FAILED; }
+
+  function audioSeek(t){
+    if(!audioOK()) return false;
+    if(AU.readyState >= 1){
+      try{ AU.currentTime = t; }catch(e){}
+    } else {
+      pendingSeek = t;
     }
-    step();
+    return true;
   }
 
-  function requestWake(){
-    if(!('wakeLock' in navigator)) return;
-    if(document.visibilityState !== 'visible') return;
+  function audioPlay(){
+    if(!audioOK()) return;
     try{
-      navigator.wakeLock.request('screen').then(function(lock){
-        PLAY.wake = lock;
-        try{ lock.addEventListener('release', function(){ if(PLAY.wake === lock) PLAY.wake = null; }); }catch(e){}
-      }).catch(function(){});
+      var p = AU.play();
+      if(p && typeof p.catch === 'function'){
+        p.catch(function(){
+          if(PLAY.playing){
+            PLAY.playing = false;
+            syncPlayUI();
+            toast('재생 버튼을 한 번 더 눌러 주세요');
+          }
+        });
+      }
     }catch(e){}
   }
-  function releaseWake(){
-    try{ if(PLAY.wake){ PLAY.wake.release(); PLAY.wake = null; } }catch(e){}
+
+  // 현재 표현을 오디오에서 시작 위치로 맞춘다
+  function cueItem(idx, play){
+    var id = PLAY.ids[idx];
+    var tl = id ? tlOf(id) : null;
+    PLAY.stage = 'ja';
+    PLAY.primed = false;
+    if(!tl) return;
+    PLAY.limit = PLAY.mode === 'both' ? tl[3] : tl[1];
+    if(audioOK()){
+      AU.playbackRate = PLAY.rate;
+      audioSeek(tl[0]);
+      PLAY.primed = true;
+      if(play) audioPlay();
+    } else if(play){
+      speakCurrentTTS();
+    }
+  }
+
+  // 구간 끝에 닿았을 때: 반복·다음 표현 처리
+  function advanceFromLimit(){
+    var id = PLAY.ids[PLAY.i];
+    var tl = id ? tlOf(id) : null;
+    if(PLAY.mode === 'both2' && tl && PLAY.stage !== 'ko'){
+      var nextStage = PLAY.stage === 'ja' ? 'ja2' : 'ko';
+      try{ AU.pause(); }catch(e){}
+      PLAY.stage = nextStage;
+      PLAY.limit = nextStage === 'ja2' ? tl[1] : tl[3];
+      audioSeek(nextStage === 'ja2' ? tl[0] : tl[2]);
+      var pause = nextStage === 'ja2' ? 300 : 450;
+      later(function(){ if(PLAY.playing) audioPlay(); }, pause);
+      syncPlayUI();
+      return;
+    }
+    // 다음 표현으로: 표현 사이 쉼(파일의 간격)만큼 끊고 넘어간다
+    var wait = PLAY.mode === 'ja' ? 420 : 880;
+    try{ AU.pause(); }catch(e){}
+    PLAY.primed = false;
+    PLAY.card = null;
+    var len = PLAY.ids.length;
+    var from = PLAY.i;
+    PLAY.i = (PLAY.i + 1) % len;
+    if(PLAY.i === 0 && from === len - 1) toast('처음부터 다시 재생합니다');
+    syncPlayUI();
+    later(function(){
+      if(!PLAY.playing) return;
+      cueItem(PLAY.i, true);
+    }, wait);
   }
 
   function playStart(){
     if(!PLAY.ids.length) rebuildQueue();
     if(!PLAY.ids.length){ toast('재생할 표현이 없어요'); return; }
+    if(PLAY.i >= PLAY.ids.length) PLAY.i = 0;
+    PLAY.card = null;
     PLAY.playing = true;
     PLAY.started = true;
-    requestWake();
-    stopAudio();
+    if(audioOK()){
+      AU.playbackRate = PLAY.rate;
+      var tl = tlOf(PLAY.ids[PLAY.i]);
+      if(!PLAY.primed || !tl || AU.currentTime >= PLAY.limit - 0.06){
+        cueItem(PLAY.i, false);
+      }
+      audioPlay();
+    } else {
+      speakCurrentTTS();
+    }
     syncPlayUI();
-    speakCurrent();
   }
   function playPause(){
     PLAY.playing = false;
-    stopAudio();
-    releaseWake();
+    if(audioOK()){ try{ AU.pause(); }catch(e){} }
+    stopTTS();
     syncPlayUI();
   }
   function playToggle(){
@@ -1333,22 +1487,49 @@
     var from = PLAY.i;
     PLAY.i = (PLAY.i + delta + len) % len;
     if(auto && PLAY.i === 0 && from === len - 1) toast('처음부터 다시 재생합니다');
-    stopAudio();
+    PLAY.card = null;
+    cueItem(PLAY.i, PLAY.playing);
     syncPlayUI();
-    if(PLAY.playing) speakCurrent();
   }
   function jumpTo(idx){
     if(!(idx >= 0 && idx < PLAY.ids.length)) return;
     PLAY.i = idx;
-    stopAudio();
+    PLAY.card = null;
+    cueItem(idx, PLAY.playing);
     syncPlayUI();
-    if(PLAY.playing) speakCurrent();
+  }
+
+  // 잠금화면·차량 화면에서 온 탐색 요청: 시간 → 표현 찾기
+  function seekGlobal(t){
+    var len = PLAY.ids.length;
+    if(!len || !isFinite(t)) return;
+    t = Math.max(0, Math.min(TL_TOTAL - 0.05, t));
+    var at = -1;
+    for(var k = 0; k < len; k++){
+      var tl = tlOf(PLAY.ids[k]);
+      if(tl && t >= tl[0] - 0.02 && t <= tl[3] + 0.02){ at = k; break; }
+    }
+    if(at < 0){
+      // 구간 사이(무음)에 있으면 가장 가까운 다음 표현으로
+      for(var j = 0; j < len; j++){
+        var t2 = tlOf(PLAY.ids[j]);
+        if(t2 && t2[3] > t){ at = j; break; }
+      }
+    }
+    if(at < 0) at = len - 1;
+    if(at !== PLAY.i){
+      PLAY.i = at;
+      cueItem(at, false);
+    }
+    audioSeek(t);
+    if(PLAY.playing) audioPlay();
+    syncPlayUI();
   }
 
   function applyOpts(){
-    stopAudio();
+    PLAY.card = null;
+    if(PLAY.ids.length) cueItem(PLAY.i, PLAY.playing);
     syncPlayUI();
-    if(PLAY.playing) speakCurrent();
   }
   function setPlayScope(v){
     if(PLAY.scope === v) return;
@@ -1367,6 +1548,192 @@
     if(!r || PLAY.rate === r) return;
     PLAY.rate = r;
     applyOpts();
+  }
+
+  /* ---------- 카드에서 일본어만 짧게 듣기 ---------- */
+  function playCard(it, rate){
+    if(!it) return;
+    var tl = tlOf(it.id);
+    if(PLAY.playing) playPause();
+    stopTTS();
+    PLAY.primed = false;
+    if(!audioOK() || !tl){ speak(it, rate); return; }
+    try{ window.speechSynthesis.cancel(); }catch(e){}
+    PLAY.card = { end: tl[1], rate: rate };
+    AU.playbackRate = rate;
+    audioSeek(tl[0]);
+    audioPlay();
+    syncPlayUI();
+  }
+
+  /* ---------- 움직이는 지점 감시 ---------- */
+  function tick(){
+    if(!audioOK() || AU.paused) return;
+    var t = AU.currentTime || 0;
+    if(PLAY.card){
+      if(t >= PLAY.card.end - 0.04){
+        try{ AU.pause(); }catch(e){}
+        PLAY.card = null;
+        try{ AU.playbackRate = PLAY.rate; }catch(e){}
+        syncPlayUI();
+      }
+      return;
+    }
+    if(!PLAY.playing) return;
+    if(t >= PLAY.limit - 0.03){
+      advanceFromLimit();
+      return;
+    }
+    paintProgress(t);
+    if(t - (PLAY.psAt || 0) > 0.9 || t < (PLAY.psAt || 0)){
+      PLAY.psAt = t;
+      updatePositionState();
+    }
+  }
+  setInterval(tick, 90);
+
+  function paintProgress(t){
+    var tl = PLAY.ids.length ? tlOf(PLAY.ids[PLAY.i]) : null;
+    var fill = document.getElementById('plFill');
+    var timeEl = document.getElementById('plTime');
+    var stageEl = document.getElementById('plStage');
+    if(fill && tl){
+      var span = Math.max(0.001, tl[3] - tl[0]);
+      var p = (t - tl[0]) / span;
+      fill.style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + '%';
+    }
+    if(timeEl) timeEl.textContent = fmtTime(t) + ' / ' + fmtTime(TL_TOTAL);
+    if(stageEl && tl){
+      var koNow = PLAY.mode === 'both2' ? PLAY.stage === 'ko' : t >= tl[2] - 0.02;
+      stageEl.textContent = koNow ? '한국어' : '日本語';
+      stageEl.classList.toggle('ko', koNow);
+    }
+  }
+
+  /* ---------- 잠금화면 · 차량 블루투스 (Media Session) ---------- */
+  function mediaSession(){
+    try{
+      return (typeof navigator !== 'undefined' && navigator.mediaSession) ? navigator.mediaSession : null;
+    }catch(e){ return null; }
+  }
+
+  function updateMetadata(){
+    var m = mediaSession();
+    if(!m) return;
+    var it = PLAY.ids.length ? byId.get(PLAY.ids[PLAY.i]) : null;
+    try{
+      if(it && typeof MediaMetadata !== 'undefined'){
+        m.metadata = new MediaMetadata({
+          title: it.ja,
+          artist: it.ko,
+          album: '일본어 여행 암기장',
+          artwork: [{ src: 'cover.png', sizes: '512x512', type: 'image/png' }]
+        });
+      }
+      m.playbackState = PLAY.playing ? 'playing' : 'paused';
+    }catch(e){}
+  }
+
+  function updatePositionState(){
+    var m = mediaSession();
+    if(!m || typeof m.setPositionState !== 'function') return;
+    if(!audioOK() || !isFinite(AU.duration) || AU.duration <= 0) return;
+    try{
+      m.setPositionState({
+        duration: AU.duration,
+        playbackRate: AU.playbackRate || 1,
+        position: Math.min(AU.currentTime || 0, AU.duration)
+      });
+    }catch(e){}
+  }
+
+  function setupMediaSession(){
+    var m = mediaSession();
+    if(!m || typeof m.setActionHandler !== 'function') return;
+    var set = function(name, fn){
+      try{ m.setActionHandler(name, fn); }catch(e){}
+    };
+    set('play', function(){ playStart(); });
+    set('pause', function(){ playPause(); });
+    set('previoustrack', function(){ move(-1, false); });
+    set('nexttrack', function(){ move(1, false); });
+    set('seekbackward', function(d){
+      seekGlobal((AU && AU.currentTime || 0) - ((d && d.seekOffset) || 10));
+    });
+    set('seekforward', function(d){
+      seekGlobal((AU && AU.currentTime || 0) + ((d && d.seekOffset) || 10));
+    });
+    set('seekto', function(d){
+      if(d && d.seekTime != null) seekGlobal(d.seekTime);
+      else if(d && d.seekOffset != null) seekGlobal(d.seekOffset);
+    });
+    set('stop', function(){ playPause(); });
+  }
+
+  if(audioOK()){
+    AU.addEventListener('loadedmetadata', function(){
+      if(pendingSeek != null){
+        try{ AU.currentTime = pendingSeek; }catch(e){}
+        pendingSeek = null;
+      }
+    });
+    AU.addEventListener('ended', function(){
+      if(PLAY.card){ PLAY.card = null; syncPlayUI(); return; }
+      if(PLAY.playing) move(1, true);
+    });
+    AU.addEventListener('play', function(){ updateMetadata(); updatePositionState(); });
+    AU.addEventListener('pause', function(){ updateMetadata(); });
+    AU.addEventListener('error', function(){
+      AU_FAILED = true;
+      toast('음성 파일을 불러오지 못해 기기 음성으로 재생할게요');
+      if(PLAY.playing) speakCurrentTTS();
+    });
+  }
+  setupMediaSession();
+
+  /* ---------- 기기 음성(폴백) ---------- */
+  function utterOnce(text, lang, rate, next){
+    var g = PLAY.gen, fired = false;
+    function fire(){ if(fired) return; fired = true; if(g === PLAY.gen) next(); }
+    if(!ttsOK){ later(next, 1400); return; }
+    var u;
+    try{ u = new SpeechSynthesisUtterance(text); }catch(e){ fire(); return; }
+    u.lang = lang;
+    u.rate = rate;
+    u.pitch = 1;
+    if(lang === 'ja-JP' && jaVoice) u.voice = jaVoice;
+    if(lang === 'ko-KR' && koVoice) u.voice = koVoice;
+    u.onend = fire;
+    u.onerror = fire;
+    try{ window.speechSynthesis.speak(u); }
+    catch(e){ fire(); return; }
+    var chars = String(text).replace(/\s+/g, '').length;
+    var est = 1800 + chars * (lang === 'ja-JP' ? 330 : 300) / (rate || 1);
+    PLAY.timers.push(setTimeout(function(){
+      if(fired || g !== PLAY.gen) return;
+      fired = true;
+      try{ window.speechSynthesis.cancel(); }catch(e){}
+      next();
+    }, est));
+  }
+
+  function speakCurrentTTS(){
+    if(!PLAY.ids.length) return;
+    var it = byId.get(PLAY.ids[PLAY.i]);
+    if(!it) return;
+    var steps = stepsFor();
+    var k = 0;
+    function step(){
+      if(!PLAY.playing) return;
+      if(k >= steps.length) { later(function(){ move(1, true); }, GAP_ITEM); return; }
+      var s = steps[k++];
+      if(s === 'ja'){
+        utterOnce(it.say || it.ja, 'ja-JP', PLAY.rate, function(){ later(step, GAP_JA_KO); });
+      } else {
+        utterOnce(koSpeech(it.ko), 'ko-KR', PLAY.rate, function(){ later(step, GAP_KO_JA); });
+      }
+    }
+    step();
   }
 
   function scopeLabel(){
@@ -1402,6 +1769,8 @@
             '<p class="screen-read" id="plRead"></p>' +
             '<p class="screen-ko" id="plKo"></p>' +
             '<div class="screen-bar"><i id="plFill"></i></div>' +
+            '<div class="screen-foot"><span class="stage" id="plStage">日本語</span>' +
+              '<span class="tm" id="plTime">0:00 / 0:00</span></div>' +
           '</div>' +
           '<div class="deck-ctrl">' +
             '<button class="tbtn" data-act="play-prev" aria-label="이전 표현">' +
@@ -1424,7 +1793,7 @@
               '<button data-act="play-rate" data-v="1" aria-pressed="false">1×</button>' +
               '<button data-act="play-rate" data-v="0.8" aria-pressed="false">0.8×</button></span></div>' +
           '</div>' +
-          '<p class="deck-note" id="plNote">재생 중에는 화면이 꺼지지 않게 유지해요 · 이어폰 없이 틀어 두세요</p>' +
+          '<p class="deck-note" id="plNote">일본어 → 한국어 전체 재생 · 화면이 꺼지거나 차량 블루투스로 연결해도 이어서 나와요</p>' +
         '</section>' +
         '<section class="queue" aria-label="재생 순서">' +
           '<p class="qhead">재생 순서<span id="qSum"></span></p>' +
@@ -1433,7 +1802,7 @@
       '</div>';
 
     syncPlayUI();
-    if(wasPlaying && wasId && nowId && nowId !== wasId){ stopAudio(); speakCurrent(); }
+    if(wasPlaying && PLAY.playing && wasId && nowId && nowId !== wasId){ cueItem(PLAY.i, true); }
   }
 
   function syncPlayUI(){
@@ -1456,10 +1825,23 @@
       if(scopeEl) scopeEl.textContent = scopeLabel();
       if(countEl) countEl.textContent = len ? (PLAY.i + 1) + ' / ' + len : '0 / 0';
       if(metaEl) metaEl.textContent = it ? catOf.get(it.cat).name + ' · ' + String(orderNo.get(it.id)).padStart(2, '0') : '';
-      if(jaEl) jaEl.innerHTML = it ? esc(it.ja) + (it.kana ? '<span class="screen-kana">' + esc(it.kana) + '</span>' : '') : '';
+      if(jaEl){
+        jaEl.innerHTML = it ? esc(it.ja) + (it.kana ? '<span class="screen-kana">' + esc(it.kana) + '</span>' : '') : '';
+        var jaLen = it ? (it.ja || '').length : 0;
+        jaEl.classList.toggle('long', jaLen >= 12);
+        jaEl.classList.toggle('xlong', jaLen >= 17);
+      }
       if(readEl) readEl.textContent = it ? it.read : '';
       if(koEl) koEl.textContent = it ? it.ko : '';
-      if(fillEl) fillEl.style.width = len ? Math.round((PLAY.i + 1) / len * 100) + '%' : '0%';
+      var tlNow = len ? tlOf(PLAY.ids[PLAY.i]) : null;
+      if(fillEl){
+        if(audioOK() && tlNow){
+          paintProgress(AU.currentTime || 0);
+        } else {
+          fillEl.style.width = len ? Math.round((PLAY.i + 1) / len * 100) + '%' : '0%';
+        }
+      }
+      updateMetadata();
 
       Array.prototype.forEach.call(document.querySelectorAll('[data-act="play-scope"]'), function(b){
         b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === (PLAY.scope === 'cat' && state.cat !== 'all' ? 'cat' : 'all')));
@@ -1581,8 +1963,7 @@
     }
 
     if(act === 'speak' || act === 'slow'){
-      if(PLAY.playing) playPause();
-      speak(byId.get(id), act === 'slow' ? 0.8 : 1);
+      playCard(byId.get(id), act === 'slow' ? 0.8 : 1);
       return;
     }
 
@@ -1712,11 +2093,11 @@
   });
 
   document.addEventListener('visibilitychange', function(){
-    if(document.visibilityState === 'visible' && PLAY.playing) requestWake();
+    if(document.visibilityState === 'visible'){ syncPlayUI(); updateMetadata(); updatePositionState(); }
   });
   window.addEventListener('pagehide', function(){
+    if(PLAY.card){ PLAY.card = null; }
     try{ window.speechSynthesis.cancel(); }catch(e){}
-    releaseWake();
   });
 
   /* =========================================================
@@ -1731,7 +2112,7 @@
   if(!ttsOK){
     var note = $('#ttsNote');
     note.hidden = false;
-    note.textContent = '이 기기에서는 일본어 음성 듣기가 지원되지 않아요. 소리 없이 외우셔도 됩니다.';
+    note.textContent = '이 기기에서는 기기 음성 듣기가 안 돼요. 전체 듣기는 MP3 파일로 재생됩니다.';
   }
 
   render();
