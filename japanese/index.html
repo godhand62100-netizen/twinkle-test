@@ -1567,8 +1567,13 @@
   }
 
   /* ---------- 움직이는 지점 감시 ---------- */
+  var lastTick = 0;
   function tick(){
     if(!audioOK() || AU.paused) return;
+    // timeupdate와 타이머가 겹쳐 두 번 처리하지 않도록
+    var now = Date.now();
+    if(now - lastTick < 60) return;
+    lastTick = now;
     var t = AU.currentTime || 0;
     if(PLAY.card){
       if(t >= PLAY.card.end - 0.04){
@@ -1591,7 +1596,6 @@
     }
   }
   setInterval(tick, 90);
-
   function paintProgress(t){
     var tl = PLAY.ids.length ? tlOf(PLAY.ids[PLAY.i]) : null;
     var fill = document.getElementById('plFill');
@@ -1682,6 +1686,7 @@
       if(PLAY.playing) move(1, true);
     });
     AU.addEventListener('play', function(){ updateMetadata(); updatePositionState(); });
+    AU.addEventListener('timeupdate', tick);
     AU.addEventListener('pause', function(){ updateMetadata(); });
     AU.addEventListener('error', function(){
       AU_FAILED = true;
