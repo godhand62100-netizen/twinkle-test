@@ -5082,12 +5082,14 @@ document.addEventListener('click', function(e){
 /* 세션 4 테스트: 답안은 화면을 다시 그리지 않고 값만 저장(입력 중 포커스 유지) */
 document.addEventListener('input', function(e){
   const t = e.target;
+  if(!t || !t.isConnected) return;   /* 화면을 다시 그릴 때 떨어져 나간 입력칸의 이벤트는 무시 */
   if(t && t.dataset && t.dataset.s4q) s4Set(t.dataset.s4q, t.value);
 });
 /* 윤서 세션 테스트 대비: 서술형·스펠링도 입력 중에는 다시 그리지 않음 */
 document.addEventListener('input', function(e){
   const t = e.target;
   if(!t || !t.dataset) return;
+  if(!t || !t.isConnected) return;
   if(t.dataset.tptext){ tpSet(t.dataset.tptext, t.value); return; }
   if(t.dataset.tpspell){
     let it = null;
@@ -5097,7 +5099,7 @@ document.addEventListener('input', function(e){
 });
 document.addEventListener('change', function(e){
   const t = e.target;
-  if(t && t.tagName === 'SELECT' && t.dataset && t.dataset.s4q) s4Set(t.dataset.s4q, t.value);
+  if(t && t.tagName === 'SELECT' && t.isConnected && t.dataset && t.dataset.s4q) s4Set(t.dataset.s4q, t.value);
 });
 document.addEventListener('click', function(e){
   const b = e.target.closest('[data-s4]');
