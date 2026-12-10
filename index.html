@@ -1837,7 +1837,21 @@ function s4ItemOk(id){
 /* ------------------------------ 상태 / 저장 ------------------------------ */
 /* retry: '틀린 문제만' 다시 풀기 모드. redoIds에 든 문항은 redoAns의 새 답을 쓰고,
    채점하기 전까지는 정답·해설(.s4exp)과 맞고 틀림 표시를 보여 주지 않는다. */
-let S4 = { answers:{}, graded:false, filter:false, tab:"A", at:0, retry:false, redoIds:[], redoAns:{} };
+let S4 = { answers:{}, gradedBy:{A:false,B:false,C:false}, filter:false, tab:"A", at:0, retry:false, redoIds:[], redoAns:{} };
+
+function s4AnyGraded(){
+  return !!(S4.gradedBy && (S4.gradedBy.A || S4.gradedBy.B || S4.gradedBy.C));
+}
+function s4SecGraded(sec){
+  return !!(S4.gradedBy && S4.gradedBy[sec]);
+}
+function s4SecDone(sec){
+  return s4All().filter(function(x){ return x.sec===sec && s4raw(x.id)!==''; }).length;
+}
+function s4ItemSec(id){
+  const it = s4Map()[id];
+  return (it && it.sec) ? it.sec : (S4.tab==='B'||S4.tab==='C' ? S4.tab : 'A');
+}
 
 function s4Load(){
   /* 프로필별 시험지 선택 (윤아 2 Top / 윤서 4 Ace) + 캐시 초기화 */
@@ -1852,7 +1866,7 @@ function s4Load(){
   S4_TITLE = s4Meta().title;
   S4_ALL = null; S4_MAP = null;
   const raw = lsGet(K.s4, null);
-  S4 = { answers:{}, graded:false, filter:false, tab:"A", at:0, retry:false, redoIds:[], redoAns:{} };
+  S4 = { answers:{}, gradedBy:{A:false,B:false,C:false}, filter:false, tab:"A", at:0, retry:false, redoIds:[], redoAns:{} };
   if(raw && typeof raw==='object'){
     if(raw.answers && typeof raw.answers==='object'){
       Object.keys(raw.answers).forEach(function(k){
@@ -1860,7 +1874,12 @@ function s4Load(){
         if(typeof v==='string' && v!=='') S4.answers[k]=v;
       });
     }
-    S4.graded = !!raw.graded;
+    if(raw.gradedBy && typeof raw.gradedBy==='object'){
+      S4.gradedBy = { A:!!raw.gradedBy.A, B:!!raw.gradedBy.B, C:!!raw.gradedBy.C };
+    }else if(raw.graded){
+      /* 구버전 호환: 실제로 답안이 하나라도 입력된 파트만 채점 상태로 유지 */
+      S4.gradedBy = { A:s4SecDone('A')>0, B:s4SecDone('B')>0, C:s4SecDone('C')>0 };
+    }
     S4.filter = !!raw.filter;
     S4.tab = (raw.tab==='B'||raw.tab==='C'||raw.tab==='R') ? raw.tab : 'A';
     S4.at = raw.at || 0;
@@ -1873,9 +1892,9 @@ function s4Load(){
     }
     if(Array.isArray(raw.redoIds)) S4.redoIds = raw.redoIds.slice();
   }
-  if(S4.tab==='R' && !S4.graded) S4.tab = 'A';
+  if(S4.tab==='R' && !s4AnyGraded()) S4.tab = 'A';
   /* 다시 풀기 상태는 채점된 뒤 '틀린 문제만'이 켜져 있을 때만 유효하다 */
-  if(!S4.graded || !S4.filter) S4.retry = false;
+  if(!s4AnyGraded() || !S4.filter) S4.retry = false;
   if(S4.retry){
     S4.redoIds = S4.redoIds.filter(function(id){ return !!s4Map()[id]; });
     if(!S4.redoIds.length) S4.retry = false;
@@ -1884,7 +1903,7 @@ function s4Load(){
 }
 function s4SaveNow(){
   S4.at = Date.now();
-  lsSet(K.s4, { v:1, answers:S4.answers, graded:S4.graded, filter:S4.filter, tab:S4.tab, at:S4.at,
+  lsSet(K.s4, { v:2, answers:S4.answers, gradedBy:S4.gradedBy, filter:S4.filter, tab:S4.tab, at:S4.at,
     retry:S4.retry, redoIds:S4.redoIds, redoAns:S4.redoAns });
 }
 let s4SaveT = null;
@@ -1914,17 +1933,22 @@ function s4RetryOn(id){
   return !!(S4.retry && S4.redoIds && S4.redoIds.indexOf(id)>=0);
 }
 /* 채점 표시(맞고 틀림 색·정답·해설)를 그릴지. 다시 풀기 중에는 그리지 않는다. */
-function s4DisplayGraded(){
-  return !!S4.graded && !S4.retry;
+function s4DisplayGraded(sec){
+  if(S4.retry) return false;
+  if(sec) return s4SecGraded(sec);
+  return (S4.tab==='R') ? s4AnyGraded() : s4SecGraded(S4.tab);
 }
 /* '틀린 문제만'에서 이 문항을 숨길지 */
 function s4HideWrongOnly(id){
-  if(!(S4.graded && S4.filter)) return false;
+  const sec = s4ItemSec(id);
+  if(!(s4SecGraded(sec) && S4.filter)) return false;
   if(S4.retry) return !s4RetryOn(id);
   return s4ItemOk(id);
 }
 function s4GroupHide(subs){
-  if(!(S4.graded && S4.filter)) return false;
+  if(!subs || !subs.length) return false;
+  const sec = s4ItemSec(subs[0].id);
+  if(!(s4SecGraded(sec) && S4.filter)) return false;
   if(S4.retry) return !subs.some(function(s){ return s4RetryOn(s.id); });
   return subs.every(function(s){ return s4ItemOk(s.id); });
 }
@@ -1933,7 +1957,7 @@ function s4Set(id, val){
   const target = s4RetryOn(id) ? S4.redoAns : S4.answers;
   if(v==='') delete target[id]; else target[id]=v;
   s4SaveSoon();
-  if(s4DisplayGraded()) s4PaintItem(id);
+  if(s4DisplayGraded(s4ItemSec(id))) s4PaintItem(id);
   s4PaintProgress();
 }
 
@@ -1962,8 +1986,10 @@ function s4Stats(){
 }
 function s4Score(){
   const st = s4Stats();
-  const ok = st.A[0]+st.B[0]+st.C[0];
-  const total = st.A[1]+st.B[1]+st.C[1];
+  let ok = 0, total = 0;
+  ['A','B','C'].forEach(function(sec){
+    if(s4SecGraded(sec)){ ok += st[sec][0]; total += st[sec][1]; }
+  });
   return { ok:ok, total:total, pct:(total ? Math.round(ok/total*100) : 0), st:st };
 }
 
@@ -1972,10 +1998,10 @@ function s4PaintProgress(){
   const p = s4Progress();
   const pill = document.getElementById("s4Pill");
   if(pill) pill.textContent = "진행 "+p.done+" / "+p.total;
-  if(S4.graded){
+  if(s4AnyGraded()){
     const sc = s4Score();
     const line = document.getElementById("s4Summary");
-    if(line) line.textContent = "정답 "+sc.ok+" / "+sc.total+" ("+sc.pct+"점)";
+    if(line) line.textContent = "채점된 파트 정답 "+sc.ok+" / "+sc.total+" ("+sc.pct+"점)";
     const host = document.getElementById("s4ResultHost");
     if(host) host.innerHTML = s4ResultHTML();
   }
@@ -1983,7 +2009,7 @@ function s4PaintProgress(){
 function s4PaintItem(id){
   const el = document.querySelector('.s4item[data-q="'+id+'"]');
   if(!el) return;
-  const g = s4DisplayGraded();
+  const g = s4DisplayGraded(s4ItemSec(id));
   const ok = s4ItemOk(id);
   const st = g ? (ok ? "ok" : "no") : "";
   el.classList.remove("ok","no");
@@ -1997,7 +2023,7 @@ function s4PaintItem(id){
   Array.prototype.forEach.call(boxes, function(box){ s4PaintChoice(box, id); });
 }
 function s4PaintChoice(box, id){
-  const v = s4val(id), ans = s4AnsOf(id), g = s4DisplayGraded();
+  const v = s4val(id), ans = s4AnsOf(id), g = s4DisplayGraded(s4ItemSec(id));
   Array.prototype.forEach.call(box.querySelectorAll("button[data-s4]"), function(b){
     const val = b.dataset.val;
     let cls = "";
@@ -2018,7 +2044,7 @@ function s4QHead(no, inst, unit, prompt){
     (prompt ? esc(prompt) : '')+'</span></div>';
 }
 function s4ItemWrap(id, sec, inner, expHtml){
-  const g = s4DisplayGraded();
+  const g = s4DisplayGraded(sec);
   const ok = s4ItemOk(id);
   const st = g ? (ok ? "ok" : "no") : "";
   const hide = s4HideWrongOnly(id) ? " hide" : "";
@@ -2027,7 +2053,7 @@ function s4ItemWrap(id, sec, inner, expHtml){
 }
 function s4VocabSelect(id){
   const v = s4val(id);
-  const st = s4DisplayGraded() ? (s4ItemOk(id) ? " ok" : " no") : "";
+  const st = s4DisplayGraded(s4ItemSec(id)) ? (s4ItemOk(id) ? " ok" : " no") : "";
   let opts = '<option value=""'+(v===''?' selected':'')+'>—</option>';
   "ABCDEFGHIJ".split("").forEach(function(ch){
     opts += '<option value="'+ch+'"'+(v===ch?' selected':'')+'>'+ch+'</option>';
@@ -2036,7 +2062,7 @@ function s4VocabSelect(id){
 }
 function s4Select(id, options, placeholder, extra){
   const v = s4val(id);
-  const st = s4DisplayGraded() ? (s4ItemOk(id) ? " ok" : " no") : "";
+  const st = s4DisplayGraded(s4ItemSec(id)) ? (s4ItemOk(id) ? " ok" : " no") : "";
   let opts = '<option value="">'+esc(placeholder||'선택')+'</option>';
   options.forEach(function(o){
     opts += '<option value="'+esc(o)+'"'+(v===o?' selected':'')+'>'+esc(o)+'</option>';
@@ -2045,11 +2071,11 @@ function s4Select(id, options, placeholder, extra){
 }
 function s4Text(id, ph){
   const v = s4val(id);
-  const st = s4DisplayGraded() ? (s4ItemOk(id) ? " ok" : " no") : "";
+  const st = s4DisplayGraded(s4ItemSec(id)) ? (s4ItemOk(id) ? " ok" : " no") : "";
   return '<input type="text" class="s4in'+st+'" data-s4q="'+id+'" value="'+esc(v)+'" placeholder="'+esc(ph||'')+'" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">';
 }
 function s4Choices(id, options, col){
-  const v = s4val(id), ans = s4AnsOf(id), g = s4DisplayGraded();
+  const v = s4val(id), ans = s4AnsOf(id), g = s4DisplayGraded(s4ItemSec(id));
   const btns = options.map(function(o){
     const val = (typeof o === "string") ? o : o.k;
     const txt = (typeof o === "string") ? o : o.t;
@@ -2148,23 +2174,23 @@ function s4ViewC(){
 
 /* ------------------------------ 채점 결과 ------------------------------ */
 function s4ResultHTML(){
-  if(!S4.graded){
+  if(!s4AnyGraded()){
     return '<div class="s4sec"><h2>채점 결과</h2>'+
-      '<p class="lead">아직 채점 전이에요. A·B·C를 다 풀고 <b>채점하기</b>를 누르면 점수와 오답 해설을 볼 수 있어요.</p></div>';
+      '<p class="lead">아직 채점 전이에요. A·B·C 중 원하는 파트를 풀고 <b>채점하기</b>를 누르면 해당 파트의 점수와 오답 해설을 볼 수 있어요.</p></div>';
   }
   const sc = s4Score(), st = sc.st;
-  const wrongs = s4All().filter(function(x){ return !s4rawOk(x.id); });
+  const wrongs = s4All().filter(function(x){ return s4SecGraded(x.sec) && !s4rawOk(x.id); });
   const setRows = S4_VOCAB.map(function(set){
     let ok = 0;
     set.items.forEach(function(it){ if(s4rawOk(it.id)) ok++; });
-    return '<div class="partrow"><span class="nm">'+esc(set.title)+'</span><span class="dt">'+ok+' / '+set.items.length+'</span></div>';
+    return '<div class="partrow"><span class="nm">'+esc(set.title)+'</span><span class="dt">'+(s4SecGraded('A') ? (ok+' / '+set.items.length) : '미채점')+'</span></div>';
   }).join("");
   const wrongList = wrongs.length ? wrongs.map(function(x){
     const given = s4raw(x.id);
     return '<div class="s4wrong"><span class="wk">'+esc(x.label)+'</span>'+
       '<span class="wv">내 답 <b>'+esc(given || '—')+'</b></span>'+
       '<span class="wa">정답 <b>'+esc(x.ans)+'</b></span></div>';
-  }).join("") : '<p class="lead">틀린 문제가 없어요. 전부 맞았어요! 🎉</p>';
+  }).join("") : '<p class="lead">채점한 파트에서 틀린 문제가 없어요. 전부 맞았어요! 🎉</p>';
 
   const stamp = S4.at ? new Date(S4.at) : null;
   const when = stamp ? (stamp.getMonth()+1)+'/'+stamp.getDate()+' '+
@@ -2172,17 +2198,17 @@ function s4ResultHTML(){
 
   return '<div class="score-hero">'+
       '<div class="big">'+sc.pct+'</div>'+
-      '<div class="pct">'+sc.pct+'점 · 정답 '+sc.ok+' / '+sc.total+'</div>'+
+      '<div class="pct">'+sc.pct+'점 · 채점된 파트 정답 '+sc.ok+' / '+sc.total+'</div>'+
       '<div class="cap">틀린 '+wrongs.length+'문항'+(when?' · '+esc(when)+' 채점':'')+'</div>'+
     '</div>'+
     '<div class="statrow">'+
-      '<div class="stat"><b>'+st.A[0]+'/'+st.A[1]+'</b><span>A 단어</span></div>'+
-      '<div class="stat"><b>'+st.B[0]+'/'+st.B[1]+'</b><span>B 문법</span></div>'+
-      '<div class="stat"><b>'+st.C[0]+'/'+st.C[1]+'</b><span>C 에세이</span></div>'+
+      '<div class="stat"><b>'+(s4SecGraded('A') ? st.A[0]+'/'+st.A[1] : '미채점')+'</b><span>A 단어</span></div>'+
+      '<div class="stat"><b>'+(s4SecGraded('B') ? st.B[0]+'/'+st.B[1] : '미채점')+'</b><span>B 문법</span></div>'+
+      '<div class="stat"><b>'+(s4SecGraded('C') ? st.C[0]+'/'+st.C[1] : '미채점')+'</b><span>C 에세이</span></div>'+
     '</div>'+
     '<div class="s4sec"><h2>파트별 점수</h2>'+setRows+
-      '<div class="partrow"><span class="nm">B. 문법 ('+esc(s4Meta().bRange)+')</span><span class="dt">'+st.B[0]+' / '+st.B[1]+'</span></div>'+
-      '<div class="partrow"><span class="nm">C. 에세이 (C1–C3)</span><span class="dt">'+st.C[0]+' / '+st.C[1]+'</span></div>'+
+      '<div class="partrow"><span class="nm">B. 문법 ('+esc(s4Meta().bRange)+')</span><span class="dt">'+(s4SecGraded('B') ? st.B[0]+' / '+st.B[1] : '미채점')+'</span></div>'+
+      '<div class="partrow"><span class="nm">C. 에세이 (C1–C3)</span><span class="dt">'+(s4SecGraded('C') ? st.C[0]+' / '+st.C[1] : '미채점')+'</span></div>'+
     '</div>'+
     '<div class="s4sec"><h2>틀린 문제 '+wrongs.length+'개</h2>'+wrongList+'</div>';
 }
@@ -2192,25 +2218,31 @@ function s4FooterNav(){
   const order = ["A","B","C"];
   const i = order.indexOf(S4.tab);
   const nextLabel = { A:"B. 문법으로", B:"C. 에세이로" }[S4.tab] || "";
+  const gradeBtnText = S4.tab==='R'
+    ? '채점된 파트 다시 채점'
+    : (s4DisplayGraded(S4.tab) ? S4.tab+' 파트 다시 채점' : S4.tab+' 파트 채점하기');
   return '<div class="card tight" style="text-align:center">'+
     '<div class="sub" style="margin-bottom:10px">'+
-      (S4.tab==='R' ? '각 탭으로 돌아가면 틀린 문제의 정답과 해설을 볼 수 있어요.'
-                    : '다 풀었으면 채점해 보세요. 답은 자동으로 저장돼요.')+'</div>'+
-    '<button class="btn primary block" data-act="s4Grade">'+(s4DisplayGraded()?'다시 채점하기':'채점하기')+'</button>'+
+      (S4.tab==='R' ? '각 탭으로 돌아가면 채점한 파트의 정답과 해설을 볼 수 있어요.'
+                    : '이 파트를 다 풀었으면 채점해 보세요. 다른 파트는 영향받지 않아요.')+'</div>'+
+    '<button class="btn primary block" data-act="s4Grade">'+gradeBtnText+'</button>'+
     (nextLabel ? '<div style="height:8px"></div><button class="btn block ghost" data-act="s4Tab" data-val="'+order[i+1]+'">다음 · '+nextLabel+'</button>' : '')+
   '</div>';
 }
 
 function viewS4(){
-  if(S4.tab==='R' && !S4.graded) S4.tab = 'A';
+  if(S4.tab==='R' && !s4AnyGraded()) S4.tab = 'A';
   const p = s4Progress();
-  const sc = S4.graded ? s4Score() : null;
+  const sc = s4AnyGraded() ? s4Score() : null;
   const tabs = [
     {v:"A", t:"A 단어"},
     {v:"B", t:"B 문법"},
     {v:"C", t:"C 에세이"},
     {v:"R", t:"결과"}
   ];
+  const gradeBtnText = S4.tab==='R'
+    ? '다시 채점하기'
+    : (s4DisplayGraded(S4.tab) ? S4.tab+' 다시 채점' : S4.tab+' 채점하기');
   const head = '<div class="s4head card">'+
       '<span class="s4badge">'+esc(s4Meta().badge)+'</span>'+
       '<div class="s4toprow">'+
@@ -2222,12 +2254,12 @@ function viewS4(){
         return '<button class="'+(S4.tab===t.v?'on':'')+'" data-act="s4Tab" data-val="'+t.v+'">'+t.t+'</button>';
       }).join("")+'</div>'+
       '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:nowrap">'+
-        '<button class="btn primary small" data-act="s4Grade" style="flex:1">'+(s4DisplayGraded()?'다시 채점하기':'채점하기')+'</button>'+
-        (S4.graded ? '<button class="btn small '+(S4.filter?'pink':'ghost')+'" data-act="s4Filter">'+(S4.filter?(S4.retry?'다시 푸는 중':'틀린 것만'):'틀린 문제만')+'</button>' : '')+
+        '<button class="btn primary small" data-act="s4Grade" style="flex:1">'+gradeBtnText+'</button>'+
+        (s4AnyGraded() ? '<button class="btn small '+(S4.filter?'pink':'ghost')+'" data-act="s4Filter">'+(S4.filter?(S4.retry?'다시 푸는 중':'틀린 것만'):'틀린 문제만')+'</button>' : '')+
         '<button class="btn small ghost" data-act="s4Reset">초기화</button>'+
       '</div>'+
       (S4.retry ? '<div class="sub" style="margin-top:8px;font-weight:800;color:#a3620b">틀린 문제만 다시 푸는 중 — 새로 답하고 <b>채점하기</b>를 누르기 전에는 정답·해설이 보이지 않아요.</div>' : '')+
-      (sc ? '<div class="s4summaryline" id="s4Summary">정답 '+sc.ok+' / '+sc.total+' ('+sc.pct+'점)</div>' : '')+
+      (sc ? '<div class="s4summaryline" id="s4Summary">채점된 파트 정답 '+sc.ok+' / '+sc.total+' ('+sc.pct+'점)</div>' : '')+
     '</div>';
 
   let body = "";
@@ -2240,9 +2272,9 @@ function viewS4(){
 }
 
 /* ------------------------------ 채점 / 초기화 ------------------------------ */
-/* '틀린 문제만' 켜기: 지금 틀린 문항만 골라 빈 답으로 새로 풀게 한다 */
+/* '틀린 문제만' 켜기: 채점된 파트에서 틀린 문항만 골라 빈 답으로 새로 풀게 한다 */
 function s4EnterRetry(){
-  const ids = s4All().filter(function(x){ return !s4rawOk(x.id); }).map(function(x){ return x.id; });
+  const ids = s4All().filter(function(x){ return s4SecGraded(x.sec) && !s4rawOk(x.id); }).map(function(x){ return x.id; });
   S4.redoIds = ids;
   S4.redoAns = {};
   S4.retry = ids.length > 0;
@@ -2253,7 +2285,7 @@ function s4EnterRetry(){
     }
   }else{
     S4.filter = false;
-    toast('틀린 문제가 없어요. 전부 맞았어요! 🎉');
+    toast('채점된 파트에서 틀린 문제가 없어요. 전부 맞았어요! 🎉');
   }
 }
 /* '틀린 문제만' 끄기: 새로 쓴 답은 버리고 원래 채점 결과로 돌아간다 */
@@ -2276,20 +2308,32 @@ function s4CommitRetry(){
   S4.redoAns = {};
 }
 function s4Grade(){
-  const p = s4Progress();
-  if(!p.done){ toast('먼저 문제를 풀어 주세요.'); return; }
-  s4CommitRetry();
-  S4.graded = true;
-  S4.tab = 'R';
-  s4SaveNow();
-  render();
-  window.scrollTo(0,0);
-  const sc = s4Score();
-  toast('채점했어요 · 정답 '+sc.ok+'/'+sc.total+' ('+sc.pct+'점)');
+  const sec = (S4.tab==='A' || S4.tab==='B' || S4.tab==='C') ? S4.tab : null;
+  if(sec){
+    const cnt = s4SecDone(sec);
+    if(!cnt){ toast(sec+' 파트 문제를 먼저 풀어 주세요.'); return; }
+    s4CommitRetry();
+    S4.gradedBy[sec] = true;
+    S4.tab = 'R';
+    s4SaveNow();
+    render();
+    window.scrollTo(0,0);
+    const st = s4Stats()[sec];
+    const pct = st[1] ? Math.round(st[0]/st[1]*100) : 0;
+    toast(sec+' 파트 채점 완료 · 정답 '+st[0]+'/'+st[1]+' ('+pct+'점)');
+  }else{
+    if(!s4AnyGraded()){ toast('먼저 각 파트를 풀고 채점해 주세요.'); return; }
+    s4CommitRetry();
+    s4SaveNow();
+    render();
+    window.scrollTo(0,0);
+    const sc = s4Score();
+    toast('채점된 파트 정답 '+sc.ok+'/'+sc.total+' ('+sc.pct+'점)');
+  }
 }
 function s4ResetAsk(){
   confirmModal('세션 4 테스트 초기화', '답한 '+s4Progress().total+'문항과 채점 결과를 모두 지웁니다. 되돌릴 수 없어요.', '초기화', function(){
-    S4 = { answers:{}, graded:false, filter:false, tab:'A', at:0, retry:false, redoIds:[], redoAns:{} };
+    S4 = { answers:{}, gradedBy:{A:false,B:false,C:false}, filter:false, tab:'A', at:0, retry:false, redoIds:[], redoAns:{} };
     s4SaveNow();
     render();
     toast('초기화했어요.');
@@ -2311,7 +2355,7 @@ function s4EntryCard(){
 /* 홈에 보이는 진입 카드 */
 function s4HomeCard(){
   const p = s4Progress();
-  const sc = S4.graded ? s4Score() : null;
+  const sc = s4AnyGraded() ? s4Score() : null;
   const line = (p.done===0)
     ? '아직 안 풀었어요 · '+p.total+'문항'
     : (sc ? '지난 기록 정답 '+sc.ok+'/'+sc.total+' ('+sc.pct+'점)'
@@ -5407,7 +5451,7 @@ const ACT = {
       saveDB(); savePrefs(); render(); toast('복원했어요.');
     }, true);
   },
-  s4Open(){ if(S4.tab==='R' && !S4.graded) S4.tab='A'; route({name:'s4'}); },
+  s4Open(){ if(S4.tab==='R' && !s4AnyGraded()) S4.tab='A'; route({name:'s4'}); },
   s4Tab(el){ S4.tab = el.dataset.val || 'A'; s4SaveSoon(); render(); window.scrollTo(0,0); },
   s4Filter(){
     S4.filter = !S4.filter;
