@@ -515,8 +515,62 @@ function W(word, pos, def, example, ko, emoji, conj){
   return { id:'w_' + Math.random().toString(36).slice(2,9), word, pos, def, example, ko, emoji:emoji||'', conj:conj?[{s:conj[0], a:conj[1]}]:[] };
 }
 
-/* ---------- 윤아(Grace) 기본 3세트 ---------- */
+/* 빌드에 새 기본 세트를 넣을 때마다 이 번호를 올립니다.
+   기존 기기(저장된 단어장이 있는 태블릿·폰)에도 새 세트가 한 번만 반영됩니다. */
+const BUILTIN_REV = 2;
+
+/* ---------- 윤아(Grace) 기본 세트 ---------- */
 function seedDB(){
+  /* 2026-12-10 추가 — TWINKLE VOCABULARY 4-10 (twin.kle 단어장 10단어) */
+  const wk10 = {
+    id:'set_wk10',
+    isNew:true,
+    name:'TWINKLE VOCABULARY 4-10',
+    note:'Session 4 · Week 10 · 10단어 · Fill in the blanks',
+    words:[
+      W("alter","Verb","to change something, usually slightly",
+        "She wanted to alter the dress to make it fit perfectly for the wedding.",
+        "바꾸다, (약간) 고치다","👗",
+        ["She wanted to ____ (alter) the dress to make it fit perfectly for the wedding.","alter"]),
+      W("characteristic","Noun","something that describes you",
+        "His sense of humor was a characteristic that made him well-liked by everyone.",
+        "특징, 특성","🧩",
+        ["His sense of humor was a ____ (characteristic) that made him well-liked by everyone.","characteristic"]),
+      W("opportunity","Noun","a chance to do something",
+        "She had a wonderful opportunity to study art abroad. How could she say no?",
+        "기회","🌟",
+        ["She had a wonderful ____ (opportunity) to study art abroad. How could she say no?","opportunity"]),
+      W("prize","Noun","a reward for winning",
+        "He received a prize from the mayor for his amazing bravery and selflessness during the earthquake.",
+        "상, 상품","🏆",
+        ["He received a ____ (prize) from the mayor for his amazing bravery and selflessness during the earthquake.","prize"]),
+      W("exist","Verb","to be real",
+        "The girl wondered if unicorns really existed. Everyone said they didn't, but she still hoped they were real.",
+        "존재하다, 실재하다","🦄",
+        ["The girl wondered if unicorns really ____ (exist). Everyone said they didn't, but she still hoped they were real.","existed"]),
+      W("pound","Verb","to hit over and over again",
+        "The blacksmith pounded the steel over and over with his hammer to make a fantastic sword.",
+        "계속 두드리다, 세게 치다","🔨",
+        ["The blacksmith ____ (pound) the steel over and over with his hammer to make a fantastic sword.","pounded"]),
+      W("forward","Adverb","to the front",
+        "The long line of people slowly moved forward as people had their tickets checked and walked into the gates.",
+        "앞으로","➡️",
+        ["The long line of people slowly moved ____ (forward) as people had their tickets checked and walked into the gates.","forward"]),
+      W("athlete","Noun","a person who plays sports",
+        "The one hundred-meter sprint athlete warmed up on the track, ready to break his own World Record.",
+        "운동선수","🏃",
+        ["The one hundred-meter sprint ____ (athlete) warmed up on the track, ready to break his own World Record.","athlete"]),
+      W("behavior","Noun","how someone acts",
+        "The girl's rude attitude and behavior to her parents was unacceptable.",
+        "행동, 태도","🙅",
+        ["The girl's rude attitude and ____ (behavior) to her parents was unacceptable.","behavior"]),
+      W("tear","Verb","to rip, to slice",
+        "She started to tear up little pieces of coloured paper, so she could stick them on her collage.",
+        "찢다, 자르다","📄",
+        ["She started to ____ (tear) up little pieces of coloured paper, so she could stick them on her collage.","tear"])
+    ]
+  };
+
   const wk9 = {
     id:'set_wk9',
     name:'Session 4 Week 9 (Week 10 시험 대비)',
@@ -621,7 +675,7 @@ function seedDB(){
     ]
   };
 
-  return { v:1, sets:[wk9, wk7a, wk7b] };
+  return { v:2, rev:BUILTIN_REV, sets:[wk10, wk9, wk7a, wk7b] };
 }
 
 /* ---------- 윤서(Ryan) 기본 2세트 ---------- */
@@ -791,12 +845,34 @@ function normalizeDB(obj){
   return true;
 }
 
+/* 새로 추가된 기본 세트를 기존 저장 단어장에 한 번만 합칩니다.
+   - 이미 있는 세트(같은 id)는 사용자가 고친 그대로 둡니다.
+   - 새 세트는 맨 앞에 넣어 홈·관리 화면에서 바로 보이게 합니다.
+   - db.rev 를 올려 두어, 나중에 사용자가 그 세트를 지우면 다시 살아나지 않습니다. */
+let BUILTIN_ADDED = null;
+function syncBuiltinSets(target, seed){
+  if(!target || !Array.isArray(target.sets)) return;
+  if((target.rev||0) >= BUILTIN_REV) return;
+  const have = {};
+  target.sets.forEach(s=>{ have[s.id]=true; });
+  const add = seed.sets.filter(s=>!have[s.id]);
+  if(add.length){
+    target.sets = add.concat(target.sets);
+    BUILTIN_ADDED = add[0].id;
+  }
+  target.rev = BUILTIN_REV;
+  lsSet(K.data, target);
+}
+
 function loadState(){
   K = keysFor(CUR);
   const seed = (CUR==='ryan') ? seedDBRyan() : seedDB();
   let loaded = lsGet(K.data, null);
   if(!normalizeDB(loaded) || !loaded.sets.length) loaded = seed;
   db = loaded;
+  /* 기존 저장 데이터에도 새로 추가된 기본 세트를 한 번만 반영 (사용자가 지운 세트는 되살리지 않음) */
+  BUILTIN_ADDED = null;
+  if(CUR==='yuna') syncBuiltinSets(db, seed);
 
   results = lsGet(K.results, []);
   if(!Array.isArray(results)) results = [];
@@ -807,6 +883,8 @@ function loadState(){
   if(prefs.rate!==1 && prefs.rate!==0.8) prefs.rate = 1;
   if(!prefs.defMode) prefs.defMode = (CUR==='ryan' ? 'self' : 'auto');
   if(!GETSET(prefs.lastSet)) prefs.lastSet = db.sets[0] ? db.sets[0].id : null;
+  /* 새 주차 세트가 막 들어왔으면 그 세트를 기본 시험 범위로 */
+  if(BUILTIN_ADDED){ prefs.lastSet = BUILTIN_ADDED; lsSet(K.prefs, prefs); }
 
   s4Load();
   tpLoad();
@@ -1086,9 +1164,9 @@ const SET_EMOJI = ['📘','📗','📙','📕','📒','📓','🗂️'];
    구성: A 단어 매칭 30 · B 문법 B1~B14 (31문항) · C 에세이 C1~C3 (17문항) = 78문항
    기록: 프로필별 localStorage(twinkle.s4.v1)에 답안·채점 상태 자동 저장
    ===================================================================== */
-const S4_TITLE = "세션 4 테스트 (2 Top)";
+let S4_TITLE = "세션 4 테스트 (2 Top)";
 
-const S4_VOCAB = [
+const S4_YUNA_VOCAB = [
   {
     id:"set1", title:"SET 1 · WORDS 1–10",
     defs:{
@@ -1172,7 +1250,7 @@ const S4_VOCAB = [
   }
 ];
 
-const S4_GRAMMAR = [
+const S4_YUNA_GRAMMAR = [
   {
     id:"b1", no:"B1", unit:"U9", inst:"Write who or which",
     prompt:"The coach ______ helped us was kind.",
@@ -1293,9 +1371,9 @@ const S4_GRAMMAR = [
   }
 ];
 
-const S4_C1_NAMES = ["Hook","Background","Thesis","Topic sentence","Explanation","Example","Conclusion sentence","Restatement","Minor opinion","Closer"];
+const S4_YUNA_C1_NAMES = ["Hook","Background","Thesis","Topic sentence","Explanation","Example","Conclusion sentence","Restatement","Minor opinion","Closer"];
 
-const S4_C1 = [
+const S4_YUNA_C1 = [
   {id:"c1_1",  n:1,  where:"Introduction", desc:"Gets the reader's attention.", ans:"Hook",
     exp:"독자의 관심을 끄는 도입 첫 문장은 Hook입니다."},
   {id:"c1_2",  n:2,  where:"Introduction", desc:"Gives general information about the topic.", ans:"Background",
@@ -1318,21 +1396,21 @@ const S4_C1 = [
     exp:"미래에 대한 희망이나 바람으로 끝맺는 문장은 Closer입니다."}
 ];
 
-const S4_C2_PARAS = [
+const S4_YUNA_C2_PARAS = [
   {k:"A", t:"Reading a story is a good way to relax after school."},
   {k:"B", t:"An enjoyable book gives the mind a break from a busy day."},
   {k:"C", t:"For example, Mina reads a funny chapter after her homework and feels calmer."},
   {k:"D", t:"Therefore, reading can help students relax."}
 ];
 
-const S4_C2 = [
+const S4_YUNA_C2 = [
   {id:"c2_topic", label:"Topic sentence", ans:"A", exp:"문단 전체의 핵심 주장이므로 A."},
   {id:"c2_exp",   label:"Explanation", ans:"B", exp:"왜 휴식이 되는지 설명하는 문장이므로 B."},
   {id:"c2_ex",    label:"Example", ans:"C", exp:"For example로 시작하는 구체적인 사례므로 C."},
   {id:"c2_conc",  label:"Conclusion sentence", ans:"D", exp:"Therefore로 마무리하는 결론 문장이므로 D."}
 ];
 
-const S4_C3 = [
+const S4_YUNA_C3 = [
   {id:"c3_1", label:"C3-1",
     q:"1. Which thesis answers the question and gives one reason?",
     options:[
@@ -1358,6 +1436,320 @@ const S4_C3 = [
     ans:"A",
     exp:"독서로 마음을 편히 쉬게 한다는 주제와 어울리는 희망 문장은 A."}
 ];
+
+/* ------------------------------ 윤서(Ryan) 세션 4 테스트 (4 Ace · Week 10 Extra Practice) ------------------------------ */
+/* 원본: TWINKLE / FICTION · 4 Ace · SESSION 4, 2026 — WEEK 10 EXTRA PRACTICE 1~5p (정답지 포함) */
+const S4_RYAN_VOCAB = [
+  {
+    id:"rset1", title:"SET 1 · WORDS 1–10",
+    defs:{
+      A:"wander along a winding or aimless path",
+      B:"a bad habit or weakness",
+      C:"unable to control feelings or behavior",
+      D:"well-known or important",
+      E:"without stopping",
+      F:"finally; in the end",
+      G:"available in large amounts",
+      H:"criticize someone angrily",
+      I:"clever and original",
+      J:"causing strong annoyance"
+    },
+    items:[
+      {id:"rv1",  num:1,  word:"galling",    ans:"J", ko:"짜증 나게 하는, 분하게 하는"},
+      {id:"rv2",  num:2,  word:"hysterical", ans:"C", ko:"감정을 주체 못 하는"},
+      {id:"rv3",  num:3,  word:"berate",     ans:"H", ko:"심하게 꾸짖다, 질책하다"},
+      {id:"rv4",  num:4,  word:"ceaselessly",ans:"E", ko:"끊임없이"},
+      {id:"rv5",  num:5,  word:"ingenious",  ans:"I", ko:"독창적인, 재치 있는"},
+      {id:"rv6",  num:6,  word:"abundant",   ans:"G", ko:"풍부한, 많은"},
+      {id:"rv7",  num:7,  word:"prominent",  ans:"D", ko:"유명한, 중요한"},
+      {id:"rv8",  num:8,  word:"vice",       ans:"B", ko:"나쁜 습관, 약점"},
+      {id:"rv9",  num:9,  word:"ultimately", ans:"F", ko:"결국, 마침내"},
+      {id:"rv10", num:10, word:"meander",    ans:"A", ko:"구불구불 흐르다, 정처 없이 거닐다"}
+    ]
+  },
+  {
+    id:"rset2", title:"SET 2 · WORDS 11–20",
+    defs:{
+      A:"showing great enthusiasm or dedication",
+      B:"calmness and control of feelings",
+      C:"not moving or able to move",
+      D:"consider or judge something to be a certain way",
+      E:"the fact that living things eventually die",
+      F:"set out on a journey or project",
+      G:"an agreement reached by a group",
+      H:"clothing",
+      I:"a flaw that makes an object imperfect",
+      J:"follow and try to catch"
+    },
+    items:[
+      {id:"rv11", num:11, word:"embark",    ans:"F", ko:"착수하다, 여정을 시작하다"},
+      {id:"rv12", num:12, word:"consensus", ans:"G", ko:"합의, 의견 일치"},
+      {id:"rv13", num:13, word:"defect",    ans:"I", ko:"결함, 흠"},
+      {id:"rv14", num:14, word:"zealous",   ans:"A", ko:"열정적인, 열의가 있는"},
+      {id:"rv15", num:15, word:"apparel",   ans:"H", ko:"의류, 옷"},
+      {id:"rv16", num:16, word:"deem",      ans:"D", ko:"~라고 여기다, 판단하다"},
+      {id:"rv17", num:17, word:"mortality", ans:"E", ko:"죽음, 죽어야 하는 운명"},
+      {id:"rv18", num:18, word:"pursue",    ans:"J", ko:"뒤쫓다, 추적하다"},
+      {id:"rv19", num:19, word:"inert",     ans:"C", ko:"움직이지 않는, 활기가 없는"},
+      {id:"rv20", num:20, word:"composure", ans:"B", ko:"침착함, 평정"}
+    ]
+  },
+  {
+    id:"rset3", title:"SET 3 · WORDS 21–30",
+    defs:{
+      A:"unclear or not specific",
+      B:"doubtful; not easily convinced",
+      C:"give more details about something",
+      D:"give someone an upward push",
+      E:"hurt someone in return for harm they caused",
+      F:"give authority or confidence to act",
+      G:"arranged in the order events happened",
+      H:"leave a place so it is no longer occupied",
+      I:"the feeling of being bothered by something",
+      J:"warn someone before something happens"
+    },
+    items:[
+      {id:"rv21", num:21, word:"vacate",       ans:"H", ko:"비우다, 떠나다"},
+      {id:"rv22", num:22, word:"empower",      ans:"F", ko:"힘(권한)을 주다"},
+      {id:"rv23", num:23, word:"chronological",ans:"G", ko:"연대순의, 시간 순서의"},
+      {id:"rv24", num:24, word:"elaborate",    ans:"C", ko:"자세히 설명하다"},
+      {id:"rv25", num:25, word:"vague",        ans:"A", ko:"모호한, 불분명한"},
+      {id:"rv26", num:26, word:"retaliate",    ans:"E", ko:"보복하다, 앙갚음하다"},
+      {id:"rv27", num:27, word:"skeptical",    ans:"B", ko:"회의적인, 의심 많은"},
+      {id:"rv28", num:28, word:"forewarn",     ans:"J", ko:"미리 경고하다"},
+      {id:"rv29", num:29, word:"boost",        ans:"D", ko:"끌어올리다, 밀어 올리다"},
+      {id:"rv30", num:30, word:"irritation",   ans:"I", ko:"짜증, 불쾌감"}
+    ]
+  }
+];
+
+const S4_RYAN_GRAMMAR = [
+  {
+    id:"rb1", no:"B1", unit:"U23", inst:"Choose the correct form",
+    subs:[
+      {id:"rb1a", tag:"a", label:"a) When she was six, Maya ( can / could ) read music.", type:"choice", options:["can","could"], ans:"could",
+        exp:"과거의 능력은 could — '여섯 살 때 읽을 수 있었다'."},
+      {id:"rb1b", tag:"b", label:"b) Next month, she will ( can / be able to ) perform.", type:"choice", options:["can","be able to"], ans:"be able to",
+        exp:"will 뒤에는 can을 쓸 수 없고 be able to를 씁니다."},
+      {id:"rb1c", tag:"c", label:"c) Ask permission: ( Can / Am able ) I borrow your pen?", type:"choice", options:["Can","Am able"], ans:"Can",
+        exp:"허락을 구할 때는 Can I ~? — Could for past ability, be able to after will, Can I for permission."}
+    ]
+  },
+  {
+    id:"rb2", no:"B2", unit:"U29", inst:"Use the continuous form of cook",
+    prompt:"At 6 p.m. tomorrow, I might ______ dinner.",
+    type:"text", placeholder:"예: be cooking", ansLabel:"be cooking",
+    check:function(v){ const t=s4flat(v); return t==="becooking"||t==="mightbecooking"; },
+    exp:"might be + -ing는 미래의 한 시점에 진행 중일 수 있는 일을 나타냅니다."
+  },
+  {
+    id:"rb3", no:"B3", unit:"U27", inst:"Use must have + the correct form of walk",
+    prompt:"The wet footprints show that someone ______ through puddles.",
+    type:"text", placeholder:"예: must have walked", ansLabel:"must have walked",
+    check:function(v){ const t=s4flat(v); return t==="musthavewalked"||t==="mustvewalked"; },
+    exp:"must have + 과거분사는 과거의 일에 대한 강한 추측을 나타냅니다."
+  },
+  {
+    id:"rb4", no:"B4", unit:"U29", inst:"Complete",
+    prompt:"The rain has stopped, and there is nothing else to do. We might as ______ take a walk.",
+    type:"text", placeholder:"예: well", ansLabel:"well",
+    check:function(v){ return s4flat(v)==="well"; },
+    exp:"might as well은 '더 나은 대안이 없으니 ~하는 게 낫겠다'는 뜻입니다."
+  },
+  {
+    id:"rb5", no:"B5", unit:"U24", inst:"Choose the correct form",
+    subs:[
+      {id:"rb5a", tag:"a", label:"a) I will call when I ( arrive / will arrive ).", type:"choice", options:["arrive","will arrive"], ans:"arrive",
+        exp:"시간 부사절(when)에서는 미래를 현재형으로 씁니다."},
+      {id:"rb5b", tag:"b", label:"b) We can leave after we ( have packed / will pack ).", type:"choice", options:["have packed","will pack"], ans:"have packed",
+        exp:"after 절에서 완료된 일은 현재완료 have packed로 표현합니다."},
+      {id:"rb5c", tag:"c", label:"c) I am unsure whether I will visit. ( If / When ) I go, I will call you.", type:"choice", options:["If","When"], ans:"If",
+        exp:"방문할지 확실하지 않으므로 조건의 If — If shows that the visit is uncertain."}
+    ]
+  },
+  {
+    id:"rb6", no:"B6", unit:"U27", inst:"Use must not have + the correct form of hear",
+    prompt:"Tom did not react to the bell. He ______ it.",
+    type:"text", placeholder:"예: must not have heard", ansLabel:"must not have heard",
+    check:function(v){ const t=s4flat(v); return t==="mustnothaveheard"||t==="mustnthaveheard"; },
+    exp:"must not have + 과거분사는 과거에 그 일이 일어나지 않았다고 강하게 믿는 것을 나타냅니다."
+  },
+  {
+    id:"rb7", no:"B7", unit:"U26", inst:"Choose the correct form",
+    subs:[
+      {id:"rb7a", tag:"a", label:"a) We ( could visit / could have visited ) the gallery tomorrow.", type:"choice", options:["could visit","could have visited"], ans:"could visit",
+        exp:"미래의 가능성은 could + 동사원형."},
+      {id:"rb7b", tag:"b", label:"b) We ( could visit / could have visited ) yesterday, but we stayed home.", type:"choice", options:["could visit","could have visited"], ans:"could have visited",
+        exp:"놓친 과거의 기회는 could have + 과거분사."}
+    ]
+  },
+  {
+    id:"rb8", no:"B8", unit:"U23", inst:"Use the future perfect form of finish",
+    prompt:"By Friday, we ______ the project.",
+    type:"text", placeholder:"예: will have finished", ansLabel:"will have finished",
+    check:function(v){ return s4flat(v)==="willhavefinished"; },
+    exp:"will have + 과거분사는 미래의 한 시점까지 완료되는 일을 나타냅니다."
+  },
+  {
+    id:"rb9", no:"B9", unit:"U32", inst:"Circle the subjunctive form",
+    prompt:"The teacher recommends that Ben ( reads / read ) daily.",
+    type:"choice", options:["reads","read"], ans:"read",
+    exp:"recommend that 뒤에는 주어가 3인칭 단수여도 동사원형(read)을 씁니다."
+  },
+  {
+    id:"rb10", no:"B10", unit:"U30", inst:"Choose the correct form",
+    subs:[
+      {id:"rb10a", tag:"a", label:"a) The trip is optional; you ( must not / don't have to ) go.", type:"choice", options:["must not","don't have to"], ans:"don't have to",
+        exp:"'갈 필요가 없다'(not necessary)는 don't have to."},
+      {id:"rb10b", tag:"b", label:"b) No entry! You ( must not / don't have to ) enter.", type:"choice", options:["must not","don't have to"], ans:"must not",
+        exp:"'들어가면 안 된다'(forbidden)는 must not."},
+      {id:"rb10c", tag:"c", label:"c) All passengers ( have to / may ) wear seat belts; it is required.", type:"choice", options:["have to","may"], ans:"have to",
+        exp:"의무·필수(required)는 have to."}
+    ]
+  },
+  {
+    id:"rb11", no:"B11", unit:"U28", inst:"Choose the correct form",
+    subs:[
+      {id:"rb11a", tag:"a", label:"a) It is noon. He ( might miss / might have missed ) the morning bus.", type:"choice", options:["might miss","might have missed"], ans:"might have missed",
+        exp:"과거의 가능성은 might have + 과거분사."},
+      {id:"rb11b", tag:"b", label:"b) \"She may be at home\" means it is ( certain / possible ).", type:"choice", options:["certain","possible"], ans:"possible",
+        exp:"may는 확신이 아니라 가능성(possible)을 나타냅니다."}
+    ]
+  },
+  {
+    id:"rb12", no:"B12", unit:"U27", inst:"Write must or can't",
+    subs:[
+      {id:"rb12a", tag:"a", label:"a) Ana is in Seoul right now. That girl here in Busan ______ be Ana.", type:"text", placeholder:"must 또는 can't", ansLabel:"can't",
+        check:function(v){ const t=s4flat(v); return t==="cant"||t==="cannot"; },
+        exp:"가능성을 배제할 때는 can't — Can't rules something out."},
+      {id:"rb12b", tag:"b", label:"b) You have worked all night. You ______ be tired.", type:"text", placeholder:"must 또는 can't", ansLabel:"must",
+        check:function(v){ return s4flat(v)==="must"; },
+        exp:"증거로부터 강하게 추론할 때는 must — Must shows a strong conclusion."}
+    ]
+  },
+  {
+    id:"rb13", no:"B13", unit:"U23", inst:"Use the future continuous form of study",
+    prompt:"At 4 p.m. tomorrow, I ______ in my lesson.",
+    type:"text", placeholder:"예: will be studying", ansLabel:"will be studying",
+    check:function(v){ return s4flat(v)==="willbestudying"; },
+    exp:"will be + -ing는 미래의 특정 시점에 진행 중인 일을 나타냅니다."
+  },
+  {
+    id:"rb14", no:"B14", unit:"U32", inst:"Circle the subjunctive form for a demand",
+    prompt:"We insist that every player ( is / be ) ready at noon.",
+    type:"choice", options:["is","be"], ans:"be",
+    exp:"insist that(요구) 뒤에는 동사원형 be를 씁니다."
+  },
+  {
+    id:"rb15", no:"B15", unit:"U31", inst:"Use should, should have, or should not have once each",
+    subs:[
+      {id:"rb15a", tag:"a", label:"a) You look tired; you ______ rest now.", type:"choice", options:["should","should have","should not have"], ans:"should",
+        exp:"지금에 대한 조언은 should + 동사원형."},
+      {id:"rb15b", tag:"b", label:"b) I forgot my charger. I ______ packed it.", type:"choice", options:["should","should have","should not have"], ans:"should have",
+        exp:"하지 않은 일에 대한 후회는 should have + 과거분사."},
+      {id:"rb15c", tag:"c", label:"c) I ate too much and felt sick. I ______ eaten so much.", type:"choice", options:["should","should have","should not have"], ans:"should not have",
+        exp:"해 버린 일에 대한 후회는 should not have + 과거분사."}
+    ]
+  }
+];
+
+const S4_RYAN_C1_NAMES = ["Hook","Background","Thesis","Topic sentence","Explanation","Example","Conclusion sentence","Summary","Final thought","Closer"];
+
+const S4_RYAN_C1 = [
+  {id:"rc1_1",  n:1,  where:"Introduction", desc:"Gets the reader's attention.", ans:"Hook",
+    exp:"독자의 관심을 끄는 도입 문장은 Hook."},
+  {id:"rc1_2",  n:2,  where:"Introduction", desc:"Gives general information about the topic.", ans:"Background",
+    exp:"주제에 대한 일반적인 배경 정보는 Background."},
+  {id:"rc1_3",  n:3,  where:"Introduction", desc:"Answers the essay question and gives the main reason(s).", ans:"Thesis",
+    exp:"에세이 질문에 답하고 핵심 이유를 제시하는 문장은 Thesis."},
+  {id:"rc1_4",  n:4,  where:"Body", desc:"States this paragraph's main point and reason.", ans:"Topic sentence",
+    exp:"본론 문단의 주장과 이유를 밝히는 첫 문장은 Topic sentence."},
+  {id:"rc1_5",  n:5,  where:"Body", desc:"Explains how or why the reason supports the main point.", ans:"Explanation",
+    exp:"이유가 어떻게 주장을 뒷받침하는지 풀어 쓰는 부분은 Explanation."},
+  {id:"rc1_6",  n:6,  where:"Body", desc:"Gives a specific situation that supports the reason.", ans:"Example",
+    exp:"이유를 뒷받침하는 구체적인 상황은 Example."},
+  {id:"rc1_7",  n:7,  where:"Body", desc:"Wraps up this paragraph's main point.", ans:"Conclusion sentence",
+    exp:"본론 문단의 요점을 정리하는 문장은 Conclusion sentence."},
+  {id:"rc1_8",  n:8,  where:"Conclusion", desc:"Restates the main ideas in different words.", ans:"Summary",
+    exp:"핵심 내용을 다른 말로 다시 정리하는 부분은 Summary."},
+  {id:"rc1_9",  n:9,  where:"Conclusion", desc:"Adds a smaller, related opinion.", ans:"Final thought",
+    exp:"주제와 관련된 작은 의견을 덧붙이는 부분은 Final thought."},
+  {id:"rc1_10", n:10, where:"Conclusion", desc:"Ends with a hope, wish, or something to think about.", ans:"Closer",
+    exp:"희망·바람·생각할 거리로 끝맺는 문장은 Closer."}
+];
+
+const S4_RYAN_C2_PARAS = [
+  {k:"A", t:"Working with a partner can help students understand difficult ideas."},
+  {k:"B", t:"Explaining their thinking allows partners to notice gaps and compare approaches."},
+  {k:"C", t:"For example, two students explain different ways to solve a puzzle and correct a step they missed."},
+  {k:"D", t:"Therefore, thoughtful collaboration can deepen understanding."}
+];
+
+const S4_RYAN_C2 = [
+  {id:"rc2_topic", label:"Topic sentence", ans:"A", exp:"문단의 핵심 주장이므로 A."},
+  {id:"rc2_exp",   label:"Explanation", ans:"B", exp:"왜 도움이 되는지 설명하는 문장이므로 B."},
+  {id:"rc2_ex",    label:"Example", ans:"C", exp:"For example로 시작하는 구체적인 사례므로 C."},
+  {id:"rc2_conc",  label:"Conclusion sentence", ans:"D", exp:"Therefore로 마무리하는 결론 문장이므로 D."}
+];
+
+const S4_RYAN_C3 = [
+  {id:"rc3_1", label:"C3-1",
+    q:"1. Which thesis gives two different reasons?",
+    options:[
+      {k:"A", t:"A. Partner work can improve understanding and develop cooperation."},
+      {k:"B", t:"B. Students sometimes sit together in the classroom."}
+    ],
+    ans:"A",
+    exp:"질문에 답하면서 두 가지 이유(이해 향상 + 협동심)를 제시한 A."},
+  {id:"rc3_2", label:"C3-2",
+    q:"2. Which example supports the reason in the paragraph above?",
+    options:[
+      {k:"A", t:"A. For example, two students use matching pencil cases."},
+      {k:"B", t:"B. For example, one student explains a fraction model and helps the other understand it."}
+    ],
+    ans:"B",
+    exp:"한 학생이 다른 학생의 이해를 도와준다는 구체적인 사례는 B."},
+  {id:"rc3_3", label:"C3-3",
+    q:"3. Which reason should Body Paragraph 2 develop?",
+    options:[
+      {k:"A", t:"A. Understanding difficult ideas more clearly."},
+      {k:"B", t:"B. Learning to share responsibilities fairly."}
+    ],
+    ans:"B",
+    exp:"Thesis의 두 번째 이유인 협동(cooperation)을 이어받는 B."},
+  {id:"rc3_4", label:"C3-4",
+    q:"4. Which closer fits this essay?",
+    options:[
+      {k:"A", t:"A. I hope students become thoughtful partners who help each other learn."},
+      {k:"B", t:"B. I hope classrooms get more comfortable chairs."}
+    ],
+    ans:"A",
+    exp:"주제와 관련된 희망으로 끝맺는 A."}
+];
+
+/* 프로필별 데이터 선택 — 윤아(2 Top) / 윤서(4 Ace) */
+let S4_VOCAB = S4_YUNA_VOCAB, S4_GRAMMAR = S4_YUNA_GRAMMAR;
+let S4_C1_NAMES = S4_YUNA_C1_NAMES, S4_C1 = S4_YUNA_C1;
+let S4_C2_PARAS = S4_YUNA_C2_PARAS, S4_C2 = S4_YUNA_C2, S4_C3 = S4_YUNA_C3;
+
+function s4Meta(){
+  if(CUR==='ryan'){
+    return {
+      title:'세션 4 테스트 (4 Ace)',
+      badge:'TWINKLE / FICTION · 4 ACE · SESSION 4, 2026',
+      bLead:'Grammar in Use Intermediate, Units 23–32 · 보기 중 하나를 탭하거나, 빈칸·줄에 직접 써 넣으세요.',
+      c3Lead:'Practice question: Why should students sometimes work with a partner?',
+      bRange:'B1–B15'
+    };
+  }
+  return {
+    title:'세션 4 테스트 (2 Top)',
+    badge:'TWINKLE / FICTION · 2 TOP · SESSION 4, 2026',
+    bLead:'Grammar Hammer 3 · Volume 4 (Units 1–10) · 보기 중 하나를 탭하거나, 빈칸·줄에 직접 써 넣으세요.',
+    c3Lead:'Practice question: What is a good way to relax after school?',
+    bRange:'B1–B14'
+  };
+}
 
 /* ------------------------------ 정규화 / 문항 목록 ------------------------------ */
 function s4norm(s){
@@ -1439,6 +1831,17 @@ function s4ItemOk(id){
 let S4 = { answers:{}, graded:false, filter:false, tab:"A", at:0, retry:false, redoIds:[], redoAns:{} };
 
 function s4Load(){
+  /* 프로필별 시험지 선택 (윤아 2 Top / 윤서 4 Ace) + 캐시 초기화 */
+  const R = (CUR==='ryan');
+  S4_VOCAB = R ? S4_RYAN_VOCAB : S4_YUNA_VOCAB;
+  S4_GRAMMAR = R ? S4_RYAN_GRAMMAR : S4_YUNA_GRAMMAR;
+  S4_C1_NAMES = R ? S4_RYAN_C1_NAMES : S4_YUNA_C1_NAMES;
+  S4_C1 = R ? S4_RYAN_C1 : S4_YUNA_C1;
+  S4_C2_PARAS = R ? S4_RYAN_C2_PARAS : S4_YUNA_C2_PARAS;
+  S4_C2 = R ? S4_RYAN_C2 : S4_YUNA_C2;
+  S4_C3 = R ? S4_RYAN_C3 : S4_YUNA_C3;
+  S4_TITLE = s4Meta().title;
+  S4_ALL = null; S4_MAP = null;
   const raw = lsGet(K.s4, null);
   S4 = { answers:{}, graded:false, filter:false, tab:"A", at:0, retry:false, redoIds:[], redoAns:{} };
   if(raw && typeof raw==='object'){
@@ -1529,6 +1932,16 @@ function s4Progress(){
   let done = 0;
   s4All().forEach(function(x){ if(s4raw(x.id)!=='') done++; });
   return { done:done, total:s4All().length };
+}
+/* A/B/C 문항 수 (시험지마다 다름: 윤아 30·31·17 / 윤서 30·26·18) */
+function s4Counts(){
+  const c = { A:0, B:0, C:0 };
+  s4All().forEach(function(x){ c[x.sec]++; });
+  return c;
+}
+function s4SummaryLine(){
+  const c = s4Counts();
+  return '단어 '+c.A+' · 문법 '+c.B+' · 에세이 '+c.C;
 }
 function s4Stats(){
   const st = { A:[0,0], B:[0,0], C:[0,0] };
@@ -1683,7 +2096,7 @@ function s4ViewB(){
     return s4ItemWrap(q.id, "B", inner, "정답 <b>"+esc(q.ansLabel||q.ans)+"</b> · "+q.exp);
   }).join("");
   return '<div class="s4sec"><h2>B. SENTENCE &amp; GRAMMAR PRACTICE</h2>'+
-    '<p class="lead">Grammar Hammer 3 · Volume 4 (Units 1–10) · 보기 중 하나를 탭하거나, 빈칸·줄에 직접 써 넣으세요.</p>'+
+    '<p class="lead">'+esc(s4Meta().bLead)+'</p>'+
     groups+'</div>';
 }
 
@@ -1721,7 +2134,7 @@ function s4ViewC(){
       '<div class="s4parabox">'+paras+'</div>'+
       '<p class="lead">문단의 각 부분이 A–D 중 어디인지 고르세요.</p>'+ c2 + '</div>'+
     '<div class="s4sec"><h2>C3. Choose the stronger essay component</h2>'+
-      '<p class="lead">Practice question: What is a good way to relax after school?</p>'+ c3 + '</div>';
+      '<p class="lead">'+esc(s4Meta().c3Lead)+'</p>'+ c3 + '</div>';
 }
 
 /* ------------------------------ 채점 결과 ------------------------------ */
@@ -1759,7 +2172,7 @@ function s4ResultHTML(){
       '<div class="stat"><b>'+st.C[0]+'/'+st.C[1]+'</b><span>C 에세이</span></div>'+
     '</div>'+
     '<div class="s4sec"><h2>파트별 점수</h2>'+setRows+
-      '<div class="partrow"><span class="nm">B. 문법 (B1–B14)</span><span class="dt">'+st.B[0]+' / '+st.B[1]+'</span></div>'+
+      '<div class="partrow"><span class="nm">B. 문법 ('+esc(s4Meta().bRange)+')</span><span class="dt">'+st.B[0]+' / '+st.B[1]+'</span></div>'+
       '<div class="partrow"><span class="nm">C. 에세이 (C1–C3)</span><span class="dt">'+st.C[0]+' / '+st.C[1]+'</span></div>'+
     '</div>'+
     '<div class="s4sec"><h2>틀린 문제 '+wrongs.length+'개</h2>'+wrongList+'</div>';
@@ -1780,11 +2193,6 @@ function s4FooterNav(){
 }
 
 function viewS4(){
-  if(CUR!=='yuna'){
-    return '<h1 class="headline">세션 4 테스트</h1>'+
-      '<p class="sub" style="margin-bottom:14px">윤아(Grace) 프로필에서 여는 시험이에요.</p>'+
-      '<div class="card"><button class="btn primary block" data-act="setProfile" data-val="yuna">👧 윤아 프로필로 바꾸기</button></div>';
-  }
   if(S4.tab==='R' && !S4.graded) S4.tab = 'A';
   const p = s4Progress();
   const sc = S4.graded ? s4Score() : null;
@@ -1795,12 +2203,12 @@ function viewS4(){
     {v:"R", t:"결과"}
   ];
   const head = '<div class="s4head card">'+
-      '<span class="s4badge">TWINKLE / FICTION · 2 TOP · SESSION 4, 2026</span>'+
+      '<span class="s4badge">'+esc(s4Meta().badge)+'</span>'+
       '<div class="s4toprow">'+
         '<h1 class="headline">세션 4 테스트</h1>'+
         '<span class="pill mid" id="s4Pill">진행 '+p.done+' / '+p.total+'</span>'+
       '</div>'+
-      '<p class="sub">Week 10 · Extra Practice — 단어 30 · 문법 31 · 에세이 17</p>'+
+      '<p class="sub">Week 10 · Extra Practice — '+esc(s4SummaryLine())+'</p>'+
       '<div class="s4tabs">'+tabs.map(function(t){
         return '<button class="'+(S4.tab===t.v?'on':'')+'" data-act="s4Tab" data-val="'+t.v+'">'+t.t+'</button>';
       }).join("")+'</div>'+
@@ -1871,7 +2279,7 @@ function s4Grade(){
   toast('채점했어요 · 정답 '+sc.ok+'/'+sc.total+' ('+sc.pct+'점)');
 }
 function s4ResetAsk(){
-  confirmModal('세션 4 테스트 초기화', '답한 78문항과 채점 결과를 모두 지웁니다. 되돌릴 수 없어요.', '초기화', function(){
+  confirmModal('세션 4 테스트 초기화', '답한 '+s4Progress().total+'문항과 채점 결과를 모두 지웁니다. 되돌릴 수 없어요.', '초기화', function(){
     S4 = { answers:{}, graded:false, filter:false, tab:'A', at:0, retry:false, redoIds:[], redoAns:{} };
     s4SaveNow();
     render();
@@ -1884,9 +2292,9 @@ function s4EntryCard(){
   const p = s4Progress();
   return '<div class="card tight" style="display:flex;gap:11px;align-items:center">'+
     '<div style="font-size:22px;line-height:1">🧪</div>'+
-    '<div style="flex:1;min-width:0"><b style="font-size:14px">세션 4 테스트 (2 Top)</b>'+
-      '<div class="sub">실제 시험지 3장 그대로 · 단어 30 · 문법 31 · 에세이 17</div>'+
-      '<div class="sub" style="font-weight:800;color:#3355c9">'+(p.done ? ('진행 '+p.done+' / '+p.total) : '78문항')+'</div></div>'+
+    '<div style="flex:1;min-width:0"><b style="font-size:14px">'+esc(s4Meta().title)+'</b>'+
+      '<div class="sub">실제 시험지 그대로 · '+esc(s4SummaryLine())+'</div>'+
+      '<div class="sub" style="font-weight:800;color:#3355c9">'+(p.done ? ('진행 '+p.done+' / '+p.total) : p.total+'문항')+'</div></div>'+
     '<button class="btn small primary" data-act="s4Open">풀기</button>'+
   '</div>';
 }
@@ -1896,15 +2304,15 @@ function s4HomeCard(){
   const p = s4Progress();
   const sc = S4.graded ? s4Score() : null;
   const line = (p.done===0)
-    ? '아직 안 풀었어요 · 78문항'
+    ? '아직 안 풀었어요 · '+p.total+'문항'
     : (sc ? '지난 기록 정답 '+sc.ok+'/'+sc.total+' ('+sc.pct+'점)'
           : '이어서 풀기 · '+p.done+'/'+p.total+' 답함');
   return '<div class="s4card" data-act="s4Open" role="button" tabindex="0">'+
     '<div class="s4card-i">🧪</div>'+
     '<div class="s4card-t">'+
       '<span class="s4card-k">WEEK 10 · EXTRA PRACTICE</span>'+
-      '<b>세션 4 테스트 (2 Top)</b>'+
-      '<span>단어 매칭 30 · 문법 31 · 에세이 17 — 학교 시험지 그대로</span>'+
+      '<b>'+esc(s4Meta().title)+'</b>'+
+      '<span>'+esc(s4SummaryLine())+' — 학교 시험지 그대로</span>'+
       '<span class="s4card-p">'+line+'</span>'+
     '</div>'+
     '<span class="s4card-go">'+(p.done?'이어서':'시작')+' →</span>'+
@@ -3152,7 +3560,7 @@ function viewHome(){
   const setsHtml = db.sets.map(s=>{
     const on = S.sel.indexOf(s.id)>=0;
     return '<button class="chip '+(on?'on':'')+'" data-act="toggleSet" data-id="'+s.id+'">'+
-      esc(s.name)+(on?' ✓':'')+'</button>';
+      esc(s.name)+(s.isNew?' <b style="color:#1f8a4c">NEW</b>':'')+(on?' ✓':'')+'</button>';
   }).join('');
 
   const hist = results.slice(0,5).map(r=>{
@@ -3177,7 +3585,7 @@ function viewHome(){
     : '실제 시험지 그대로 — 발음 받아쓰기부터 보너스 문법까지';
   const setNote = isRyan
     ? '기본은 이번 주 범위 <b>Vocabulary S4W9</b> 세트예요. 10단어 중 매번 랜덤으로 8단어 + 보너스 1단어가 출제됩니다.'
-    : '선택한 세트의 단어로 모의고사를 봅니다. 기본은 이번 주 <b>Week 9</b> 세트예요.';
+    : '선택한 세트의 단어로 모의고사를 봅니다. 기본은 이번 주 <b>4-10</b> 세트예요.';
 
   return ''+
   (function(){
@@ -3201,7 +3609,7 @@ function viewHome(){
     '<div style="height:14px"></div>'+
     '<button class="btn block" data-act="quickExam" style="background:#fff;color:var(--blue-d);border:0">📝 실전 모의고사 바로 시작</button>'+
   '</section>'+
-  (isRyan ? tpHomeCard() : s4HomeCard())+
+  (isRyan ? (tpHomeCard()+s4HomeCard()) : s4HomeCard())+
 
   '<div class="tiles" style="margin-bottom:6px">'+
     '<button class="tile" data-act="tab" data-tab="practice" data-mode="spelling"><span class="ico">🔊</span><b>스펠링 받아쓰기</b><span>발음만 듣고 철자 연습</span></button>'+
@@ -3322,6 +3730,7 @@ function viewRyanExamSetup(){
     '품사는 <b>n. / noun</b>, <b>v. / verb</b>, <b>adj. / adjective</b>, <b>adv. / adverb</b>, <b>phr.v / phrasal verb</b> 모두 인정돼요. 뜻·예문은 자동 채점 후 직접 고칠 수 있어요.</div>'+
   '</div>'+
   tpEntryCard();
+  s4EntryCard();
 }
 
 /* ------------------------------ 시험 출제 ------------------------------ */
@@ -4538,7 +4947,7 @@ function viewManage(){
       '<div style="display:flex;align-items:flex-start;gap:10px">'+
         '<div style="font-size:26px;line-height:1.1">'+SET_EMOJI[i%SET_EMOJI.length]+'</div>'+
         '<div style="flex:1;min-width:0">'+
-          '<div style="font-weight:900;font-size:15.5px;line-height:1.35">'+esc(s.name)+'</div>'+
+          '<div style="font-weight:900;font-size:15.5px;line-height:1.35">'+esc(s.name)+(s.isNew?' <b style="color:#1f8a4c;font-size:12px">NEW</b>':'')+'</div>'+
           '<div class="sub" style="margin-top:3px">'+esc(s.note||'')+(s.note?' · ':'')+'<b>단어 '+s.words.length+'개</b></div>'+
         '</div>'+
       '</div>'+
@@ -4835,7 +5244,7 @@ function settingsModal(){
     '음성: '+(Speech.ok?'지원됨 (en-US)':'이 브라우저는 음성을 지원하지 않아요')+'<br>'+
     '자동 저장: '+(STORAGE_OK?'켜짐 (이 기기 브라우저에 저장)':'차단됨 — Chrome·Safari로 열어 주세요')+'<br>'+
     '저장 위치: '+esc(K.data)+'<br>'+
-    '<span style="font-size:11.5px;opacity:.8">앱 버전: 2026-12-06 · 윤아+윤서 통합 v4 (윤서 세션 테스트 대비)</span></div>'+
+    '<span style="font-size:11.5px;opacity:.8">앱 버전: 2026-12-10 · 윤아 4-10 + 윤서 세션4 Extra Practice v5</span></div>'+
     '<div style="height:14px"></div>'+
     '<button class="btn primary block" data-act="closeModal">닫기</button>');
 }
@@ -4983,7 +5392,7 @@ const ACT = {
   resetAll(){
     const isRyan = CUR==='ryan';
     confirmModal('기본 단어장으로 복원', prof().name+' 님의 세트와 단어가 모두 사라지고 '+
-      (isRyan?'기본 2세트(Vocabulary S4W9 · 2026/11/30 기출)':'기본 3세트')+'로 돌아갑니다.', '복원', function(){
+      (isRyan?'기본 2세트(Vocabulary S4W9 · 2026/11/30 기출)':'기본 4세트(4-10 · Week 9 · Week 7 A/B)')+'로 돌아갑니다.', '복원', function(){
       db = isRyan ? seedDBRyan() : seedDB();
       S.sel = [db.sets[0].id]; prefs.lastSet = S.sel[0];
       saveDB(); savePrefs(); render(); toast('복원했어요.');
