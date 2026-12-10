@@ -313,6 +313,45 @@ details.list[open]>summary::after{transform:rotate(180deg)}
 .w-grade button.grade-ok.picked{background:var(--ok);border-color:var(--ok)}
 .w-grade button.grade-no.picked{background:var(--seal);border-color:var(--seal)}
 .w-grade button:disabled:not(.picked){opacity:.45}
+
+/* --- 퀴즈 집중 모드 (문제 풀이 중 학습 카드·급수 한자 비노출) --- */
+body.quiz-active .study,
+body.quiz-active .write,
+body.quiz-active .list{display:none !important}
+body.quiz-active main{grid-template-columns:minmax(0,680px);justify-content:center}
+body.quiz-active .quiz{grid-column:1;grid-row:1}
+.q-quit{border:1px solid var(--line-strong);background:transparent;color:var(--ink-3);border-radius:999px;padding:3px 9px;font-size:11px;min-height:0;cursor:pointer}
+
+/* --- 객관식·주관식 피드백 및 5일 이상 기록 --- */
+.fb-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0;position:relative;z-index:1}
+.fb-stat{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:9px 6px;text-align:center}
+.fb-stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums;line-height:1.2}
+.fb-stat span{display:block;font-size:11px;color:var(--ink-3);margin-top:2px}
+.fb-stat.ok b{color:var(--ok)}
+.fb-stat.no b{color:var(--seal)}
+.fb-items{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;position:relative;z-index:1}
+.fb-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:10px;padding:5px 9px;font-size:12px;background:var(--card)}
+.fb-chip.ok{border-color:var(--ok);background:rgba(46,110,94,.08)}
+.fb-chip.no{border-color:var(--seal);background:var(--seal-soft)}
+.fb-chip b{font-family:Hahmlet,"Noto Serif KR",serif;font-size:15px;font-weight:400}
+.fb-chip em{font-style:normal;font-size:11px;color:var(--ink-2)}
+.fb-chip i{font-style:normal;font-weight:700}
+.fb-chip.ok i{color:var(--ok)}
+.fb-chip.no i{color:var(--seal)}
+.fb-history{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line-strong);position:relative;z-index:1}
+.fb-hist-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.fb-hist-head b{font-size:13px;color:var(--ink)}
+.fb-hist-head span{font-size:11px;color:var(--ink-3)}
+.fb-day{border:1px solid var(--line);border-radius:12px;background:var(--paper2);margin-bottom:7px;overflow:hidden}
+.fb-day summary{list-style:none;cursor:pointer;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+.fb-day summary::-webkit-details-marker{display:none}
+.fb-day-date{font-weight:700;color:var(--ink)}
+.fb-day-stat{font-size:11.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.fb-day-body{padding:0 11px 10px;display:flex;flex-direction:column;gap:8px}
+.fb-rec{border-top:1px solid var(--line);padding-top:7px}
+.fb-rec-head{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--ink-2);margin-bottom:5px}
+.fb-rec-head b{color:var(--ink)}
+.fb-empty{font-size:12px;color:var(--ink-3);margin:4px 0 0;line-height:1.5}
 </style>
 </head>
 <body>
@@ -454,10 +493,11 @@ details.list[open]>summary::after{transform:rotate(180deg)}
             <button class="ghost" id="startRetry" type="button" disabled>틀린 한자만 다시 풀기 (0)</button>
             <button class="ghost" id="startRetryWrite" type="button" disabled>틀린 한자 쓰기 다시 풀기 (0)</button>
           </div>
+          <div id="quizHistoryBox" class="fb-history"></div>
         </div>
 
         <div id="quizBody" hidden>
-          <div class="q-head"><span id="qProgress">1 / 10</span><span id="qScore">맞힌 0문제</span></div>
+          <div class="q-head"><span id="qProgress">1 / 10</span><span id="qScore">맞힌 0문제</span><button class="q-quit" id="qQuit" type="button">그만 풀기</button></div>
           <div class="q-prompt" id="qPrompt"></div>
           <div class="q-dir" id="qDir"></div>
           <div class="q-options" id="qOptions"></div>
@@ -466,7 +506,7 @@ details.list[open]>summary::after{transform:rotate(180deg)}
         </div>
 
         <div id="writeBody" hidden>
-          <div class="q-head"><span id="wProgress">1 / 10</span><span id="wScore">맞힌 0문제</span></div>
+          <div class="q-head"><span id="wProgress">1 / 10</span><span id="wScore">맞힌 0문제</span><button class="q-quit" id="wQuit" type="button">그만 풀기</button></div>
           <div class="w-reading"><span class="hun" id="wHun">겨를</span><span class="eum" id="wEum">가</span></div>
           <div class="w-clue" id="wClue"></div>
           <div class="q-dir">빈칸에 들어갈 한자를 십자 칸에 써 보세요</div>
@@ -525,6 +565,86 @@ const ssSet = (k,v) => { try{ sessionStorage.setItem(k,v); }catch(e){} };
 const cp = (ch) => 'U+' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4,'0');
 const learnedKey = (it, g) => 'hanja_' + (g || gid) + '_' + cp(it.h);
 const wrongKey   = (it, g) => 'hanjaquiz_wrong_' + (g || gid) + '_' + cp(it.h);
+const HIST_KEY   = 'hanjaquiz_history_v1';
+
+function todayStr(){
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return y + '-' + m + '-' + day;
+}
+function loadHistory(){
+  try{
+    const raw = load(HIST_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  }catch(e){ return []; }
+}
+function saveQuizRecord(entry){
+  const list = loadHistory();
+  list.unshift(entry);
+  // 날짜 기준 최소 5일(여유있게 30일) 분량 유지
+  const dates = [];
+  const kept = [];
+  for(let i = 0; i < list.length; i++){
+    const dt = list[i] && list[i].date;
+    if(!dt) continue;
+    if(dates.indexOf(dt) < 0) dates.push(dt);
+    if(dates.length <= 30 && kept.length < 150) kept.push(list[i]);
+  }
+  store(HIST_KEY, JSON.stringify(kept));
+}
+function escHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function renderHistoryHtml(limitDays){
+  const list = loadHistory();
+  if(!list.length){
+    return '<div class="fb-hist-head"><b>학습 피드백 기록</b><span>최소 5일 분량 보관</span></div>' +
+           '<p class="fb-empty">아직 푼 퀴즈 기록이 없어요. 객관식이나 한자 쓰기를 풀면 날짜별로 맞은 개수·틀린 개수와 오답 한자가 최소 5일 이상 쌓입니다.</p>';
+  }
+  const byDate = {};
+  const order = [];
+  list.forEach(rec => {
+    if(!rec || !rec.date) return;
+    if(!byDate[rec.date]){ byDate[rec.date] = []; order.push(rec.date); }
+    byDate[rec.date].push(rec);
+  });
+  order.sort((a, b) => b.localeCompare(a));
+  const showDays = order.slice(0, Math.max(5, limitDays || 14));
+  let html = '<div class="fb-hist-head"><b>날짜별 퀴즈 피드백 (' + order.length + '일 기록)</b><span>최소 5일 이상 보관</span></div>';
+  showDays.forEach((dt, idxDay) => {
+    const recs = byDate[dt];
+    let totOk = 0, totNo = 0, mcCnt = 0, wrCnt = 0;
+    recs.forEach(r => {
+      totOk += (r.correct || 0);
+      totNo += (r.wrong || 0);
+      if(r.kind === '주관식') wrCnt++; else mcCnt++;
+    });
+    const kindLabel = [mcCnt ? '객관식 ' + mcCnt + '회' : '', wrCnt ? '주관식 ' + wrCnt + '회' : ''].filter(Boolean).join(' · ');
+    html += '<details class="fb-day"' + (idxDay === 0 ? ' open' : '') + '>' +
+      '<summary><span class="fb-day-date">' + escHtml(dt) + '</span>' +
+      '<span class="fb-day-stat">' + kindLabel + ' · 맞음 ' + totOk + ' / 틀림 ' + totNo + '</span></summary>' +
+      '<div class="fb-day-body">';
+    recs.forEach(r => {
+      const itemsHtml = (r.items || []).map(it =>
+        '<span class="fb-chip ' + (it.ok ? 'ok' : 'no') + '">' +
+        '<i>' + (it.ok ? '○' : '✕') + '</i>' +
+        '<b>' + escHtml(it.h) + '</b>' +
+        '<em>' + escHtml(it.m + ' ' + it.r) + '</em>' +
+        '</span>'
+      ).join('');
+      html += '<div class="fb-rec">' +
+        '<div class="fb-rec-head"><span><b>' + escHtml(r.kind) + '</b> · ' + escHtml(r.gradeName || '') + '</span>' +
+        '<span>맞음 ' + (r.correct || 0) + ' · 틀림 ' + (r.wrong || 0) + ' / ' + (r.total || 0) + '</span></div>' +
+        '<div class="fb-items">' + itemsHtml + '</div>' +
+      '</div>';
+    });
+    html += '</div></details>';
+  });
+  return html;
+}
 
 /* ---------- 상태 ---------- */
 let gid = ssGet('hanja_grade');
@@ -806,11 +926,13 @@ function updateQuizStart(){
   b.textContent = '틀린 한자 쓰기 다시 풀기 (' + w + ')';
   $('quizWho').textContent = DATA[gid].grade + ' · ' + items().length + '자';
   $('quizRange').textContent = DATA[gid].grade + ' ' + items().length + '자';
+  if($('quizHistoryBox')) $('quizHistoryBox').innerHTML = renderHistoryHtml(14);
 }
 
 function resetQuiz(){
   quiz = null;
   wq = null;
+  document.body.classList.remove('quiz-active');
   $('quizBody').hidden = true;
   $('writeBody').hidden = true;
   $('quizResult').hidden = true;
@@ -824,7 +946,9 @@ function startQuiz(mode){
   const picked = shuffle(base).slice(0, Math.min(QUIZ_LEN, base.length));
   wq = null;
   quiz = { mode: mode, i: 0, score: 0, answered: false, total: picked.length,
-           questions: picked.map(makeQuestion) };
+           questions: picked.map(makeQuestion), records: [] };
+  document.body.classList.add('quiz-active');
+  if($('listBox')) $('listBox').open = false;
   $('quizStart').hidden = true;
   $('quizResult').hidden = true;
   $('writeBody').hidden = true;
@@ -875,6 +999,7 @@ function answerQuestion(btn, text){
     btn.classList.add('wrong');
     store(wrongKey(q.it), '1');
   }
+  quiz.records.push({ h: q.it.h, m: q.it.m, r: q.it.r, ok: ok, userAns: text, rightAns: q.ans });
   const fb = $('qFeedback');
   fb.textContent = ok ? '정답이에요!' : '아쉬워요 · 정답은 ‘' + q.ans + '’';
   fb.className = 'q-feedback ' + (ok ? 'good' : 'bad');
@@ -886,6 +1011,21 @@ function answerQuestion(btn, text){
 function showResult(kind){
   const st = kind === 'write' ? wq : quiz;
   if(!st) return;
+  const kindLabel = kind === 'write' ? '주관식' : '객관식';
+  const wrongCnt = st.total - st.score;
+  const rate = st.total ? Math.round((st.score / st.total) * 100) : 0;
+  saveQuizRecord({
+    date: todayStr(),
+    ts: Date.now(),
+    grade: gid,
+    gradeName: DATA[gid].grade,
+    kind: kindLabel,
+    mode: st.mode,
+    total: st.total,
+    correct: st.score,
+    wrong: wrongCnt,
+    items: st.records || []
+  });
   $('quizBody').hidden = true;
   $('writeBody').hidden = true;
   const r = $('quizResult');
@@ -893,17 +1033,32 @@ function showResult(kind){
   const wrongCount = wrongPool().length;
   const msg = st.score === st.total ? '완벽해요!' :
               (st.score >= st.total - 2 ? '아주 잘했어요. 틀린 한자만 한 번 더!' : '틀린 한자를 다시 풀어 볼까요?');
-  const title = kind === 'write' ? '한자 쓰기 퀴즈' : '객관식 퀴즈';
+  const title = kind === 'write' ? '한자 쓰기 퀴즈(주관식)' : '객관식 퀴즈';
+  const chipsHtml = (st.records || []).map(it =>
+    '<span class="fb-chip ' + (it.ok ? 'ok' : 'no') + '">' +
+      '<i>' + (it.ok ? '○' : '✕') + '</i>' +
+      '<b>' + escHtml(it.h) + '</b>' +
+      '<em>' + escHtml(it.m + ' ' + it.r) +
+      (!it.ok && it.userAns ? ' (선택: ' + escHtml(it.userAns) + ')' : '') + '</em>' +
+    '</span>'
+  ).join('');
   r.innerHTML =
     '<div class="result">' +
-      '<p class="score">' + st.score + '<small> / ' + st.total + '</small></p>' +
+      '<p class="score">' + st.score + '<small> / ' + st.total + ' (' + rate + '%)</small></p>' +
       '<p class="quiz-lead">' + title + ' · ' + msg + '</p>' +
+      '<div class="fb-summary">' +
+        '<div class="fb-stat ok"><b>' + st.score + '문제</b><span>맞음</span></div>' +
+        '<div class="fb-stat no"><b>' + wrongCnt + '문제</b><span>틀림</span></div>' +
+        '<div class="fb-stat"><b>' + kindLabel + '</b><span>' + escHtml(DATA[gid].grade) + '</span></div>' +
+      '</div>' +
+      '<div class="fb-items">' + chipsHtml + '</div>' +
       '<div class="quiz-actions">' +
         '<button class="seal-btn" id="retryAll" type="button">' + title + ' 다시 풀기</button>' +
         '<button class="ghost" id="retryWrong" type="button"' + (wrongCount ? '' : ' disabled') + '>' +
           (kind === 'write' ? '틀린 한자 쓰기 다시 풀기' : '틀린 한자만 다시 풀기') + ' (' + wrongCount + ')</button>' +
-        '<button class="ghost" id="quizHome" type="button">퀴즈 처음으로</button>' +
+        '<button class="ghost" id="quizHome" type="button">학습·기록 화면으로</button>' +
       '</div>' +
+      '<div class="fb-history">' + renderHistoryHtml(14) + '</div>' +
     '</div>';
   $('retryAll').addEventListener('click', () => kind === 'write' ? startWriteQuiz('normal') : startQuiz('normal'));
   $('retryWrong').addEventListener('click', () => kind === 'write' ? startWriteQuiz('retry') : startQuiz('retry'));
@@ -1026,7 +1181,9 @@ function startWriteQuiz(mode){
   if(!base.length){ resetQuiz(); return; }
   const picked = shuffle(base).slice(0, Math.min(QUIZ_LEN, base.length));
   quiz = null;
-  wq = { mode: mode, i: 0, score: 0, graded: false, total: picked.length, questions: picked.slice() };
+  wq = { mode: mode, i: 0, score: 0, graded: false, total: picked.length, questions: picked.slice(), records: [] };
+  document.body.classList.add('quiz-active');
+  if($('listBox')) $('listBox').open = false;
   $('quizStart').hidden = true;
   $('quizResult').hidden = true;
   $('quizBody').hidden = true;
@@ -1069,6 +1226,7 @@ function gradeWrite(ok){
   wq.graded = true;
   if(ok){ wq.score++; drop(wrongKey(it)); }
   else { store(wrongKey(it), '1'); showWriteAnswer(true); }
+  wq.records.push({ h: it.h, m: it.m, r: it.r, ok: ok });
   speak(ok ? '맞았어요. ' + it.m + ' ' + it.r : '아쉬워요. 정답은 ' + it.m + ' ' + it.r);
   const fb = $('wFeedback');
   fb.textContent = ok
@@ -1088,6 +1246,8 @@ $('startQuiz').addEventListener('click', () => startQuiz('normal'));
 $('startRetry').addEventListener('click', () => startQuiz('retry'));
 $('startWrite').addEventListener('click', () => startWriteQuiz('normal'));
 $('startRetryWrite').addEventListener('click', () => startWriteQuiz('retry'));
+$('qQuit').addEventListener('click', resetQuiz);
+$('wQuit').addEventListener('click', resetQuiz);
 $('qNext').addEventListener('click', () => {
   if(!quiz) return;
   if(quiz.i + 1 >= quiz.total){ showResult('normal'); }
