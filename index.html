@@ -916,7 +916,8 @@ function esc(s){
 function norm(s){
   return String(s||'')
     .replace(/[\u2018\u2019\u02BC`]/g,"'")
-    .replace(/[.,!?;:"“”]/g,'')
+    /* 구두점은 지우지 않고 공백으로 바꾼다 — "to rip,to slice" → "to rip to slice" */
+    .replace(/[.,!?;:"“”\/\\()[\]{}<>|~]+/g,' ')
     .replace(/\s+/g,' ')
     .trim()
     .toLowerCase();
@@ -960,13 +961,17 @@ function diffHTML(target, given){
 /* 영영 뜻 핵심 키워드 */
 const STOP = new Set(('a an the to of in on at for with or and that is are be been being someone something somebody very your you it its from by all not no way this these those as such out off into when what who how can could make makes making become becomes becoming some more most so but if than then there their they he she we i us them his her have has do does did one thing things other another usually always etc especially because done said get got gets doing will would should may might must also just even still about over through between during without within against').split(' '));
 
+/* 토큰화: 공백뿐 아니라 쉼표·마침표·세미콜론·슬래시 등 구두점에서도 나눈다 */
+function splitTokens(s){
+  return String(s||'').split(/[\s,.;:!?\/\\|]+/).filter(Boolean);
+}
 function keywords(def){
-  return norm(def).split(' ').filter(w=>w && !STOP.has(w) && w.length>1);
+  return splitTokens(norm(def)).filter(w=>w && !STOP.has(w) && w.length>1);
 }
 function kwStats(def, answer){
   const kws = Array.from(new Set(keywords(def)));
   const ans = norm(answer);
-  const ansTokens = ans.split(' ').filter(Boolean);
+  const ansTokens = splitTokens(ans);
   const used = new Set();
   const hit = [], miss = [];
   kws.forEach(k=>{
