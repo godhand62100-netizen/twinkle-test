@@ -517,13 +517,68 @@ function W(word, pos, def, example, ko, emoji, conj){
 
 /* 빌드에 새 기본 세트를 넣을 때마다 이 번호를 올립니다.
    기존 기기(저장된 단어장이 있는 태블릿·폰)에도 새 세트가 한 번만 반영됩니다. */
-const BUILTIN_REV = 2;
+const BUILTIN_REV = 3;
 /* 이번 개정에서 새로 들어온 세트 id — 기존 기기에는 이 세트만 추가합니다.
    (예전에 사용자가 지운 다른 세트가 되살아나지 않도록) */
-const BUILTIN_NEW_IDS = { 2:['set_wk10'] };
+const BUILTIN_NEW_IDS = { 2:['set_wk10'], 3:['set_wk10','set_wk11'] };
+
+/* 윤서(Ryan) 기본 세트 개정 번호 — 윤서 쪽에 새 세트를 넣을 때마다 올립니다.
+   (윤아·윤서는 저장 키와 기본 세트가 따로라 개정 번호도 따로 둡니다) */
+const RYAN_BUILTIN_REV = 1;
+const RYAN_BUILTIN_NEW_IDS = { 1:['set_ryan_4_10'] };
 
 /* ---------- 윤아(Grace) 기본 세트 ---------- */
 function seedDB(){
+  /* 2026-12-13 추가 — TWINKLE VOCABULARY 4-11 (p.118 · 다음 주 시험 대비 10단어) */
+  const wk11 = {
+    id:'set_wk11',
+    isNew:true,
+    name:'TWINKLE VOCABULARY 4-11',
+    note:'Session 4 · Week 11 · 10단어 · Fill in the blanks',
+    words:[
+      W("function","Noun","the purpose of something",
+        "The function of a pencil sharpener is to make a pencil sharp again.",
+        "기능, 역할","⚙️",
+        ["The ____ (function) of a pencil sharpener is to make a pencil sharp again.","function"]),
+      W("conversation","Noun","a time when people are talking, a talk",
+        "My mom and I had a long conversation about my new school.",
+        "대화, 이야기","💬",
+        ["My mom and I had a long ____ (conversation) about my new school.","conversation"]),
+      W("either","Adverb","this or that",
+        "You can take either the bus or the subway to get to school.",
+        "둘 중 하나, 어느 쪽이든","🔀",
+        ["You can take ____ (either) the bus or the subway to get to school.","either"]),
+      W("altitude","Noun","how high something is",
+        "The airplane climbed to a high altitude, and the houses below looked like tiny dots.",
+        "고도, 높이","✈️",
+        ["The airplane climbed to a high ____ (altitude), and the houses below looked like tiny dots.","altitude"]),
+      W("jungle","Noun","a area of land with lots of trees",
+        "Lots of wild animals, like monkeys and tigers, live in the jungle.",
+        "정글, 밀림","🌴",
+        ["Lots of wild animals, like monkeys and tigers, live in the ____ (jungle).","jungle"]),
+      W("judge","Verb","to say how good or bad something is",
+        "The teacher judged the science fair projects and chose the most creative one.",
+        "판단하다, 평가하다","⚖️",
+        ["The teacher ____ (judge) the science fair projects and chose the most creative one.","judged"]),
+      W("demand","Verb","to ask for something forcefully",
+        "The angry customers demanded their money back for the broken toy.",
+        "요구하다, 강력히 청구하다","🗣️",
+        ["The angry customers ____ (demand) their money back for the broken toy.","demanded"]),
+      W("responsible","Adjective","being in charge of something",
+        "My older sister is responsible for feeding our dog every morning.",
+        "책임이 있는, 담당하는","🧑‍💼",
+        ["My older sister is ____ (responsible) for feeding our dog every morning.","responsible"]),
+      W("punish","Verb","to make someone suffer for their bad behavior",
+        "The coach punished the players who came late to practice.",
+        "벌주다, 처벌하다","🚨",
+        ["The coach ____ (punish) the players who came late to practice.","punished"]),
+      W("reside","Verb","to live somewhere",
+        "Penguins reside in very cold places like Antarctica.",
+        "거주하다, 살다","🐧",
+        ["Penguins ____ (reside) in very cold places like Antarctica.","reside"])
+    ]
+  };
+
   /* 2026-12-10 추가 — TWINKLE VOCABULARY 4-10 (twin.kle 단어장 10단어) */
   const wk10 = {
     id:'set_wk10',
@@ -678,11 +733,61 @@ function seedDB(){
     ]
   };
 
-  return { v:2, rev:BUILTIN_REV, sets:[wk10, wk9, wk7a, wk7b] };
+  return { v:2, rev:BUILTIN_REV, sets:[wk11, wk10, wk9, wk7a, wk7b] };
 }
 
 /* ---------- 윤서(Ryan) 기본 2세트 ---------- */
 function seedDBRyan(){
+  /* 2026-12-13 추가 — VOCABULARY PRACTICE 4-10 (p.94 · WEEK 11 시험 대비 10단어) */
+  const wk4_10 = {
+    id:'set_ryan_4_10',
+    isNew:true,
+    name:'VOCABULARY PRACTICE 4-10 · Week 11',
+    note:'twin.kle 단어장 · 10단어 · Word 8 + Bonus 1 출제',
+    words:[
+      W("sentient","Adjective","conscious; able to think",
+        "In the story, the robot becomes sentient and starts to think and feel like a human.",
+        "지각 있는, 의식이 있는","🧠",
+        ["In the story, the robot becomes ____ (sentient) and starts to think and feel like a human.","sentient"]),
+      W("query","Noun","a question; an inquiry",
+        "The teacher answered every query from the curious students.",
+        "질문, 문의","❓",
+        ["The teacher answered every ____ (query) from the curious students.","query"]),
+      W("embrace","Verb","to happily accept",
+        "My little brother embraced the idea of getting a puppy right away.",
+        "기꺼이 받아들이다, 포옹하다","🤗",
+        ["My little brother ____ (embrace) the idea of getting a puppy right away.","embraced"]),
+      W("rogue","Adjective","out of control; not following the rules",
+        "The rogue elephant wandered away from the herd and ignored every warning.",
+        "제멋대로인, 규칙을 따르지 않는","🐘",
+        ["The ____ (rogue) elephant wandered away from the herd and ignored every warning.","rogue"]),
+      W("overbearing","Adjective","overly dominating or dictatorial",
+        "The overbearing king told everyone what to do and never listened to their ideas.",
+        "횡포한, 지배하려 드는","👑",
+        ["The ____ (overbearing) king told everyone what to do and never listened to their ideas.","overbearing"]),
+      W("junta","Noun","a small group ruling a country, often after military action",
+        "After the war, a junta of army leaders took control of the country.",
+        "군사 정권, 소수 통치 집단","🪖",
+        ["After the war, a ____ (junta) of army leaders took control of the country.","junta"]),
+      W("interfere","Verb","to be involved; to meddle",
+        "My sister always tries to interfere when my friends and I are playing.",
+        "간섭하다, 끼어들다","🙅",
+        ["My sister always tries to ____ (interfere) when my friends and I are playing.","interfere"]),
+      W("relaxation","Noun","relief from stress; time out",
+        "She spent the weekend at the beach for some well-earned relaxation.",
+        "휴식, 긴장 완화","🛋️",
+        ["She spent the weekend at the beach for some well-earned ____ (relaxation).","relaxation"]),
+      W("ultimate","Adjective","maximum; decisive; conclusive",
+        "Winning the final match was the ultimate goal for our team this year.",
+        "궁극적인, 최고의","🏆",
+        ["Winning the final match was the ____ (ultimate) goal for our team this year.","ultimate"]),
+      W("illegitimate","Adjective","not allowed; not suitable; wrong",
+        "Cheating on the test is an illegitimate way to get a good score.",
+        "부적절한, 인정되지 않는","🚫",
+        ["Cheating on the test is an ____ (illegitimate) way to get a good score.","illegitimate"])
+    ]
+  };
+
   /* 1) 이번 주 실제 시험 범위 — Vocabulary S4W9 (10단어) : 기본 선택 */
   const s4w9 = {
     id:'set_ryan_s4w9',
@@ -759,7 +864,7 @@ function seedDBRyan(){
   };
   ex1130.words[ex1130.words.length-1].bonus = true;
 
-  return { v:1, sets:[s4w9, ex1130] };
+  return { v:2, rev:RYAN_BUILTIN_REV, sets:[wk4_10, s4w9, ex1130] };
 }
 
 /* ------------------------------ 보너스 문법 문제 은행 (24문항 · 윤아 모드) ------------------------------ */
@@ -868,6 +973,22 @@ function syncBuiltinSets(target, seed){
   lsSet(K.data, target);
 }
 
+/* 윤서(Ryan)도 같은 방식으로, 윤서 개정 번호·새 세트 목록만 따로 씁니다. */
+function syncRyanSets(target, seed){
+  if(!target || !Array.isArray(target.sets)) return;
+  if((target.rev||0) >= RYAN_BUILTIN_REV) return;
+  const have = {};
+  target.sets.forEach(s=>{ have[s.id]=true; });
+  const newIds = RYAN_BUILTIN_NEW_IDS[RYAN_BUILTIN_REV] || [];
+  const add = seed.sets.filter(s=>!have[s.id] && newIds.indexOf(s.id)>=0);
+  if(add.length){
+    target.sets = add.concat(target.sets);
+    BUILTIN_ADDED = add[0].id;
+  }
+  target.rev = RYAN_BUILTIN_REV;
+  lsSet(K.data, target);
+}
+
 function loadState(){
   K = keysFor(CUR);
   const seed = (CUR==='ryan') ? seedDBRyan() : seedDB();
@@ -877,6 +998,7 @@ function loadState(){
   /* 기존 저장 데이터에도 새로 추가된 기본 세트를 한 번만 반영 (사용자가 지운 세트는 되살리지 않음) */
   BUILTIN_ADDED = null;
   if(CUR==='yuna') syncBuiltinSets(db, seed);
+  else syncRyanSets(db, seed);
 
   results = lsGet(K.results, []);
   if(!Array.isArray(results)) results = [];
@@ -3637,8 +3759,8 @@ function viewHome(){
     ? 'twin.kle 시험지 그대로 — Word 8 + Bonus 1 · 최대 21/20 (105%)'
     : '실제 시험지 그대로 — 발음 받아쓰기부터 보너스 문법까지';
   const setNote = isRyan
-    ? '기본은 이번 주 범위 <b>Vocabulary S4W9</b> 세트예요. 10단어 중 매번 랜덤으로 8단어 + 보너스 1단어가 출제됩니다.'
-    : '선택한 세트의 단어로 모의고사를 봅니다. 기본은 이번 주 <b>4-10</b> 세트예요.';
+    ? '기본은 이번 주 범위 <b>'+esc(defSet?defSet.name:'')+'</b> 세트예요. 10단어 중 매번 랜덤으로 8단어 + 보너스 1단어가 출제됩니다.'
+    : '선택한 세트의 단어로 모의고사를 봅니다. 기본은 이번 주 <b>'+esc(defSet?defSet.name:'')+'</b> 세트예요.';
 
   return ''+
   (function(){
