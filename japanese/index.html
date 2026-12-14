@@ -486,6 +486,61 @@
   }
   .seg button[aria-pressed="true"]{background:var(--band-fg);color:var(--band)}
   .deck-note{position:relative;margin:11px 0 0;font-size:10.5px;line-height:1.5;text-align:center;color:rgba(246,241,230,.45)}
+  .deck-reset{
+    position:relative;display:block;margin:7px auto 0;padding:5px 12px;border-radius:999px;
+    border:1px dashed rgba(246,241,230,.3);background:transparent;
+    font:inherit;font-size:10.5px;font-weight:600;color:rgba(246,241,230,.72);cursor:pointer;
+  }
+  .deck-reset[hidden]{display:none}
+
+  /* 듣기 방식 전환 (1회 / 3회 반복) */
+  .deck-track{
+    position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px;
+    margin-top:10px;padding:3px;border-radius:13px;
+    border:1px solid rgba(246,241,230,.16);background:rgba(0,0,0,.22);
+  }
+  .deck-track button{
+    display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;
+    padding:7px 6px;border:0;border-radius:10px;background:transparent;
+    color:rgba(246,241,230,.72);font:inherit;font-size:12px;font-weight:700;line-height:1.25;
+    cursor:pointer;transition:background .15s,color .15s;
+  }
+  .deck-track button b{font-weight:800;letter-spacing:-.01em}
+  .deck-track button span{
+    max-width:100%;font-family:var(--mono);font-size:9px;font-weight:400;letter-spacing:.02em;
+    opacity:.68;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .deck-track button[aria-pressed="true"]{background:var(--band-fg);color:var(--band)}
+  .deck-track button[aria-pressed="true"] span{opacity:.7}
+  .screen-foot .rep{
+    flex:0 0 auto;padding:2px 6px;border-radius:999px;
+    border:1px solid rgba(246,241,230,.24);font-size:9.5px;letter-spacing:.06em;
+    color:rgba(246,241,230,.8);
+  }
+  .screen-foot .rep[hidden]{display:none}
+
+  /* 암기장 위쪽 바로 듣기 */
+  .quickplay{display:grid;gap:6px;margin-top:11px}
+  .qp-main{
+    display:flex;align-items:center;gap:10px;width:100%;
+    padding:11px 13px;border-radius:13px;border:1px solid var(--band);
+    background:var(--band);color:var(--band-fg);text-align:left;cursor:pointer;
+    box-shadow:0 12px 26px -20px rgba(30,58,95,.9);
+  }
+  .qp-main:active{opacity:.9}
+  .qp-badge{
+    flex:0 0 auto;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;
+    background:var(--accent);color:#fff;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:-.03em;
+  }
+  .qp-tx{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+  .qp-tx b{font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+  .qp-tx i{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.02em;opacity:.62;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .qp-main svg{flex:0 0 auto;width:20px;height:20px;opacity:.85}
+  .qp-sub{
+    justify-self:start;padding:5px 11px;border-radius:999px;border:1px dashed var(--line-strong);
+    background:transparent;font:inherit;font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer;
+  }
+  .qp-sub span{font-family:var(--mono);font-size:9.5px;opacity:.7;margin-left:4px}
 
   .queue{border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
   .qhead{
@@ -572,6 +627,14 @@
         <button class="tog" data-act="unlearned" aria-pressed="false">안 외운 것만</button>
       </div>
       <p class="note" id="ttsNote" hidden></p>
+      <div class="quickplay">
+        <button class="qp-main" data-act="quick-play" data-v="x3">
+          <span class="qp-badge">3×</span>
+          <span class="qp-tx"><b>3회 반복 듣기</b><i>문장마다 일본어 3번 → 뜻 · 89문장 약 13분</i></span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.4v13.2L19 12z"></path></svg>
+        </button>
+        <button class="qp-sub" data-act="quick-play" data-v="full">1회 이어듣기<span>일본어 → 뜻</span></button>
+      </div>
     </div>
     <div id="listBox"></div>
   </section>
@@ -600,6 +663,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <audio id="plAudio" src="all_phrases.mp3" preload="auto" playsinline aria-hidden="true"></audio>
+<audio id="plAudio3x" src="practice_3x.mp3" preload="auto" playsinline aria-hidden="true"></audio>
 
 
 <script>
@@ -833,6 +897,101 @@
   ];
   var TL_TOTAL = 352.151;
 
+  /* 3회 반복 트랙(practice_3x.mp3) 구간
+     [문장 시작, [1·2·3회차 일본어 시작], 한국어 시작, 문장 끝] (초) */
+  var T3 = [
+    [1.97,[1.97,4.185,6.4],8.215,10.515],
+    [10.515,[10.515,12.405,14.295],15.785,17.77],
+    [17.77,[17.77,19.965,22.16],23.955,26.19],
+    [26.19,[26.19,28.4,30.61],32.42,34.685],
+    [34.685,[34.685,36.565,38.445],39.925,41.8],
+    [41.8,[41.8,44.18,46.56],48.54,50.675],
+    [50.675,[50.675,52.975,55.275],57.175,59.54],
+    [59.54,[59.54,62.54,65.54],68.14,70.74],
+    [70.74,[70.74,73.03,75.32],77.21,79.83],
+    [79.83,[79.83,82.45,85.07],87.29,89.795],
+    [89.795,[89.795,91.91,94.025],95.74,98.15],
+    [98.15,[98.15,99.975,101.8],103.225,104.855],
+    [104.855,[104.855,106.455,108.055],109.255,110.94],
+    [110.94,[110.94,112.54,114.14],115.34,116.98],
+    [116.98,[116.98,118.62,120.26],121.5,123.245],
+    [123.245,[123.245,124.845,126.445],127.645,129.29],
+    [129.29,[129.29,130.915,132.54],133.765,135.4],
+    [135.4,[135.4,137.05,138.7],139.95,141.575],
+    [141.575,[141.575,143.17,144.765],145.96,147.525],
+    [147.525,[147.525,149.25,150.975],152.3,153.93],
+    [153.93,[153.93,155.525,157.12],158.315,159.945],
+    [159.945,[159.945,163.045,166.145],168.845,170.93],
+    [170.93,[170.93,173.22,175.51],177.4,179.665],
+    [179.665,[179.665,182.36,185.055],187.35,189.785],
+    [189.785,[189.785,191.815,193.845],195.475,197.41],
+    [197.41,[197.41,200.22,203.03],205.44,207.78],
+    [207.78,[207.78,210.25,212.72],214.79,217.385],
+    [217.385,[217.385,219.54,221.695],223.45,225.39],
+    [225.39,[225.39,227.935,230.48],232.625,235.055],
+    [235.055,[235.055,238.11,241.165],243.82,246.325],
+    [246.325,[246.325,249.475,252.625],255.375,258.35],
+    [258.35,[258.35,261.835,265.32],268.405,271.585],
+    [271.585,[271.585,275.165,278.745],281.925,285.28],
+    [285.28,[285.28,288.02,290.76],293.1,295.94],
+    [295.94,[295.94,298.16,300.38],302.2,304.03],
+    [304.03,[304.03,306.64,309.25],311.46,314.025],
+    [314.025,[314.025,316.52,319.015],321.11,323.5],
+    [323.5,[323.5,326.685,329.87],332.655,335.42],
+    [335.42,[335.42,338.525,341.63],344.335,346.925],
+    [346.925,[346.925,349.725,352.525],354.925,357.455],
+    [357.455,[357.455,359.4,361.345],362.89,365.19],
+    [365.19,[365.19,368.04,370.89],373.34,375.585],
+    [375.585,[375.585,377.84,380.095],381.95,383.92],
+    [383.92,[383.92,385.735,387.55],388.965,392.035],
+    [392.035,[392.035,394.265,396.495],398.325,400.99],
+    [400.99,[400.99,402.78,404.57],405.96,408.335],
+    [408.335,[408.335,410.12,411.905],413.29,415.86],
+    [415.86,[415.86,417.925,419.99],421.655,423.915],
+    [423.915,[423.915,425.765,427.615],429.065,431.17],
+    [431.17,[431.17,433.24,435.31],436.98,438.855],
+    [438.855,[438.855,441.03,443.205],444.98,447.335],
+    [447.335,[447.335,449.72,452.105],454.09,456.21],
+    [456.21,[456.21,458.405,460.6],462.395,464.29],
+    [464.29,[464.29,466.55,468.81],470.67,472.61],
+    [472.61,[472.61,474.745,476.88],478.615,480.63],
+    [480.63,[480.63,483.18,485.73],487.88,489.895],
+    [489.895,[489.895,492.225,494.555],496.485,498.52],
+    [498.52,[498.52,500.82,503.12],505.02,507.255],
+    [507.255,[507.255,510.115,512.975],515.435,518.185],
+    [518.185,[518.185,520.355,522.525],524.295,526.235],
+    [526.235,[526.235,528.745,531.255],533.365,535.66],
+    [535.66,[535.66,538.05,540.44],542.43,544.59],
+    [544.59,[544.59,546.655,548.72],550.385,552.29],
+    [552.29,[552.29,554.945,557.6],559.855,561.91],
+    [561.91,[561.91,563.775,565.64],567.105,569.045],
+    [569.045,[569.045,571.88,574.715],577.15,579.545],
+    [579.545,[579.545,581.325,583.105],584.485,586.56],
+    [586.56,[586.56,588.84,591.12],593,595.185],
+    [595.185,[595.185,598.775,602.365],605.555,608.145],
+    [608.145,[608.145,610.29,612.435],614.18,616.02],
+    [616.02,[616.02,619.155,622.29],625.025,627.52],
+    [627.52,[627.52,630.085,632.65],634.815,637.105],
+    [637.105,[637.105,639.1,641.095],642.69,644.835],
+    [644.835,[644.835,647.02,649.205],650.99,653.245],
+    [653.245,[653.245,656.71,660.175],663.24,665.685],
+    [665.685,[665.685,668.065,670.445],672.425,674.685],
+    [674.685,[674.685,677.125,679.565],681.605,683.645],
+    [683.645,[683.645,685.62,687.595],689.17,691.01],
+    [691.01,[691.01,693.28,695.55],697.42,699.685],
+    [699.685,[699.685,701.645,703.605],705.165,707.045],
+    [707.045,[707.045,708.925,710.805],712.285,714.16],
+    [714.16,[714.16,716.09,718.02],719.55,721.575],
+    [721.575,[721.575,724.085,726.595],728.705,731.27],
+    [731.27,[731.27,734.1,736.93],739.36,742.115],
+    [742.115,[742.115,744.98,747.845],750.31,752.51],
+    [752.51,[752.51,755.455,758.4],760.945,763.36],
+    [763.36,[763.36,766.205,769.05],771.495,774.255],
+    [774.255,[774.255,776.69,779.125],781.16,783.635],
+    [783.635,[783.635,786.815,789.995],792.775,795.67]
+  ];
+  var T3_TOTAL = 795.67;
+
   /* =========================================================
      저장소 (아이템별 키)
      ========================================================= */
@@ -1046,6 +1205,7 @@
         '<span class="cat">' + catOf.get(it.cat).name + '</span>' +
         '<span class="acts">' +
           '<button class="chipl" data-act="speak" data-id="' + it.id + '">듣기</button>' +
+          '<button class="chipl" data-act="speak3" data-id="' + it.id + '" aria-label="일본어 3번 듣기">3회</button>' +
           '<button class="chipl" data-act="slow" data-id="' + it.id + '">느리게</button>' +
         '</span>' +
       '</div>' +
@@ -1151,6 +1311,7 @@
         '<div class="fctrl">' +
           '<button class="rnd" data-act="flash-prev" aria-label="이전 카드">←</button>' +
           '<button class="rnd" data-act="speak" data-id="' + it.id + '" aria-label="일본어 듣기">' + speakerIcon() + '</button>' +
+          '<button class="rnd" data-act="speak3" data-id="' + it.id + '" aria-label="일본어 3번 듣기">3×</button>' +
           '<button class="rnd" data-act="slow" data-id="' + it.id + '" aria-label="천천히 듣기">0.8×</button>' +
           '<button class="rnd" data-act="flash-next" aria-label="다음 카드">→</button>' +
         '</div>' +
@@ -1300,22 +1461,39 @@
   /* =========================================================
      이어듣기 · 차 안에서 (실제 MP3 · 일본어 → 한국어)
      ========================================================= */
-  var AU = document.getElementById('plAudio');
-  var AU_FAILED = false;
-  var pendingSeek = null;
+  /* 트랙이 둘이다.
+     full : all_phrases.mp3            — 문장마다 일본어 → 뜻 (1회)
+     x3   : practice_3x.mp3  — 문장마다 일본어 3번 → 뜻 (89문장 약 13분) */
+  var AU_FULL = document.getElementById('plAudio');
+  var AU_3X   = document.getElementById('plAudio3x');
+  var AUD = { full: AU_FULL, x3: AU_3X };
+  var AU = AU_FULL;          // 지금 재생 중인 트랙의 <audio>
+  var pendingSeek = null;    // AU에 적용할 위치 (메타데이터 전이면 보류)
+  var lastTick = 0;
 
   var PLAY = {
     ids: [], i: 0,
     playing: false, started: false,
     scope: 'all',        // all | cat
-    mode: 'both',        // both | ja | both2
+    track: 'full',       // full | x3
+    mode: 'both',        // full: both | ja | both2 · x3: both(3번+뜻) | ja(3번만)
     rate: 1,
     stage: 'ja',         // both2 전용: ja | ja2 | ko
     limit: 0,            // 지금 구간의 끝(초)
     primed: false,       // 현재 표현 위치로 오디오를 맞춰 두었는지
-    card: null,          // 카드에서 일본어만 짧게 듣는 구간
+    card: null,          // 카드에서 짧게 듣는 구간 {end, rate, el}
+    cuedAt: 0,           // 마지막으로 구간을 맞춘 시각 (바로 뒤의 이동은 무시)
+    wantPlay: false,     // 위치를 맞춘 뒤 재생할 예정
     gen: 0, timers: []
   };
+
+  (function restoreTrack(){
+    if(SS.get('jp_track') === 'x3'){
+      PLAY.track = 'x3';
+      AU = AU_3X;
+      if(PLAY.mode === 'both2') PLAY.mode = 'both';
+    }
+  })();
 
   var GAP_JA_KO = 500;    // 일본어 ↔ 한국어 사이
   var GAP_KO_JA = 320;    // 같은 표현에서 일본어 → 일본어(반복)
@@ -1335,10 +1513,15 @@
     clearTimers();
     try{ window.speechSynthesis.cancel(); }catch(e){}
   }
+  function pauseAll(){
+    try{ AU_FULL.pause(); }catch(e){}
+    try{ AU_3X.pause(); }catch(e){}
+  }
   function stopAudio(){
     stopTTS();
     PLAY.primed = false;
-    if(audioOK()){ try{ AU.pause(); }catch(e){} }
+    PLAY.wantPlay = false;
+    pauseAll();
   }
 
   function playPool(){
@@ -1355,6 +1538,9 @@
   }
 
   function stepsFor(){
+    if(PLAY.track === 'x3'){
+      return PLAY.mode === 'ja' ? ['ja', 'ja', 'ja'] : ['ja', 'ja', 'ja', 'ko'];
+    }
     if(PLAY.mode === 'ja') return ['ja'];
     if(PLAY.mode === 'both2') return ['ja', 'ja', 'ko'];
     return ['ja', 'ko'];
@@ -1364,10 +1550,23 @@
     return String(s || '').replace(/[·/]/g, ', ').replace(/\s+/g, ' ').trim();
   }
 
+  /* 1회 트랙 구간 */
   function tlOf(id){
     var n = orderNo.get(id);
-    return n ? TL[n - 1] : null;
+    var f = n ? TL[n - 1] : null;
+    if(!f) return null;
+    return { start:f[0], jaEnd:f[1], koStart:f[2], end:f[3], triple:false };
   }
+  /* 3회 반복 트랙 구간 */
+  function t3Of(id){
+    var n = orderNo.get(id);
+    var r = n ? T3[n - 1] : null;
+    if(!r) return null;
+    return { start:r[0], jaStarts:r[1], koStart:r[2], end:r[3], triple:true };
+  }
+  /* 지금 트랙에서의 구간 */
+  function segOf(id){ return PLAY.track === 'x3' ? t3Of(id) : tlOf(id); }
+  function trackTotal(){ return PLAY.track === 'x3' ? T3_TOTAL : TL_TOTAL; }
 
   function fmtTime(s){
     s = Math.max(0, Math.floor(s || 0));
@@ -1375,20 +1574,36 @@
   }
 
   /* ---------- 실제 MP3 엔진 ---------- */
-  function audioOK(){ return !!AU && !AU_FAILED; }
+  function audioOK(){ return !!AU && !AU.failed; }
 
   function audioSeek(t){
     if(!audioOK()) return false;
     if(AU.readyState >= 1){
       try{ AU.currentTime = t; }catch(e){}
+      pendingSeek = null;
     } else {
       pendingSeek = t;
+      if(AU.networkState === 0){ try{ AU.load(); }catch(e){} }
     }
     return true;
   }
 
+  /* 아직 메타데이터가 없어도 위치를 맞춰 두는 범용 seek */
+  function seekEl(el, t){
+    if(!el) return;
+    if(el.readyState >= 1){ try{ el.currentTime = t; }catch(e){} return; }
+    var h = function(){
+      try{ el.currentTime = t; }catch(e){}
+      el.removeEventListener('loadedmetadata', h);
+    };
+    el.addEventListener('loadedmetadata', h);
+    if(el.networkState === 0){ try{ el.load(); }catch(e){} }
+  }
+
   function audioPlay(){
     if(!audioOK()) return;
+    if(pendingSeek != null){ PLAY.wantPlay = true; return; }
+    PLAY.wantPlay = false;
     try{
       var p = AU.play();
       if(p && typeof p.catch === 'function'){
@@ -1406,14 +1621,17 @@
   // 현재 표현을 오디오에서 시작 위치로 맞춘다
   function cueItem(idx, play){
     var id = PLAY.ids[idx];
-    var tl = id ? tlOf(id) : null;
+    var tl = id ? segOf(id) : null;
     PLAY.stage = 'ja';
     PLAY.primed = false;
     if(!tl) return;
-    PLAY.limit = PLAY.mode === 'both' ? tl[3] : tl[1];
+    PLAY.limit = PLAY.track === 'x3'
+      ? (PLAY.mode === 'ja' ? tl.koStart : tl.end)
+      : (PLAY.mode === 'both' ? tl.end : tl.jaEnd);
+    PLAY.cuedAt = Date.now();
     if(audioOK()){
       AU.playbackRate = PLAY.rate;
-      audioSeek(tl[0]);
+      audioSeek(tl.start);
       PLAY.primed = true;
       if(play) audioPlay();
     } else if(play){
@@ -1424,13 +1642,40 @@
   // 구간 끝에 닿았을 때: 반복·다음 표현 처리
   function advanceFromLimit(){
     var id = PLAY.ids[PLAY.i];
-    var tl = id ? tlOf(id) : null;
+    var tl = id ? segOf(id) : null;
+
+    // 3회 반복 트랙: 문장 하나가 파일 안에서 완결돼 있어 그대로 다음 문장으로 넘긴다
+    if(PLAY.track === 'x3'){
+      var total = PLAY.ids.length;
+      var from = PLAY.i;
+      var nxt = (PLAY.i + 1) % total;
+      var ntl = t3Of(PLAY.ids[nxt]);
+      var flow = PLAY.mode !== 'ja' && tl && ntl && Math.abs(ntl.start - tl.end) <= 0.3;
+      PLAY.i = nxt;
+      PLAY.card = null;
+      if(PLAY.i === 0 && from === total - 1) toast('처음부터 다시 재생합니다');
+      if(flow){
+        // 파일에서 두 문장이 맞닿아 있어 끊지 않고 그대로 이어 보낸다
+        PLAY.limit = ntl.end;
+        PLAY.primed = true;
+        updateMetadata();
+        syncPlayUI();
+        return;
+      }
+      try{ AU.pause(); }catch(e){}
+      PLAY.primed = false;
+      PLAY.cuedAt = Date.now();   // 곧 이어서 맞출 위치라 시간 차이를 점프로 보지 않는다
+      syncPlayUI();
+      later(function(){ if(PLAY.playing) cueItem(PLAY.i, true); }, 520);
+      return;
+    }
+
     if(PLAY.mode === 'both2' && tl && PLAY.stage !== 'ko'){
       var nextStage = PLAY.stage === 'ja' ? 'ja2' : 'ko';
       try{ AU.pause(); }catch(e){}
       PLAY.stage = nextStage;
-      PLAY.limit = nextStage === 'ja2' ? tl[1] : tl[3];
-      audioSeek(nextStage === 'ja2' ? tl[0] : tl[2]);
+      PLAY.limit = nextStage === 'ja2' ? tl.jaEnd : tl.end;
+      audioSeek(nextStage === 'ja2' ? tl.start : tl.koStart);
       var pause = nextStage === 'ja2' ? 300 : 450;
       later(function(){ if(PLAY.playing) audioPlay(); }, pause);
       syncPlayUI();
@@ -1445,6 +1690,7 @@
     var from = PLAY.i;
     PLAY.i = (PLAY.i + 1) % len;
     if(PLAY.i === 0 && from === len - 1) toast('처음부터 다시 재생합니다');
+    PLAY.cuedAt = Date.now();   // 곧 이어서 맞출 위치라 시간 차이를 점프로 보지 않는다
     syncPlayUI();
     later(function(){
       if(!PLAY.playing) return;
@@ -1461,10 +1707,11 @@
     PLAY.started = true;
     if(audioOK()){
       AU.playbackRate = PLAY.rate;
-      var tl = tlOf(PLAY.ids[PLAY.i]);
+      var tl = segOf(PLAY.ids[PLAY.i]);
       if(!PLAY.primed || !tl || AU.currentTime >= PLAY.limit - 0.06){
         cueItem(PLAY.i, false);
       }
+      pauseAll();
       audioPlay();
     } else {
       speakCurrentTTS();
@@ -1473,7 +1720,8 @@
   }
   function playPause(){
     PLAY.playing = false;
-    if(audioOK()){ try{ AU.pause(); }catch(e){} }
+    PLAY.wantPlay = false;
+    pauseAll();
     stopTTS();
     syncPlayUI();
   }
@@ -1518,17 +1766,17 @@
   function seekGlobal(t){
     var len = PLAY.ids.length;
     if(!len || !isFinite(t)) return;
-    t = Math.max(0, Math.min(TL_TOTAL - 0.05, t));
+    t = Math.max(0, Math.min(trackTotal() - 0.05, t));
     var at = -1;
     for(var k = 0; k < len; k++){
-      var tl = tlOf(PLAY.ids[k]);
-      if(tl && t >= tl[0] - 0.02 && t <= tl[3] + 0.02){ at = k; break; }
+      var tl = segOf(PLAY.ids[k]);
+      if(tl && t >= tl.start - 0.02 && t <= tl.end + 0.02){ at = k; break; }
     }
     if(at < 0){
       // 구간 사이(무음)에 있으면 가장 가까운 다음 표현으로
       for(var j = 0; j < len; j++){
-        var t2 = tlOf(PLAY.ids[j]);
-        if(t2 && t2[3] > t){ at = j; break; }
+        var t2 = segOf(PLAY.ids[j]);
+        if(t2 && t2.end > t){ at = j; break; }
       }
     }
     if(at < 0) at = len - 1;
@@ -1565,41 +1813,129 @@
     applyOpts();
   }
 
-  /* ---------- 카드에서 일본어만 짧게 듣기 ---------- */
-  function playCard(it, rate){
-    if(!it) return;
-    var tl = tlOf(it.id);
-    if(PLAY.playing) playPause();
-    stopTTS();
-    PLAY.primed = false;
-    if(!audioOK() || !tl){ speak(it, rate); return; }
-    try{ window.speechSynthesis.cancel(); }catch(e){}
-    PLAY.card = { end: tl[1], rate: rate };
-    AU.playbackRate = rate;
-    audioSeek(tl[0]);
+  /* ---------- 듣기 방식(트랙) 고르기 ---------- */
+  function startTrack(v){
+    v = v === 'x3' ? 'x3' : 'full';
+    if(!PLAY.ids.length) rebuildQueue();
+    var changed = PLAY.track !== v;
+
+    if(!changed && PLAY.playing){
+      if(state.mode !== 'play') setMode('play');
+      syncPlayUI();
+      toast(v === 'x3' ? '3회 반복으로 재생 중이에요' : '1회 듣기로 재생 중이에요');
+      return;
+    }
+
+    if(changed){
+      pauseAll();
+      PLAY.track = v;
+      AU = AUD[v];
+      if(v === 'x3' && PLAY.mode === 'both2') PLAY.mode = 'both';
+      PLAY.stage = 'ja';
+      PLAY.primed = false;
+      PLAY.card = null;
+      PLAY.wantPlay = false;
+      PLAY.limit = 0;
+      SS.set('jp_track', v);
+    }
+
+    PLAY.playing = true;
+    PLAY.started = true;
+    if(state.mode !== 'play') setMode('play');
+    else renderPlay();
+    cueItem(PLAY.i, false);
     audioPlay();
+    syncPlayUI();
+    if(changed){
+      var it = PLAY.ids.length ? byId.get(PLAY.ids[PLAY.i]) : null;
+      toast(v === 'x3'
+        ? '3회 반복 · ' + (it ? String(orderNo.get(it.id)).padStart(2, '0') + '번 표현부터' : '처음부터')
+        : '1회 듣기로 재생해요');
+    }
+  }
+
+  function restartTrack(){
+    if(!PLAY.ids.length) return;
+    PLAY.i = 0;
+    PLAY.card = null;
+    PLAY.playing = true;
+    PLAY.started = true;
+    if(state.mode !== 'play') setMode('play');
+    cueItem(0, true);
+    syncPlayUI();
+    revealQueueRow();
+  }
+
+  /* ---------- 카드에서 짧게 듣기 (1회 / 3회) ---------- */
+  function playCard(it, rate, reps){
+    if(!releaseCard(it)) return;
+
+    // 3회 : 3회 반복 트랙에서 이 문장의 "일본어 3번" 구간만 틀어 준다
+    if(reps === 3){
+      var t3 = t3Of(it.id);
+      if(!AU_3X || AU_3X.failed || !t3){
+        toast('3회 반복 음성을 불러오지 못했어요 · 한 번만 들려드릴게요');
+        playCard(it, rate);
+        return;
+      }
+      pauseAll();
+      PLAY.card = { end: t3.koStart, rate: rate, el: AU_3X };
+      AU_3X.playbackRate = rate;
+      seekEl(AU_3X, t3.start);
+      try{ AU_3X.play(); }catch(e){}
+      syncPlayUI();
+      return;
+    }
+
+    var tl = tlOf(it.id);
+    if(!AU_FULL || AU_FULL.failed || !tl){ speak(it, rate); return; }
+    pauseAll();
+    PLAY.card = { end: tl.jaEnd, rate: rate, el: AU_FULL };
+    AU_FULL.playbackRate = rate;
+    seekEl(AU_FULL, tl.start);
+    try{ AU_FULL.play(); }catch(e){}
     syncPlayUI();
   }
 
+  // 카드 듣기를 시작하기 전 정리 (재생 중이면 멈춘다)
+  function releaseCard(it){
+    if(!it) return false;
+    if(PLAY.playing) playPause();
+    stopTTS();
+    PLAY.primed = false;
+    try{ window.speechSynthesis.cancel(); }catch(e){}
+    return true;
+  }
+
   /* ---------- 움직이는 지점 감시 ---------- */
-  var lastTick = 0;
   function tick(){
-    if(!audioOK() || AU.paused) return;
     // timeupdate와 타이머가 겹쳐 두 번 처리하지 않도록
     var now = Date.now();
     if(now - lastTick < 60) return;
     lastTick = now;
-    var t = AU.currentTime || 0;
+
     if(PLAY.card){
-      if(t >= PLAY.card.end - 0.04){
-        try{ AU.pause(); }catch(e){}
+      var cel = PLAY.card.el || AU;
+      var ct = cel.currentTime || 0;
+      if(ct >= PLAY.card.end - 0.04){
+        try{ cel.pause(); }catch(e){}
         PLAY.card = null;
-        try{ AU.playbackRate = PLAY.rate; }catch(e){}
+        try{ if(cel === AU) AU.playbackRate = PLAY.rate; }catch(e){}
         syncPlayUI();
       }
       return;
     }
+
+    if(!audioOK() || AU.paused) return;
+    var t = AU.currentTime || 0;
     if(!PLAY.playing) return;
+    var tlNow = PLAY.ids.length ? segOf(PLAY.ids[PLAY.i]) : null;
+    // 차량 화면·블루투스에서 크게 건너뛴 경우: 시간으로 표현을 다시 찾는다
+    if(tlNow && PLAY.limit && (Date.now() - (PLAY.cuedAt || 0)) > 800 &&
+       (t < tlNow.start - 1.5 || t > tlNow.end + 1.5)){
+      seekGlobal(t);
+      return;
+    }
     if(t >= PLAY.limit - 0.03){
       advanceFromLimit();
       return;
@@ -1611,21 +1947,42 @@
     }
   }
   setInterval(tick, 90);
+
+  // 지금 화면에 보여 줄 단계: 일본어(몇 번째인지) / 한국어
+  function stageInfo(tl, t){
+    if(!tl) return { text:'', rep:0, ko:false };
+    if(tl.triple){
+      if(t >= tl.koStart - 0.02) return { text:'한국어', rep:0, ko:true };
+      var k = 1;
+      for(var i = 0; i < tl.jaStarts.length; i++){
+        if(t >= tl.jaStarts[i] - 0.02) k = i + 1;
+      }
+      return { text:'일본어', rep:Math.min(3, k), ko:false };
+    }
+    var koNow = PLAY.mode === 'both2' ? PLAY.stage === 'ko' : t >= tl.koStart - 0.02;
+    return { text: koNow ? '한국어' : '日本語', rep:0, ko:koNow };
+  }
+
   function paintProgress(t){
-    var tl = PLAY.ids.length ? tlOf(PLAY.ids[PLAY.i]) : null;
+    var tl = PLAY.ids.length ? segOf(PLAY.ids[PLAY.i]) : null;
     var fill = document.getElementById('plFill');
     var timeEl = document.getElementById('plTime');
     var stageEl = document.getElementById('plStage');
+    var repEl = document.getElementById('plRep');
     if(fill && tl){
-      var span = Math.max(0.001, tl[3] - tl[0]);
-      var p = (t - tl[0]) / span;
+      var span = Math.max(0.001, tl.end - tl.start);
+      var p = (t - tl.start) / span;
       fill.style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + '%';
     }
-    if(timeEl) timeEl.textContent = fmtTime(t) + ' / ' + fmtTime(TL_TOTAL);
+    if(timeEl) timeEl.textContent = fmtTime(t) + ' / ' + fmtTime(trackTotal());
     if(stageEl && tl){
-      var koNow = PLAY.mode === 'both2' ? PLAY.stage === 'ko' : t >= tl[2] - 0.02;
-      stageEl.textContent = koNow ? '한국어' : '日本語';
-      stageEl.classList.toggle('ko', koNow);
+      var si = stageInfo(tl, t);
+      stageEl.textContent = si.text;
+      stageEl.classList.toggle('ko', si.ko);
+      if(repEl){
+        repEl.hidden = !si.rep;
+        repEl.textContent = si.rep ? si.rep + '/3' : '';
+      }
     }
   }
 
@@ -1645,7 +2002,7 @@
         m.metadata = new MediaMetadata({
           title: it.ja,
           artist: it.ko,
-          album: '일본어 여행 암기장',
+          album: PLAY.track === 'x3' ? '일본어 여행 암기장 · 3회 반복' : '일본어 여행 암기장',
           artwork: [{ src: 'cover.png', sizes: '512x512', type: 'image/png' }]
         });
       }
@@ -1689,26 +2046,39 @@
     set('stop', function(){ playPause(); });
   }
 
-  if(audioOK()){
-    AU.addEventListener('loadedmetadata', function(){
-      if(pendingSeek != null){
-        try{ AU.currentTime = pendingSeek; }catch(e){}
+  // 두 트랙의 <audio>에 같은 규칙을 달아 둔다 (지금 고른 트랙만 화면에 반영)
+  function bindAudio(el){
+    el.addEventListener('loadedmetadata', function(){
+      if(el === AU && pendingSeek != null){
+        try{ el.currentTime = pendingSeek; }catch(e){}
         pendingSeek = null;
       }
+      if(el === AU && PLAY.wantPlay && PLAY.playing){
+        PLAY.wantPlay = false;
+        audioPlay();
+      }
     });
-    AU.addEventListener('ended', function(){
+    el.addEventListener('ended', function(){
+      if(el !== AU) return;
       if(PLAY.card){ PLAY.card = null; syncPlayUI(); return; }
       if(PLAY.playing) move(1, true);
     });
-    AU.addEventListener('play', function(){ updateMetadata(); updatePositionState(); });
-    AU.addEventListener('timeupdate', tick);
-    AU.addEventListener('pause', function(){ updateMetadata(); });
-    AU.addEventListener('error', function(){
-      AU_FAILED = true;
+    el.addEventListener('play', function(){
+      if(el !== AU) return;
+      updateMetadata(); updatePositionState();
+    });
+    el.addEventListener('timeupdate', function(){ if(el === AU) tick(); });
+    el.addEventListener('pause', function(){ if(el === AU) updateMetadata(); });
+    el.addEventListener('error', function(){
+      el.failed = true;
+      if(el !== AU) return;
+      PLAY.wantPlay = false;
       toast('음성 파일을 불러오지 못해 기기 음성으로 재생할게요');
       if(PLAY.playing) speakCurrentTTS();
     });
   }
+  bindAudio(AU_FULL);
+  bindAudio(AU_3X);
   setupMediaSession();
 
   /* ---------- 기기 음성(폴백) ---------- */
@@ -1772,6 +2142,21 @@
     }).join('');
   }
 
+  function modeButtonsHTML(){
+    if(PLAY.track === 'x3'){
+      return '<button data-act="play-mode" data-v="both" aria-pressed="false">일본어 3번 + 뜻</button>' +
+             '<button data-act="play-mode" data-v="ja" aria-pressed="false">일본어 3번만</button>';
+    }
+    return '<button data-act="play-mode" data-v="both" aria-pressed="false">일본어+한국어</button>' +
+           '<button data-act="play-mode" data-v="ja" aria-pressed="false">일본어만</button>' +
+           '<button data-act="play-mode" data-v="both2" aria-pressed="false">일본어 두 번</button>';
+  }
+
+  function deckNote(){
+    if(PLAY.track === 'x3') return '문장마다 일본어 3번 → 뜻 1번 · 89문장 약 13분 · 화면이 꺼져도 이어서 나와요';
+    return '일본어 → 한국어 전체 재생 · 화면이 꺼지거나 차량 블루투스로 연결해도 이어서 나와요';
+  }
+
   function renderPlay(){
     var wasId = PLAY.ids.length ? PLAY.ids[PLAY.i] : null;
     var wasPlaying = PLAY.playing;
@@ -1783,6 +2168,10 @@
         '<section class="deck" id="deck" aria-label="차 안에서 이어듣기">' +
           '<div class="deck-top"><span class="dot" aria-hidden="true"></span><span id="plScope">전체</span>' +
             '<span class="cnt" id="plCount">1 / 1</span></div>' +
+          '<div class="deck-track" role="group" aria-label="듣기 방식">' +
+            '<button data-act="play-track" data-v="full" aria-pressed="false"><b>1회 이어듣기</b><span>일본어 → 뜻</span></button>' +
+            '<button data-act="play-track" data-v="x3" aria-pressed="false"><b>3회 반복</b><span>일본어 3번 → 뜻</span></button>' +
+          '</div>' +
           '<div class="deck-screen">' +
             '<p class="screen-meta" id="plMeta"></p>' +
             '<p class="screen-ja" id="plJa"></p>' +
@@ -1790,6 +2179,7 @@
             '<p class="screen-ko" id="plKo"></p>' +
             '<div class="screen-bar"><i id="plFill"></i></div>' +
             '<div class="screen-foot"><span class="stage" id="plStage">日本語</span>' +
+              '<span class="rep" id="plRep" hidden></span>' +
               '<span class="tm" id="plTime">0:00 / 0:00</span></div>' +
           '</div>' +
           '<div class="deck-ctrl">' +
@@ -1805,15 +2195,13 @@
             '<div class="optrow"><span class="lb">범위</span><span class="seg">' +
               '<button data-act="play-scope" data-v="all" aria-pressed="true">전체 ' + ITEMS.length + '</button>' +
               '<button data-act="play-scope" data-v="cat" aria-pressed="false">현재 카테고리</button></span></div>' +
-            '<div class="optrow"><span class="lb">방식</span><span class="seg">' +
-              '<button data-act="play-mode" data-v="both" aria-pressed="false">일본어+한국어</button>' +
-              '<button data-act="play-mode" data-v="ja" aria-pressed="false">일본어만</button>' +
-              '<button data-act="play-mode" data-v="both2" aria-pressed="false">일본어 두 번</button></span></div>' +
+            '<div class="optrow"><span class="lb">방식</span><span class="seg">' + modeButtonsHTML() + '</span></div>' +
             '<div class="optrow"><span class="lb">속도</span><span class="seg">' +
               '<button data-act="play-rate" data-v="1" aria-pressed="false">1×</button>' +
               '<button data-act="play-rate" data-v="0.8" aria-pressed="false">0.8×</button></span></div>' +
           '</div>' +
-          '<p class="deck-note" id="plNote">일본어 → 한국어 전체 재생 · 화면이 꺼지거나 차량 블루투스로 연결해도 이어서 나와요</p>' +
+          '<p class="deck-note" id="plNote">' + deckNote() + '</p>' +
+          '<button class="deck-reset" id="plRestart" data-act="play-restart" hidden>↺ 01번 표현부터 3회 반복</button>' +
         '</section>' +
         '<section class="queue" aria-label="재생 순서">' +
           '<p class="qhead">재생 순서<span id="qSum"></span></p>' +
@@ -1853,7 +2241,7 @@
       }
       if(readEl) readEl.textContent = it ? it.read : '';
       if(koEl) koEl.textContent = it ? it.ko : '';
-      var tlNow = len ? tlOf(PLAY.ids[PLAY.i]) : null;
+      var tlNow = len ? segOf(PLAY.ids[PLAY.i]) : null;
       if(fillEl){
         if(audioOK() && tlNow){
           paintProgress(AU.currentTime || 0);
@@ -1862,6 +2250,14 @@
         }
       }
       updateMetadata();
+
+      Array.prototype.forEach.call(document.querySelectorAll('[data-act="play-track"]'), function(b){
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === PLAY.track));
+      });
+      var noteEl = document.getElementById('plNote');
+      if(noteEl) noteEl.textContent = deckNote();
+      var restartEl = document.getElementById('plRestart');
+      if(restartEl) restartEl.hidden = PLAY.track !== 'x3';
 
       Array.prototype.forEach.call(document.querySelectorAll('[data-act="play-scope"]'), function(b){
         b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === (PLAY.scope === 'cat' && state.cat !== 'all' ? 'cat' : 'all')));
@@ -2000,6 +2396,10 @@
     if(act === 'mode'){ setMode(el.getAttribute('data-mode')); return; }
 
     if(act === 'play-toggle'){ playToggle(); return; }
+    if(act === 'play-track'){ startTrack(el.getAttribute('data-v')); return; }
+    if(act === 'quick-play'){ startTrack(el.getAttribute('data-v')); return; }
+    if(act === 'play-restart'){ restartTrack(); return; }
+    if(act === 'speak3'){ playCard(byId.get(id), 1, 3); return; }
     if(act === 'play-prev'){ move(-1); return; }
     if(act === 'play-next'){ move(1); return; }
     if(act === 'play-jump'){ jumpTo(parseInt(el.getAttribute('data-i'), 10)); return; }
