@@ -230,12 +230,18 @@ details.list[open]>summary::after{transform:rotate(180deg)}
 .tool-btn:active{transform:translateY(1px)}
 .tool-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
 .tool-btn.off{opacity:.55}
+.tool-row[hidden]{display:none}
+.seg-sm{padding:2px}
+.seg-sm .seg-btn{font-size:11px;padding:5px 9px;letter-spacing:-.01em}
+.seg-sm .seg-btn[aria-pressed="true"]{background:var(--seal)}
 .order-stage{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:var(--paper2);border-radius:15px;overflow:hidden}
 .order-stage[hidden]{display:none}
 .order-stage svg{width:100%;height:100%;display:block}
 .order-badge{position:absolute;left:8px;bottom:8px;font-size:10.5px;color:var(--ink-3);background:var(--card);
   border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-variant-numeric:tabular-nums;z-index:3}
+.order-badge:empty{display:none}
 .so-stroke{fill:var(--ink)}
+.so-ghost{fill:var(--ink);opacity:.13}
 .so-med{fill:none;stroke:var(--seal);stroke-width:18;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
 .so-dot{fill:var(--seal)}
 .so-num{opacity:0;transition:opacity .18s}
@@ -251,13 +257,15 @@ details.list[open]>summary::after{transform:rotate(180deg)}
 .mismatch{font-size:10.5px;color:var(--ink-3)}
 .stroke-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px;position:relative;z-index:1}
 .stroke-tools .sp{flex:1;min-width:0}
+.pad-btns{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;margin-left:auto}
 .pad-wrap{position:relative}
 .pad-overlay{position:absolute;left:50%;top:0;transform:translateX(-50%);width:100%;max-width:340px;aspect-ratio:1/1;
   display:grid;place-items:center;pointer-events:none;z-index:2}
 .pad-overlay[hidden]{display:none}
 .pad-overlay svg{width:100%;height:100%;display:block}
 .pad-overlay.peek{opacity:.75}
-.pad-overlay.dim{opacity:.4}
+.pad-overlay.dim{opacity:.45}
+.pad-overlay .so-ghost{opacity:.42}
 
 /* --- 퀴즈 모드 고르기 --- */
 .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;position:relative;z-index:1}
@@ -427,6 +435,14 @@ body.quiz-active .quiz{grid-column:1;grid-row:1}
             <button class="tool-btn" id="speakBtn" type="button"><span class="ic">🔊</span> <span id="speakLabel">배울 학</span></button>
             <button class="tool-btn" id="voiceToggle" type="button" aria-pressed="true">음성 자동</button>
           </div>
+          <div class="tool-row order-tools" id="orderTools" hidden>
+            <div class="seg seg-sm" role="group" aria-label="획순 속도">
+              <button class="seg-btn" type="button" data-speed="slow">느리게</button>
+              <button class="seg-btn" type="button" data-speed="normal">보통</button>
+              <button class="seg-btn" type="button" data-speed="fast">빠르게</button>
+            </div>
+            <button class="tool-btn" id="stepOrder" type="button">한 획씩</button>
+          </div>
         </div>
 
         <div class="reading" id="reading"></div>
@@ -458,14 +474,18 @@ body.quiz-active .quiz{grid-column:1;grid-row:1}
           <span class="mbadge" id="padBusu">부수 <b>子</b> <i>아들 자</i></span>
           <span class="mbadge" id="padStrokes">총 <b>16</b>획</span>
           <span class="sp"></span>
-          <button class="tool-btn" id="padOrder" type="button" aria-pressed="false">획순 보기</button>
-          <button class="tool-btn" id="padPlay" type="button"><span class="ic">▶</span> 따라쓰기</button>
+          <div class="pad-btns">
+            <button class="tool-btn" id="padOrder" type="button" aria-pressed="false">획순 보기</button>
+            <button class="tool-btn" id="padPlay" type="button"><span class="ic">▶</span> 따라쓰기</button>
+            <button class="tool-btn" id="padStep" type="button">한 획씩</button>
+          </div>
         </div>
         <div class="pad-wrap">
           <canvas id="pad" aria-label="현재 한자를 따라 쓰는 연습판"></canvas>
           <div class="pad-overlay peek" id="padOverlay" hidden>
             <svg id="padSvg" viewBox="0 0 1024 1024" aria-hidden="true"></svg>
           </div>
+          <span class="order-badge" id="padCount"></span>
         </div>
         <div class="pad-actions">
           <span class="pad-hint">연한 글씨 위에 손가락으로 따라 써 보세요<span id="padFallback"></span></span>
@@ -1309,6 +1329,7 @@ let stageOrderOn = false, padOrderOn = false;
 let stageView = null, padView = null;
 let animSeq = 0;
 let padSpokeFor = null;
+let stageStepIdx = 0, padStepIdx = 0;
 
 function busuName(ch){ return BUSU_NAMES[ch] || ''; }
 function strokeEntry(ch){ return Object.prototype.hasOwnProperty.call(STROKES, ch) ? STROKES[ch] : null; }
@@ -1317,9 +1338,13 @@ function svgEl(name, attrs){
   if(attrs) for(const k in attrs) n.setAttribute(k, attrs[k]);
   return n;
 }
+/* 획 윤곽은 translate(0,900) scale(1,-1)로 위아래를 뒤집어 그리므로,
+   빨간 중심선·점도 같은 좌표계(y→900-y)로 옮겨야 실제 획 위에 올려진다. */
+const MED_T = 900;
+function medY(y){ return MED_T - y; }
 function medPath(m){
-  let d = 'M' + m[0] + ' ' + m[1];
-  for(let i = 2; i < m.length; i += 2) d += 'L' + m[i] + ' ' + m[i + 1];
+  let d = 'M' + m[0] + ' ' + medY(m[1]);
+  for(let i = 2; i < m.length; i += 2) d += 'L' + m[i] + ' ' + medY(m[i + 1]);
   return d;
 }
 
@@ -1333,6 +1358,9 @@ function buildStrokeView(svg, ch){
     return null;
   }
   const paths = entry[0] || [], meds = entry[1] || [];
+  const ghost = svgEl('g', {transform:'translate(0,900) scale(1,-1)'});
+  paths.forEach(d => ghost.appendChild(svgEl('path', {d:d, class:'so-ghost'})));
+  svg.appendChild(ghost);
   const g = svgEl('g', {transform:'translate(0,900) scale(1,-1)'});
   const ps = paths.map(d => { const p = svgEl('path', {d:d, class:'so-stroke'}); g.appendChild(p); return p; });
   svg.appendChild(g);
@@ -1344,7 +1372,7 @@ function buildStrokeView(svg, ch){
       x += dx / len * 62;
       y += dy / len * 62;
     }
-    const cy = Math.max(50, Math.min(974, 900 - y));
+    const cy = Math.max(50, Math.min(974, medY(y)));
     x = Math.max(50, Math.min(974, x));
     const grp = svgEl('g', {class:'so-num' + (i >= 9 ? ' two' : ''), 'data-i': i});
     grp.appendChild(svgEl('circle', {cx:x, cy:cy, r:40}));
@@ -1367,53 +1395,114 @@ function stopOrder(){
   animSeq++;
   document.querySelectorAll('#orderSvg .so-med, #orderSvg .so-dot, #padSvg .so-med, #padSvg .so-dot')
     .forEach(n => n.remove());
+  stageStepIdx = 0;
+  padStepIdx = 0;
 }
 
-function playOrder(view, onTick, onDone){
+/* ---------- 획순 속도 · 한 획씩 ---------- */
+const SPEEDS = [
+  {id:'slow',   label:'느리게', mult:0.25},
+  {id:'normal', label:'보통',   mult:0.65},
+  {id:'fast',   label:'빠르게', mult:1.2}
+];
+let orderSpeed = load('hanja_order_speed');
+if(!SPEEDS.some(s => s.id === orderSpeed)) orderSpeed = 'slow';
+const speedOf = () => SPEEDS.filter(s => s.id === orderSpeed)[0] || SPEEDS[0];
+const STROKE_MS_MIN = 700, STROKE_MS_MAX = 1400, GAP_MS = 450;
+const strokeMs = (len) => Math.max(STROKE_MS_MIN, Math.min(STROKE_MS_MAX, 520 + len * 0.9));
+
+function syncSpeedUI(){
+  document.querySelectorAll('[data-speed]').forEach(b => {
+    b.setAttribute('aria-pressed', b.dataset.speed === orderSpeed ? 'true' : 'false');
+  });
+}
+function setOrderSpeed(id){
+  if(!SPEEDS.some(s => s.id === id) || id === orderSpeed) return;
+  orderSpeed = id;
+  store('hanja_order_speed', id);
+  syncSpeedUI();
+}
+
+/* start~end 획만 그리고, start 이전 획은 완료된 상태로 보여 준 뒤 멈춘다.
+   opt: {start, end, onTick(i, n), onDone(marks, n)} */
+function runOrder(view, opt){
+  opt = opt || {};
   if(!view || !view.paths.length) return;
   stopOrder();
   const token = animSeq;
   const svg = view.svg, paths = view.paths, meds = view.meds, nums = view.nums;
-  paths.forEach(p => { p.style.transition = 'none'; p.style.opacity = 0; });
-  nums.forEach(n => n.classList.remove('on'));
-  const lines = meds.map(m => { const p = svgEl('path', {d:medPath(m), class:'so-med'}); svg.appendChild(p); return p; });
+  const N = paths.length;
+  const start = Math.max(0, Math.min(N - 1, opt.start == null ? 0 : opt.start));
+  const end = Math.max(start, Math.min(N - 1, opt.end == null ? N - 1 : opt.end));
+  const mult = speedOf().mult;
+  const gapMs = GAP_MS / mult;
+
+  paths.forEach((p, i) => { p.style.transition = 'none'; p.style.opacity = i < start ? 1 : 0; });
+  nums.forEach((n, i) => n.classList.toggle('on', i < start));
+
+  const lines = meds.map((m, i) => {
+    const p = svgEl('path', {d:medPath(m), class:'so-med', 'data-i':i});
+    svg.appendChild(p);
+    return p;
+  });
   const lens = lines.map(p => { try{ return Math.max(1, p.getTotalLength()); }catch(e){ return 1; } });
-  lines.forEach((p, i) => { p.style.strokeDasharray = lens[i] + ' ' + lens[i]; p.style.strokeDashoffset = lens[i]; });
-  const dot = svgEl('circle', {r:24, class:'so-dot'});
+  lines.forEach((p, i) => {
+    p.style.strokeDasharray = lens[i] + ' ' + lens[i];
+    p.style.strokeDashoffset = lens[i];
+    p.style.display = 'none';
+  });
+  const dot = svgEl('circle', {r:26, class:'so-dot'});
+  dot.style.display = 'none';
   svg.appendChild(dot);
-  const durs = lens.map(l => Math.max(240, Math.min(700, 160 + l * 0.85)));
-  const total = durs.reduce((a, b) => a + b, 0);
-  const t0 = performance.now();
-  const clean = () => { lines.forEach(p => p.remove()); dot.remove(); };
-  const finish = () => {
-    paths.forEach(p => { p.style.transition = 'opacity .14s'; p.style.opacity = 1; });
-    nums.forEach(n => n.classList.add('on'));
-    clean();
-    if(onDone) onDone(total);
+
+  let cur = start, phase = 'draw', t0 = performance.now(), dur = strokeMs(lens[start]) / mult;
+
+  const reveal = (i) => {
+    paths[i].style.transition = 'none';
+    paths[i].style.opacity = 1;
+    nums[i].classList.add('on');
+    if(lines[i].parentNode) lines[i].remove();
   };
-  const tick = (now) => {
-    if(token !== animSeq){ clean(); return; }
-    const el = now - t0;
-    let acc = 0, idx = -1, prog = 0;
-    for(let i = 0; i < durs.length; i++){
-      if(el < acc + durs[i]){ idx = i; prog = (el - acc) / durs[i]; break; }
-      acc += durs[i];
-    }
-    if(idx < 0){ finish(); return; }
-    for(let i = 0; i < idx; i++){
-      paths[i].style.opacity = 1;
-      nums[i].classList.add('on');
-      if(lines[i].parentNode) lines[i].remove();
-    }
-    lines[idx].style.strokeDashoffset = lens[idx] * (1 - prog);
+  const placeDot = (i, prog) => {
     try{
-      const pt = lines[idx].getPointAtLength(lens[idx] * prog);
+      const pt = lines[i].getPointAtLength(lens[i] * prog);
       dot.setAttribute('cx', pt.x);
       dot.setAttribute('cy', pt.y);
     }catch(e){}
-    if(onTick) onTick(idx + 1, durs.length);
+  };
+  const begin = (i, now) => {
+    cur = i; phase = 'draw'; t0 = now; dur = strokeMs(lens[i]) / mult;
+    lines[i].style.display = '';
+    lines[i].style.strokeDashoffset = lens[i];
+    dot.style.display = '';
+    placeDot(i, 0);
+    if(opt.onTick) opt.onTick(i + 1, N);
+  };
+  const clean = () => { lines.forEach(p => { if(p.parentNode) p.remove(); }); dot.remove(); };
+  const tick = (now) => {
+    if(token !== animSeq) return;
+    if(phase === 'gap'){
+      if(now - t0 < gapMs){ requestAnimationFrame(tick); return; }
+      begin(cur + 1, now);
+      requestAnimationFrame(tick);
+      return;
+    }
+    const prog = Math.min(1, (now - t0) / dur);
+    lines[cur].style.strokeDashoffset = lens[cur] * (1 - prog);
+    placeDot(cur, prog);
+    if(prog < 1){ requestAnimationFrame(tick); return; }
+    reveal(cur);
+    dot.style.display = 'none';
+    if(cur >= end){
+      clean();
+      if(opt.onDone) opt.onDone(cur + 1, N);
+      return;
+    }
+    phase = 'gap';
+    t0 = now;
     requestAnimationFrame(tick);
   };
+  begin(start, performance.now());
   requestAnimationFrame(tick);
 }
 
@@ -1428,10 +1517,12 @@ function setStageMode(on){
   $('viewGlyph').setAttribute('aria-pressed', on ? 'false' : 'true');
   $('viewOrder').setAttribute('aria-pressed', on ? 'true' : 'false');
   $('orderStage').hidden = !on;
+  $('orderTools').hidden = !on;
   if(on){
     stopOrder();
     paintStatic(stageView);
     $('orderCount').textContent = orderCountText();
+    syncSpeedUI();
   }else{
     stopOrder();
     $('orderCount').textContent = '';
@@ -1447,7 +1538,13 @@ function setPadMode(on){
   ov.hidden = !on;
   ov.classList.remove('peek', 'dim');
   ov.classList.add(on ? 'dim' : 'peek');
-  if(on) paintStatic(padView); else stopOrder();
+  if(on){
+    paintStatic(padView);
+    $('padCount').textContent = '';
+  }else{
+    stopOrder();
+    $('padCount').textContent = '';
+  }
   drawPad();
 }
 
@@ -1469,6 +1566,7 @@ function syncStrokeUI(){
     $('orderCount').textContent = '';
   }
   if(padOrderOn) paintStatic(padView);
+  $('padCount').textContent = '';
   padSpokeFor = null;
   drawPad();
 }
@@ -1478,6 +1576,7 @@ const hasTTS = typeof window !== 'undefined' && 'speechSynthesis' in window && '
 let voiceOn = load('hanja_voice') !== '0';
 let koVoice = null;
 let lastSaid = { text:'', at:0 };
+let speakWatch = 0;
 
 function pickKoVoice(){
   if(!hasTTS) return;
@@ -1493,17 +1592,38 @@ function speak(text, force){
   if(!voiceOn && !force) return false;
   const now = Date.now();
   if(!force && text === lastSaid.text && now - lastSaid.at < 2600) return false;
-  try{
-    speechSynthesis.cancel();
+  lastSaid = { text:text, at:now };
+  const makeUtterance = () => {
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'ko-KR';
+    u.lang = 'ko-KR';           // 음성 목록이 비어 있어도(태블릿 첫 실행) lang만으로 읽게 둔다
     u.rate = 0.82;
     u.pitch = 1.04;
+    u.volume = 1;
     if(koVoice) u.voice = koVoice;
-    speechSynthesis.speak(u);
-    lastSaid = { text:text, at:now };
-    return true;
+    return u;
+  };
+  const fire = () => { try{ speechSynthesis.speak(makeUtterance()); }catch(e){} };
+  try{
+    // 안드로이드 크롬·삼성 인터넷은 cancel() 직후 speak()를 부르면 발화를 통째로 삼킨다.
+    // 겹쳐 말할 때만 cancel()하고, 그때는 잠깐 쉬었다가 말한다. 평소엔 바로 speak().
+    if(speechSynthesis.speaking || speechSynthesis.pending){
+      speechSynthesis.cancel();
+      try{ if(speechSynthesis.paused) speechSynthesis.resume(); }catch(e){}
+      window.setTimeout(fire, 90);
+    }else{
+      try{ if(speechSynthesis.paused) speechSynthesis.resume(); }catch(e){}
+      fire();
+    }
   }catch(e){ return false; }
+  // 엔진이 발화를 조용히 버렸을 때(주로 태블릿) 한 번만 다시 시도한다.
+  window.clearTimeout(speakWatch);
+  speakWatch = window.setTimeout(() => {
+    try{
+      if(lastSaid.text !== text) return;
+      if(!speechSynthesis.speaking && !speechSynthesis.pending && !speechSynthesis.paused) fire();
+    }catch(e){}
+  }, 1200);
+  return true;
 }
 function sayChar(it, force){ return it ? speak(it.m + ' ' + it.r, force) : false; }
 function speakForChar(){
@@ -1532,17 +1652,56 @@ $('viewOrder').addEventListener('click', () => { if(!stageOrderOn) setStageMode(
 $('playOrder').addEventListener('click', () => {
   if(!stageView) return;
   setStageMode(true);
-  playOrder(stageView,
-    (i, n) => { $('orderCount').textContent = i + ' / ' + n; },
-    () => { $('orderCount').textContent = orderCountText(); });
+  runOrder(stageView, {
+    onTick: (i, n) => { stageStepIdx = i; $('orderCount').textContent = i + ' / ' + n; },
+    onDone: () => { stageStepIdx = stageView.paths.length; $('orderCount').textContent = orderCountText(); }
+  });
 });
+$('stepOrder').addEventListener('click', () => {
+  if(!stageView) return;
+  if(!stageOrderOn) setStageMode(true);
+  const n = stageView.paths.length;
+  const k = stageStepIdx >= n ? 0 : stageStepIdx;
+  runOrder(stageView, {
+    start: k, end: k,
+    onTick: (i, m) => { $('orderCount').textContent = i + ' / ' + m; },
+    onDone: (marks) => {
+      stageStepIdx = marks;
+      $('orderCount').textContent = marks + ' / ' + n;
+    }
+  });
+});
+document.querySelectorAll('[data-speed]').forEach(b => {
+  b.addEventListener('click', () => setOrderSpeed(b.dataset.speed));
+});
+syncSpeedUI();
 $('padOrder').addEventListener('click', () => setPadMode(!padOrderOn));
 $('padPlay').addEventListener('click', () => {
   if(!padView) return;
   if(!padOrderOn) setPadMode(true);
   const ov = $('padOverlay');
   ov.classList.remove('peek', 'dim');
-  playOrder(padView, null, () => { ov.classList.add('dim'); });
+  runOrder(padView, {
+    onTick: (i, n) => { padStepIdx = i; $('padCount').textContent = i + ' / ' + n; },
+    onDone: () => { padStepIdx = padView.paths.length; $('padCount').textContent = ''; ov.classList.add('dim'); }
+  });
+});
+$('padStep').addEventListener('click', () => {
+  if(!padView) return;
+  if(!padOrderOn) setPadMode(true);
+  const ov = $('padOverlay');
+  ov.classList.remove('peek', 'dim');
+  const n = padView.paths.length;
+  const k = padStepIdx >= n ? 0 : padStepIdx;
+  runOrder(padView, {
+    start: k, end: k,
+    onTick: (i) => { padStepIdx = i; $('padCount').textContent = i + ' / ' + n; },
+    onDone: (marks) => {
+      padStepIdx = marks;
+      $('padCount').textContent = marks + ' / ' + n;
+      ov.classList.add('dim');
+    }
+  });
 });
 $('speakBtn').addEventListener('click', () => { sayChar(item(), true); });
 $('voiceToggle').addEventListener('click', () => {
