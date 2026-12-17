@@ -451,6 +451,61 @@ select.s4sel.no,input.s4in.no{border-color:#f2a2a6;background:#fff6f6}
 .tpv.ok .tpv-fb{color:#0b7a51}
 .tpv.no .tpv-fb{color:#b32025}
 .tp-count{font-size:11px;color:#8aa0b6;font-weight:800;margin-left:4px}
+
+/* ---------- G2 S4 실전 세션 테스트 (40점 포맷) ---------- */
+.g2card{display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:18px;background:linear-gradient(135deg,#fff6eb 0%,#fffdf8 100%);border:1.5px solid #f4cfa0;margin-top:12px;cursor:pointer;box-shadow:0 3px 10px rgba(185,112,24,.08)}
+.g2card-i{font-size:26px;line-height:1}
+.g2card-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.g2card-k{font-size:10.5px;font-weight:900;letter-spacing:.04em;color:#b86214}
+.g2card-t b{font-size:15px;color:#1d2b45}
+.g2card-t span{font-size:12.5px;color:#526179}
+.g2card-p{font-weight:800;color:#b86214 !important;margin-top:2px}
+.g2card-go{font-weight:900;font-size:13px;color:#b86214;white-space:nowrap}
+.g2-setswitch{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.g2-setbtn{flex:1 1 140px;padding:9px 11px;border-radius:12px;border:1.5px solid var(--line);background:#fff;text-align:left;cursor:pointer;font-size:12.5px}
+.g2-setbtn.on{border-color:#d47a1f;background:#fff7ed;box-shadow:0 2px 8px rgba(212,122,31,.12)}
+.g2-setbtn b{display:block;font-size:13.5px;color:#1b2840}
+.g2-setbtn span{display:block;font-size:11.5px;color:#627089;margin-top:2px}
+.g2-wb{background:#f4f7fc;border:1.5px solid #d9e4f5;border-radius:14px;padding:11px 13px;margin:10px 0 12px}
+.g2-wb-t{font-size:12px;font-weight:900;color:#284a82;margin-bottom:7px}
+.g2-wb-list{display:flex;flex-wrap:wrap;gap:6px}
+.g2-wb-chip{background:#fff;border:1px solid #c9d8ef;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;color:#1e3050}
+.g2-passage{background:#fcfcfd;border:1.5px solid #dce4f0;border-radius:16px;padding:14px 15px;margin:10px 0 14px;font-size:14.2px;line-height:1.68;color:#1d293d}
+.g2-passage h3{margin:0 0 8px;font-size:15px;color:#173d7a}
+.g2-passage p{margin:0 0 10px}
+.g2-passage p:last-child{margin-bottom:0}
+.g2-q{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px}
+.g2-q.ok{border-color:#6bc492;background:#f4fcf7}
+.g2-q.bad{border-color:#eb8996;background:#fff6f7}
+.g2-q-stem{font-size:14px;font-weight:700;color:#19253a;line-height:1.5;margin-bottom:9px}
+.g2-q-note{font-size:12px;color:#66758f;margin-bottom:6px;font-weight:700}
+.g2-opts{display:flex;flex-direction:column;gap:6px}
+.g2-opt{display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border-radius:11px;border:1.5px solid #dde4ef;background:#fff;text-align:left;cursor:pointer;font-size:13.5px;color:#1d2b45;line-height:1.4}
+.g2-opt.on{border-color:#2c74d6;background:#eef5ff;font-weight:700}
+.g2-opt.ok{border-color:#1f8a4c;background:#e8f8ef}
+.g2-opt.bad{border-color:#d14358;background:#fdecee}
+.g2-inp{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:11px;border:1.5px solid #cfd9e8;font-size:14.5px;font-weight:700;color:#16243b;background:#fff}
+.g2-inp:focus{outline:none;border-color:#2c74d6}
+.g2-tfrow{display:grid;grid-template-columns:1fr;gap:8px}
+.g2-tfitem{background:#f8fafd;border:1px solid #e1e8f3;border-radius:11px;padding:9px 10px}
+.g2-tfbtns{display:flex;gap:8px;margin-top:6px}
+.g2-tfbtn{flex:1;padding:7px 0;border-radius:9px;border:1.5px solid #d5dfee;background:#fff;font-weight:800;font-size:12.5px;cursor:pointer}
+.g2-tfbtn.on{border-color:#2c74d6;background:#eef5ff;color:#154b9b}
+.g2-exp{margin-top:9px;padding:9px 11px;border-radius:11px;background:#f4f7fc;font-size:12.5px;line-height:1.52;color:#273854}
+.g2-wbox{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px}
+.g2-wbox h3{margin:0 0 8px;font-size:14.5px;color:#173d7a}
+.g2-wlabel{display:block;font-size:12px;font-weight:800;color:#4a5a75;margin:8px 0 4px}
+.g2-wta{width:100%;box-sizing:border-box;min-height:54px;padding:9px 11px;border-radius:11px;border:1.5px solid #cfd9e8;font-size:13.5px;line-height:1.45;font-family:inherit;resize:vertical}
+.g2-rubric-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #edf1f7;font-size:13px}
+.g2-rubric-row:last-child{border-bottom:0}
+.g2-rubric-btns{display:flex;gap:4px;flex-wrap:wrap}
+.g2-rbtn{min-width:30px;padding:4px 7px;border-radius:8px;border:1px solid #cfd9e8;background:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.g2-rbtn.on{background:#2c74d6;color:#fff;border-color:#2c74d6}
+.g2-scoregrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.g2-scbox{background:#f7f9fd;border:1.5px solid #dce5f2;border-radius:13px;padding:10px 11px}
+.g2-scbox b{display:block;font-size:12px;color:#526179}
+.g2-scbox span{display:block;font-size:18px;font-weight:900;color:#173d7a;margin-top:2px}
+
 </style>
 </head>
 <body>
@@ -2352,6 +2407,565 @@ function s4FooterNav(){
   '</div>';
 }
 
+
+/* =====================================================================
+   윤아(Grace) G2 S4 실전 세션 테스트 (4영역 40점 포맷)
+   - 세트 1: G2 S4 실제 시험 오답 복습 (2026-12-16 Grace 19.7/40)
+   - 세트 2: G2 S4형 실전 모의고사 1회 (새 지문·새 문제 40점)
+   ===================================================================== */
+const G2S4_KEY = 'twinkle.yuna.g2s4.v1';
+
+const G2S4_SETS = {
+  real: {
+    id: 'real',
+    badge: '2026-12-16 실제 시험 복습 · 40점',
+    title: 'G2 S4 실제 시험 오답 복습',
+    sub: 'Lucky pancakes · Grace (실제 점수 19.7/40)',
+    vocabA_bank: ['slab','dotty','filthy','dam','whisker','peep','crave','meadow','colossal','repulsive'],
+    vocabA: [
+      {id:'va1', def:'1. very dirty', ans:['filthy'], exp:'filthy = 몹시 더러운 (윤아 정답 ✓)'},
+      {id:'va2', def:'2. extremely large', ans:['colossal'], exp:'colossal = 거대한, 엄청나게 큰 (윤아 정답 ✓)'},
+      {id:'va3', def:'3. a huge wall that holds water back', ans:['dam'], exp:'dam = 물을 막는 댐 (윤아 정답 ✓)'},
+      {id:'va4', def:'4. hairs growing on the face, like a cat or tiger', ans:['whisker','whiskers'], exp:'whisker = 고양이·호랑이 등의 수염 (윤아 정답 ✓)'},
+      {id:'va5', def:'5. to look secretly at something', ans:['peep'], exp:'peep = 몰래 엿보다 (윤아 정답 ✓)'}
+    ],
+    vocabB_bank: ['long for','stir','hostile','ripe','slug','afford','headline','perish','biscuit','sardine'],
+    vocabB: [
+      {id:'vb1', stem:'1. Grandma ______ the soup with a wooden spoon to make sure that all the delicious ingredients were mixed together perfectly.', ans:['stirred'], exp:'정답: stirred. 단모음+단자음(stir)의 과거형은 r을 한 번 더 써서 stirred! (이번 오답: stired, -0.5)'},
+      {id:'vb2', stem:'2. These peaches aren\'t ______, so we can\'t eat them yet. They are still too hard, and probably won\'t taste good.', ans:['ripe'], exp:'정답: ripe. ripe는 형용사(익은)라서 be동사 뒤에 원형 그대로 씁니다. -d를 붙이지 않아요! (이번 오답: riped, -0.5)'},
+      {id:'vb3', stem:'3. Because Jonny didn\'t water his plants, they ______. Their leaves turned yellow and fell off, and their stems dried up.', ans:['perished'], exp:'정답: perished. 앞의 didn\'t water에 맞춘 과거형 perished (윤아 정답 ✓)'},
+      {id:'vb4', stem:'4. The little girl ______ a puppy. She wants a puppy for Christmas, but Santa can\'t deliver puppies on his sleigh.', ans:['longs for'], exp:'정답: longs for. 주어 The little girl(3인칭 단수) + 뒷문장 wants(현재)에 맞춰 동사 뒤에 -s를 꼭 붙여 longs for!'},
+      {id:'vb5', stem:'5. There is a huge ______ on the grass out there! It\'s so slimy! Do you think it will eat our flowers?', ans:['slug'], exp:'정답: slug (민달팽이) (윤아 정답 ✓)'}
+    ],
+    grammar: [
+      {id:'g1', type:'mcq', group:'1-2. exaggeration(과장) vs generalization(일반화)', stem:'1. I have tons of homework.', opts:[{v:'a',t:'a. exaggeration'},{v:'b',t:'b. generalization'}], ans:'a', exp:'숙제가 몇 톤(tons)이나 된다는 건 과장(exaggeration)! (윤아 정답 ✓)'},
+      {id:'g2', type:'mcq', group:'1-2. exaggeration(과장) vs generalization(일반화)', stem:'2. Many students enjoy playing card games during breaktime.', opts:[{v:'a',t:'a. exaggeration'},{v:'b',t:'b. generalization'}], ans:'b', exp:'많은 학생들에 대한 일반적인 경향이므로 generalization! (윤아 정답 ✓)'},
+      {id:'g3', type:'mcq', group:'3-4. hypothetical sentence (가정·조건 문장)', stem:'3. I ______ if you had woken up earlier, you wouldn\'t have been late for school.', opts:[{v:'a',t:'a. suppose'},{v:'b',t:'b. could'},{v:'c',t:'c. as if'}], ans:'a', exp:'정답: a. suppose ("내 생각엔 네가 더 일찍 일어났다면~"). I could if...는 문장이 이어지지 않아요. (이번 오답: could)'},
+      {id:'g4', type:'mcq', group:'3-4. hypothetical sentence (가정·조건 문장)', stem:'4. Bring a raincoat ______ it rains in the evening.', opts:[{v:'a',t:'a. what if'},{v:'b',t:'b. in case'},{v:'c',t:'c. would'}], ans:'b', exp:'in case = ~할 경우에 대비해서 (윤아 정답 ✓)'},
+      {id:'g5', type:'fill', group:'5-7. demonstrative pronoun (Word Bank: this, that, these, those)', stem:'5. Three ladybugs just landed on your arm. You say, "Look at ______!"', ans:['these'], exp:'정답: these. 내 팔 위(가까이) + 무당벌레 3마리(복수) → these! (이번 오답: that)'},
+      {id:'g6', type:'fill', group:'5-7. demonstrative pronoun (Word Bank: this, that, these, those)', stem:'6. Your teacher asks you to get books from the back of the room. They say, "Please get ______ and bring them to my desk."', ans:['those'], exp:'정답: those. 교실 뒤쪽(멀리) + books/them(복수) → those! (이번 오답: this)'},
+      {id:'g7', type:'fill', group:'5-7. demonstrative pronoun (Word Bank: this, that, these, those)', stem:'7. A dog on the other side of the road is wagging its tail. You say, "______ is so cute."', ans:['that'], exp:'정답: that. 길 건너편(멀리) + 강아지 1마리(단수, is) → that! (이번 오답: these)'},
+      {id:'g8', type:'fill', group:'8-10. 굵은 글씨(오류) 바르게 고쳐 쓰기', stem:'8. I won the **first** place medal! My friend got a prize for coming 2nd. (Use an ordinal number)', ans:['1st'], exp:'정답: 1st. 2nd에 맞춰 서수 숫자로 1st! (윤아 정답 ✓)'},
+      {id:'g9', type:'fill', group:'8-10. 굵은 글씨(오류) 바르게 고쳐 쓰기', stem:'9. The house, **who** was old, was haunted.', ans:['which','that'], exp:'정답: which (또는 that). 선행사가 사람 아닌 집(The house)이므로 who나 whom이 아니라 which를 써야 해요! (이번 오답: whom)'},
+      {id:'g10', type:'fill', group:'8-10. 굵은 글씨(오류) 바르게 고쳐 쓰기', stem:'10. We woke up at **seven am o\'clock** in the morning.', ans:['7:00 a.m.','7 a.m.','7 am','7:00 am','seven o\'clock','7 o\'clock','seven a.m.','seven am','seven'], exp:'정답: 7:00 a.m. 또는 seven o\'clock. am과 o\'clock을 함께 쓰면 중복이에요! 숫자 7만 쓰면 단위/시간 표기가 빠져 오답 처리됐어요.'}
+    ],
+    reading1: {
+      title: 'READING PASSAGE 1 — Neptune and Venus',
+      paragraphs: [
+        'Neptune and Venus are two very different planets in our solar system. Neptune is known for its deep blue color, powerful winds, and how far away from the Sun it is. Venus is famous for its bright appearance and extremely hot surface. Let\'s compare these unusual planets.',
+        'Neptune is the eighth planet from the Sun, while Venus is the second. Neptune is more than 30 times farther from the Sun than Earth, but Venus is much closer to the Sun than Earth is. Neptune looks blue because a gas called methane in its atmosphere absorbs some colors of sunlight and reflects blue light. Venus looks bright in the sky because its thick clouds reflect sunlight.',
+        'The planets are very different inside their atmospheres, too. Neptune has no solid surface that a person could stand on. Its atmosphere is made mostly of gases like hydrogen and helium, with a small amount of methane. Neptune is extremely cold, and its winds can race across the planet at amazing speeds. It also has rings and many moons, including a large moon named Triton.',
+        'Venus, by contrast, is a rocky planet with mountains, plains, and volcanoes. Its thick atmosphere is made mostly of carbon dioxide and is covered with dense clouds. These clouds trap heat, making Venus the hottest planet in our solar system—even hotter than Mercury, which is closer to the Sun.',
+        'Although the planets are different, both are difficult places for people to visit. Neptune is far away, cold, and stormy. Venus is close by comparison, but its surface is far too hot and its atmosphere is dangerous. Spacecraft have helped scientists learn about both planets, but there is still much to discover.',
+        'Neptune and Venus show how different planets can be. One is a distant, icy giant with fierce winds; the other is a rocky world hidden beneath thick clouds. Which planet would you explore?'
+      ],
+      qs: [
+        {id:'r1_1', type:'mcq', stem:'1. Which of the following would make the best title for the passage?', opts:[{v:'A',t:'A. Life on Mars'},{v:'B',t:'B. The Most Unusual Planet in the Solar System'},{v:'C',t:'C. Two Different Planets'},{v:'D',t:'D. Venus: The Most Dangerous Place to Live'}], ans:'C', exp:'정답: C. 해왕성(Neptune)과 금성(Venus) 두 행성을 나란히 비교하는 글이므로 Two Different Planets! (이번 오답: B)'},
+        {id:'r1_2', type:'mcq', stem:'2. Why is Neptune blue?', opts:[{v:'A',t:'A. Because it is so cold and covered in ice.'},{v:'B',t:'B. Because its atmosphere reflects blue light.'},{v:'C',t:'C. Because it has thick clouds which reflect the sunlight.'},{v:'D',t:'D. Because methane gas is always blue.'}], ans:'B', exp:'정답: B. 2문단: "methane in its atmosphere absorbs some colors of sunlight and reflects blue light." (이번 오답: A)'},
+        {id:'r1_3', type:'mcq', stem:'3. Which is closest in meaning to the word "distant"?', opts:[{v:'A',t:'A. Deep'},{v:'B',t:'B. Frightening'},{v:'C',t:'C. Far'},{v:'D',t:'D. Interesting'}], ans:'C', exp:'정답: C. distant = 멀리 떨어진(far). (이번 오답: B. Frightening)'},
+        {id:'r1_4', type:'mcq', stem:'4. Which of the following is TRUE about Venus?', opts:[{v:'A',t:'A. It is much colder than Mercury.'},{v:'B',t:'B. Scientists don\'t know anything about it.'},{v:'C',t:'C. Venus does not have a solid surface to stand on.'},{v:'D',t:'D. Its atmosphere contains lots of carbon dioxide.'}], ans:'D', exp:'정답: D. 4문단: "Its thick atmosphere is made mostly of carbon dioxide". (윤아 정답 ✓)'},
+        {id:'r1_5', type:'mcq', stem:'5. What does the writer of the passage think about Neptune and Venus?', opts:[{v:'A',t:'A. Neptune and Venus are very different planets, and are both interesting.'},{v:'B',t:'B. There is no point in learning about Neptune or Venus, since we can\'t visit them.'},{v:'C',t:'C. Neptune and Venus have similar atmospheres and surfaces.'},{v:'D',t:'D. Scientists already know everything about both planets, so let\'s stop studying them.'}], ans:'A', exp:'정답: A. 1문단·6문단에서 두 행성이 매우 다르면서도 흥미로운 탐험 대상임을 말하고 있어요. (이번 오답: C)'}
+      ]
+    },
+    reading2: {
+      title: 'READING PASSAGE 2 — Kate\'s Magic Shoes',
+      paragraphs: [
+        'Kate was visiting her grandmother, who lived near a quiet forest. Kate loved dancing, but she often felt shy when people watched her. One afternoon, while walking along a path, she heard music coming from behind a tree. Curious, she followed the sound and met a tiny elf wearing a green coat.',
+        'The elf held out a pair of sparkling silver shoes. "These are magic dancing shoes," he said. "Put them on, and you will dance beautifully." Kate thanked him and slipped them onto her feet. At once, music seemed to fill the air, and her feet began to move.',
+        'Kate danced across the path, twirling and leaping with joy. She had never danced so well before. Soon, she was performing gracefully in the village square. People gathered to watch and clapped happily. Kate felt proud and excited. However, when she tried to take off the shoes, they would not come off.',
+        'At first, Kate thought the shoes were simply too tight. She pulled at them, but they stayed firmly on her feet. She asked the elf for help, but he had disappeared. "How will I rest?" Kate worried. "And what if I have to dance when I don\'t want to?"',
+        'The shoes carried Kate into a lively dance at the village festival. Everyone cheered as she spun beneath the bright lanterns. Though she enjoyed dancing, she was tired and wanted to stop. She shouted, "Magic shoes, please let me choose when to dance!"',
+        'Suddenly, the music stopped. The shoes became ordinary silver shoes, and Kate could take them off. She thanked the elf, who appeared beside a tree and smiled. From then on, Kate practiced dancing because she loved it, not because the shoes made her. She kept them safely on a shelf and wore them only when she wanted to dance. At the next village festival, Kate performed happily—and stopped whenever she chose.'
+      ],
+      qs: [
+        {id:'r2_1', type:'mcq', stem:'1. What is the best title for the passage?', opts:[{v:'A',t:'A. The Dancing Elf'},{v:'B',t:'B. Kate\'s Magic Cloak'},{v:'C',t:'C. The Invisible Shoes'},{v:'D',t:'D. Kate\'s Magic Shoes'}], ans:'D', exp:'정답: D. Kate\'s Magic Shoes (윤아 정답 ✓)'},
+        {id:'r2_2', type:'mcq', stem:'2. Why was Kate worried when she couldn\'t take the shoes off?', opts:[{v:'A',t:'A. She was worried that she wouldn\'t be able to rest.'},{v:'B',t:'B. She was worried that the shoes would make her dance too quickly.'},{v:'C',t:'C. She was worried that the villagers wouldn\'t enjoy her dance anymore.'},{v:'D',t:'D. She was worried that the shoes would stop her from dancing when she wanted to.'}], ans:'A', exp:'정답: A. 4문단: "How will I rest?" Kate worried. (이번 오답: C)'},
+        {id:'r2_3', type:'mcq', stem:'3. Which of the following CANNOT be answered by reading the text?', opts:[{v:'A',t:'A. How did people feel when they saw Kate dancing?'},{v:'B',t:'B. What did Kate say to the shoes when they wouldn\'t come off?'},{v:'C',t:'C. How did the shoes get their magical power?'},{v:'D',t:'D. Where did Kate meet the elf?'}], ans:'C', exp:'정답: C. A(박수치며 응원함)·B("Magic shoes, please let me choose...")·D(숲길 나무 뒤)는 모두 본문에 있어요. 신발이 마법의 힘을 어떻게 얻었는지는 본문에 없어요! (이번 오답: B)'},
+        {id:'r2_4', type:'tf2', stem:'4. Circle TRUE or FALSE:', items:[
+          {k:'a', text:'A. Music filled the air when Kate put on the shoes.', ans:'TRUE'},
+          {k:'b', text:'B. Kate only saw the elf once.', ans:'FALSE'}
+        ], exp:'정답: A=TRUE (2문단), B=FALSE (숲길에서 처음 만난 뒤, 6문단에서 나무 옆에 다시 나타난 요정에게 감사 인사를 했으므로 두 번 만났어요!)'},
+        {id:'r2_5', type:'mcq', stem:'5. Which is closest in meaning to the word "lively"?', opts:[{v:'A',t:'A. Delicious'},{v:'B',t:'B. Exciting'},{v:'C',t:'C. Sleepy'},{v:'D',t:'D. Frantic'}], ans:'B', exp:'정답: B. lively = 활기찬, 신나는(exciting). (이번 오답: A. Delicious)'}
+      ]
+    },
+    writing: {
+      prompt: 'What is the best way to make new friends?',
+      feedback: '이번 시험 선생님 피드백(26/50 = 5.2점): 질문은 "새 친구를 사귀는 가장 좋은 방법(How)"인데, 본론에서 "친구를 사귄 이유(Why)"를 적어서 점수가 깎였어요. 또 Background에 들어갈 내용과 Explanation(본론 설명)이 바뀌었어요.',
+      checklist: [
+        'Introduction의 Hook·Background가 "새 친구 사귀는 방법"을 소개하는 내용인가?',
+        'Body의 Topic Sentence가 "내가 고른 가장 좋은 방법 1가지(또는 단계)"를 말하고 있나? (왜 사귀는지가 아님!)',
+        'Explanation A·B·C가 그 방법이 왜/어떻게 효과적인지 구체적으로 설명하나?',
+        'Conclusion이 본론의 핵심 방법을 한 문장으로 요약하고 마무리하나?'
+      ],
+      sample: {
+        hook: 'Have you ever walked into a new classroom and felt nervous about talking to someone?',
+        bg1: 'Making new friends can feel difficult at first, especially when you do not know anyone.',
+        bg2: 'However, small friendly actions can make a huge difference.',
+        bg3: 'A warm smile and a simple question are easy ways anyone can start.',
+        thesis: 'The best way to make new friends is to smile warmly and ask a kind question about what they like.',
+        topic: 'Starting with a smile and a simple question helps a new classmate feel comfortable talking to you.',
+        expA: 'First, smiling shows that you are friendly and happy to meet them.',
+        expB: 'Second, asking about their favorite game or book gives both of you something fun to talk about.',
+        expC: 'Finally, listening carefully when they answer makes them feel respected and glad to be with you.',
+        ex: 'For example, on my first day at school, I smiled at the girl next to me and asked what book she was reading, and we soon became best friends.',
+        conc: 'Because of these simple steps, anyone can turn a shy moment into a new friendship.',
+        sum: 'In summary, smiling warmly and showing interest in others is the best way to make new friends.',
+        fin: 'In addition, being kind every day helps a new friendship grow stronger.',
+        closer: 'Next time you see someone new, try smiling and saying hello—you might meet your next best friend!'
+      }
+    }
+  },
+  mock1: {
+    id: 'mock1',
+    badge: 'G2 S4 실전 모의고사 1회 · 40점',
+    title: 'G2 S4형 실전 모의고사 1회',
+    sub: '실제 시험과 똑같은 4영역 40점 · 새 지문·새 문제',
+    vocabA_bank: ['glacier','fragile','sturdy','murmur','wander','blossom','shelter','scorch','ancient','puzzled'],
+    vocabA: [
+      {id:'va1', def:'1. easily broken or damaged', ans:['fragile'], exp:'fragile = 깨지기 쉬운, 약한'},
+      {id:'va2', def:'2. very old, from a long time ago', ans:['ancient'], exp:'ancient = 고대의, 아주 오래된'},
+      {id:'va3', def:'3. to walk around slowly without a clear direction', ans:['wander'], exp:'wander = 정처 없이 거닐다, 배회하다'},
+      {id:'va4', def:'4. a place that protects you from bad weather or danger', ans:['shelter'], exp:'shelter = 피난처, 쉼터'},
+      {id:'va5', def:'5. strong and well-built', ans:['sturdy'], exp:'sturdy = 튼튼한, 견고한'}
+    ],
+    vocabB_bank: ['cherish','glimpse','grumble','damp','vanish','eager','tangle','rescue','soar','hollow'],
+    vocabB: [
+      {id:'vb1', stem:'1. When the sun came out, the morning fog ______ quickly into the blue sky.', ans:['vanished'], exp:'정답: vanished. 앞의 came out에 맞춰 과거형 vanished.'},
+      {id:'vb2', stem:'2. Be careful with those towels; they are still ______ from the rain.', ans:['damp'], exp:'정답: damp. damp(축축한)는 형용사이므로 be동사 뒤에 원형 그대로 써요! (-ed 붙이지 않기)'},
+      {id:'vb3', stem:'3. Mia ______ the quiet Sunday mornings she spends reading with her dad.', ans:['cherishes'], exp:'정답: cherishes. 주어 Mia(3인칭 단수) + spends(현재)에 맞춰 -es를 붙여 cherishes!'},
+      {id:'vb4', stem:'4. The eagle ______ high above the snowy mountains before diving down.', ans:['soared'], exp:'정답: soared (과거 시제).'},
+      {id:'vb5', stem:'5. After the storm, the brave firefighters ______ a lost kitten from the tall tree.', ans:['rescued'], exp:'정답: rescued (과거 시제).'}
+    ],
+    grammar: [
+      {id:'g1', type:'mcq', group:'1-2. exaggeration(과장) vs generalization(일반화)', stem:'1. My backpack weighs a million pounds today!', opts:[{v:'a',t:'a. exaggeration'},{v:'b',t:'b. generalization'}], ans:'a', exp:'가방이 100만 파운드나 나간다는 건 과장(exaggeration)!'},
+      {id:'g2', type:'mcq', group:'1-2. exaggeration(과장) vs generalization(일반화)', stem:'2. Most kids like eating ice cream on hot summer days.', opts:[{v:'a',t:'a. exaggeration'},{v:'b',t:'b. generalization'}], ans:'b', exp:'대부분의 아이들에 대한 일반적 진술이므로 generalization!'},
+      {id:'g3', type:'mcq', group:'3-4. hypothetical sentence (가정·조건 문장)', stem:'3. I ______ if we left ten minutes earlier, we wouldn\'t miss the bus.', opts:[{v:'a',t:'a. suppose'},{v:'b',t:'b. unless'},{v:'c',t:'c. as if'}], ans:'a', exp:'정답: a. suppose ("내 생각엔 우리가 10분 일찍 떠났다면 버스를 안 놓칠 텐데").'},
+      {id:'g4', type:'mcq', group:'3-4. hypothetical sentence (가정·조건 문장)', stem:'4. Take an extra pencil ______ yours breaks during the test.', opts:[{v:'a',t:'a. what if'},{v:'b',t:'b. in case'},{v:'c',t:'c. would'}], ans:'b', exp:'정답: b. in case (~할 경우에 대비해서).'},
+      {id:'g5', type:'fill', group:'5-7. demonstrative pronoun (Word Bank: this, that, these, those)', stem:'5. Look at the colorful kites flying high up in the sky over there! "______ kites look amazing!"', ans:['those'], exp:'정답: those. 저기 하늘 멀리(over there) + 연 여러 개(kites, 복수) → those!'},
+      {id:'g6', type:'fill', group:'5-7. demonstrative pronoun (Word Bank: this, that, these, those)', stem:'6. You are holding two fresh strawberries in your hand. You say, "______ taste so sweet!"', ans:['these'], exp:'정답: these. 내 손 안(가까이) + 딸기 2개(taste, 복수) → these!'},
+      {id:'g7', type:'fill', group:'5-7. demonstrative pronoun (Word Bank: this, that, these, those)', stem:'7. Someone left a red umbrella by the front door across the hall. You say, "Whose umbrella is ______?"', ans:['that'], exp:'정답: that. 복도 건너편 현관(멀리) + 우산 1개(is, 단수) → that!'},
+      {id:'g8', type:'fill', group:'8-10. 굵은 글씨(오류) 바르게 고쳐 쓰기', stem:'8. Our team finished in **third** place, right after 1st and 2nd! (Use an ordinal number)', ans:['3rd'], exp:'정답: 3rd. 1st, 2nd에 맞춘 서수 숫자 표기는 3rd!'},
+      {id:'g9', type:'fill', group:'8-10. 굵은 글씨(오류) 바르게 고쳐 쓰기', stem:'9. The bicycle, **who** had a bright blue basket, belonged to Leo.', ans:['which','that'], exp:'정답: which (또는 that). 자전거(The bicycle)는 사물이므로 who 대신 which!'},
+      {id:'g10', type:'fill', group:'8-10. 굵은 글씨(오류) 바르게 고쳐 쓰기', stem:'10. The school bus arrives at **eight am o\'clock** every morning.', ans:['8:00 a.m.','8 a.m.','8 am','8:00 am','eight o\'clock','8 o\'clock','eight a.m.','eight am','eight'], exp:'정답: 8:00 a.m. 또는 eight o\'clock. am과 o\'clock을 같이 쓰면 중복이에요!'}
+    ],
+    reading1: {
+      title: 'READING PASSAGE 1 — Owls and Bats',
+      paragraphs: [
+        'Owls and bats are both famous animals of the night, yet they belong to very different animal groups. An owl is a bird with feathers and a sharp beak, while a bat is the only mammal that can truly fly. Let\'s compare how these two night flyers survive in the dark.',
+        'Owls have huge eyes that are built to gather as much light as possible. Because their eyes cannot move inside their sockets, an owl must turn its whole head to look around. Even more amazing, owls have special soft edges on their wing feathers. These soft feathers break up the air so owls fly in almost complete silence, allowing them to sneak up on mice.',
+        'Bats, on the other hand, do not have feathers at all. Their wings are made of thin, stretchy skin stretched over long finger bones. Most bats do not rely mainly on eyesight to hunt at night. Instead, they use echolocation: they send out high-pitched sounds and listen carefully as the echoes bounce back from insects and trees.',
+        'Both animals find clever ways to rest during the daytime. Many owls perch quietly high in hollow trees or barns, blending in with the bark. Bats often hang upside down in dark caves, attics, or under bridges in large groups.',
+        'Although people sometimes feel nervous around bats or owls, both are helpful to humans. Owls keep mice from eating farmers\' crops, and a single bat can eat hundreds of mosquitoes in one night. Even though they look and hunt differently, both are amazing night hunters.'
+      ],
+      qs: [
+        {id:'r1_1', type:'mcq', stem:'1. Which of the following would make the best title for the passage?', opts:[{v:'A',t:'A. Why Bats Sleep Upside Down'},{v:'B',t:'B. The Biggest Bird in the Forest'},{v:'C',t:'C. Two Night Flyers: Owls and Bats'},{v:'D',t:'D. How Farmers Protect Their Crops'}], ans:'C', exp:'정답: C. 부엉이(Owls)와 박쥐(Bats) 두 밤의 비행 동물을 비교하는 글이에요.'},
+        {id:'r1_2', type:'mcq', stem:'2. How do bats find insects in the dark?', opts:[{v:'A',t:'A. By turning their heads all the way around.'},{v:'B',t:'B. By listening to echoes from sounds they make.'},{v:'C',t:'C. By using soft feathers on their wings.'},{v:'D',t:'D. By following bright lantern lights.'}], ans:'B', exp:'정답: B. 3문단: "they send out high-pitched sounds and listen carefully as the echoes bounce back".'},
+        {id:'r1_3', type:'mcq', stem:'3. Which is closest in meaning to the word "silence"?', opts:[{v:'A',t:'A. Quietness'},{v:'B',t:'B. Speed'},{v:'C',t:'C. Darkness'},{v:'D',t:'D. Danger'}], ans:'A', exp:'정답: A. silence = 고요함, 소리 없음(quietness).'},
+        {id:'r1_4', type:'mcq', stem:'4. Which of the following is TRUE about owls?', opts:[{v:'A',t:'A. Owls are mammals with thin wing skin.'},{v:'B',t:'B. Owls can roll their eyes easily without moving their heads.'},{v:'C',t:'C. Owls always hang upside down in caves.'},{v:'D',t:'D. Special soft feathers help them fly quietly.'}], ans:'D', exp:'정답: D. 2문단: "special soft edges on their wing feathers... fly in almost complete silence".'},
+        {id:'r1_5', type:'mcq', stem:'5. What does the writer of the passage think about owls and bats?', opts:[{v:'A',t:'A. Even though they look different, both are amazing night hunters.'},{v:'B',t:'B. Bats are much more dangerous to farmers than owls.'},{v:'C',t:'C. Owls and bats should not live near people.'},{v:'D',t:'D. Owls and bats hunt in the exact same way.'}], ans:'A', exp:'정답: A. 마지막 문장: "Even though they look and hunt differently, both are amazing night hunters."'}
+      ]
+    },
+    reading2: {
+      title: 'READING PASSAGE 2 — Leo\'s Paper Boat',
+      paragraphs: [
+        'After a heavy morning rain, a shallow stream of water ran along the curb in front of Leo\'s house. Leo carefully folded a sheet of blue notebook paper into a neat little boat and wrote his name on its side. Wearing his yellow boots, he stepped outside to test his boat.',
+        'As soon as Leo placed the boat in the stream, the rushing water carried it forward. Leo laughed and jogged beside it, watching the little paper boat bob over tiny pebbles. Suddenly, a gust of wind pushed the boat faster, and it curved around the corner out of sight.',
+        'Leo hurried to the corner, but the stream split into two paths, and the boat was nowhere to be seen. Leo\'s shoulders dropped. He felt sad because he had spent twenty minutes folding it just right.',
+        'Just then, his grandfather called from the wooden footbridge down the lane. "Hey, Leo! Is this blue ship yours?" Leo ran over and gasped. His paper boat had stopped safely against a smooth stone right under the bridge, still dry inside.',
+        'Leo was delighted! His grandfather helped him lift the boat gently out of the water. Together, they walked back to the big puddle in front of the house, where the water was calm and safe. Leo floated his boat there until lunchtime, smiling the whole time.'
+      ],
+      qs: [
+        {id:'r2_1', type:'mcq', stem:'1. What is the best title for the passage?', opts:[{v:'A',t:'A. A Stormy Night at Sea'},{v:'B',t:'B. Leo\'s Little Paper Boat'},{v:'C',t:'C. Grandfather\'s Wooden Bridge'},{v:'D',t:'D. The Lost Yellow Boots'}], ans:'B', exp:'정답: B. Leo가 만든 작은 종이배 이야기예요.'},
+        {id:'r2_2', type:'mcq', stem:'2. Why did Leo feel sad at first?', opts:[{v:'A',t:'A. His yellow boots got soaked in the rain.'},{v:'B',t:'B. His grandfather told him to go inside.'},{v:'C',t:'C. His paper boat floated out of sight around the corner.'},{v:'D',t:'D. The notebook paper tore while he was folding it.'}], ans:'C', exp:'정답: C. 2~3문단: 바람에 배가 모퉁이 너머로 사라져 보이지 않자 슬퍼졌어요.'},
+        {id:'r2_3', type:'mcq', stem:'3. Which of the following CANNOT be answered by reading the text?', opts:[{v:'A',t:'A. What color paper did Leo use for his boat?'},{v:'B',t:'B. Who found Leo\'s boat under the footbridge?'},{v:'C',t:'C. How long did it take Leo to fold the boat?'},{v:'D',t:'D. What color was Leo\'s raincoat?'}], ans:'D', exp:'정답: D. 파란 종이(A)·할아버지(B)·20분(C)은 본문에 있지만, 우비 색깔(D)은 본문에 나오지 않아요!'},
+        {id:'r2_4', type:'tf2', stem:'4. Circle TRUE or FALSE:', items:[
+          {k:'a', text:'A. Leo folded the paper boat by himself.', ans:'TRUE'},
+          {k:'b', text:'B. Leo never saw the paper boat again.', ans:'FALSE'}
+        ], exp:'정답: A=TRUE (1문단 Leo carefully folded...), B=FALSE (4문단 할아버지가 다리 아래에서 찾아주셨어요!)'},
+        {id:'r2_5', type:'mcq', stem:'5. Which is closest in meaning to the word "delighted"?', opts:[{v:'A',t:'A. Worried'},{v:'B',t:'B. Sleepy'},{v:'C',t:'C. Very happy'},{v:'D',t:'D. Angry'}], ans:'C', exp:'정답: C. delighted = 매우 기쁜(very happy).'}
+      ]
+    },
+    writing: {
+      prompt: 'What is the best way to spend a rainy weekend?',
+      feedback: '질문은 "비 오는 주말을 보내는 가장 좋은 방법(What is the best way...)"이에요. 비가 왜 싫은지가 아니라, 어떤 활동이 가장 좋고 왜 좋은지에 맞춰 써 보세요!',
+      checklist: [
+        'Thesis 문장에 내가 고른 "가장 좋은 주말 활동"이 분명히 들어갔나?',
+        'Body의 Explanation A·B·C가 그 활동이 왜 좋은지 이유·장점을 설명하나?',
+        'Example이 실제 경험처럼 구체적인가?',
+        'Conclusion이 앞에서 말한 활동을 한 번 더 정리하고 마무리하나?'
+      ],
+      sample: {
+        hook: 'What do you do when rain taps on your window all Saturday morning?',
+        bg1: 'Rainy weekends often stop us from playing outside at the park.',
+        bg2: 'However, staying indoors does not have to be boring.',
+        bg3: 'With a cozy plan, a rainy day can become your favorite part of the week.',
+        thesis: 'The best way to spend a rainy weekend is to bake something warm with your family and watch a movie together.',
+        topic: 'Baking and watching a movie together turns a gloomy day into a warm family memory.',
+        expA: 'First, measuring and mixing ingredients together is fun and teaches teamwork.',
+        expB: 'Second, the sweet smell from the oven makes the whole house feel cozy.',
+        expC: 'Finally, eating warm treats while watching a funny movie helps everyone relax.',
+        ex: 'For example, last Sunday my family baked chocolate chip cookies and watched an animated film, and we laughed for hours.',
+        conc: 'Because of these simple moments, rainy days can feel even brighter than sunny ones.',
+        sum: 'In summary, baking with family and sharing a movie is the best way to enjoy a rainy weekend.',
+        fin: 'In addition, doing these activities together brings family members closer.',
+        closer: 'Next time it rains on the weekend, grab a mixing bowl and turn your living room into a cozy theater!'
+      }
+    }
+  }
+};
+
+let G2S4 = {
+  setId: 'real',
+  tab: 'V', // V, G, R, W, RES
+  ans: {},  // { [setId]: { [qid]: val } }
+  graded: {}, // { [setId]: { V:bool, G:bool, R:bool } }
+  rubric: {}, // { [setId]: { content:n, creativity:n, structure:n, style:n, grammar:n } }
+  writing: {}, // { [setId]: { hook, bg1, ... } }
+  filter: false,
+  retry: false,
+  redoIds: [],
+  redoAns: {}
+};
+
+function g2s4Load(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(G2S4_KEY) || 'null');
+    if(raw && typeof raw==='object'){
+      G2S4.setId = (raw.setId==='mock1') ? 'mock1' : 'real';
+      G2S4.tab = (['V','G','R','W','RES'].indexOf(raw.tab)>=0) ? raw.tab : 'V';
+      G2S4.ans = raw.ans || {};
+      G2S4.graded = raw.graded || {};
+      G2S4.rubric = raw.rubric || {};
+      G2S4.writing = raw.writing || {};
+      G2S4.filter = !!raw.filter;
+    }
+  }catch(e){}
+}
+g2s4Load();
+let g2s4Timer = null;
+function g2s4SaveNow(){ try{ localStorage.setItem(G2S4_KEY, JSON.stringify({setId:G2S4.setId,tab:G2S4.tab,ans:G2S4.ans,graded:G2S4.graded,rubric:G2S4.rubric,writing:G2S4.writing,filter:G2S4.filter})); }catch(e){} }
+function g2s4SaveSoon(){ clearTimeout(g2s4Timer); g2s4Timer = setTimeout(g2s4SaveNow, 250); }
+function g2s4Cur(){ return G2S4_SETS[G2S4.setId] || G2S4_SETS.real; }
+function g2s4AnsMap(sid){ sid=sid||G2S4.setId; if(!G2S4.ans[sid]) G2S4.ans[sid]={}; return G2S4.ans[sid]; }
+function g2s4GradedMap(sid){ sid=sid||G2S4.setId; if(!G2S4.graded[sid]) G2S4.graded[sid]={V:false,G:false,R:false}; return G2S4.graded[sid]; }
+function g2s4RubricMap(sid){ sid=sid||G2S4.setId; if(!G2S4.rubric[sid]) G2S4.rubric[sid]={content:0,creativity:0,structure:0,style:0,grammar:0}; return G2S4.rubric[sid]; }
+function g2s4WritingMap(sid){ sid=sid||G2S4.setId; if(!G2S4.writing[sid]) G2S4.writing[sid]={}; return G2S4.writing[sid]; }
+
+function g2s4Norm(s){ return String(s||'').trim().toLowerCase().replace(/\s+/g,' '); }
+function g2s4IsSecGraded(sec){ const g=g2s4GradedMap(); return !!g[sec]; }
+function g2s4AnyGraded(){ const g=g2s4GradedMap(); return !!(g.V||g.G||g.R); }
+
+function g2s4GetAns(qid){
+  if(G2S4.retry && G2S4.redoIds.indexOf(qid)>=0) return G2S4.redoAns[qid] || '';
+  return g2s4AnsMap()[qid] || '';
+}
+function g2s4SetAns(qid, val){
+  if(G2S4.retry && G2S4.redoIds.indexOf(qid)>=0){
+    G2S4.redoAns[qid] = val;
+  }else{
+    g2s4AnsMap()[qid] = val;
+  }
+  g2s4SaveSoon();
+}
+
+function g2s4SecItems(sec){
+  const s = g2s4Cur();
+  if(sec==='V') return s.vocabA.concat(s.vocabB);
+  if(sec==='G') return s.grammar;
+  if(sec==='R') return s.reading1.qs.concat(s.reading2.qs);
+  return [];
+}
+
+function g2s4CheckRaw(it, rawVal){
+  if(it.type==='tf2'){
+    const a = g2s4Norm(rawVal && rawVal.a);
+    const b = g2s4Norm(rawVal && rawVal.b);
+    return a===g2s4Norm(it.items[0].ans) && b===g2s4Norm(it.items[1].ans);
+  }
+  if(it.type==='mcq') return g2s4Norm(rawVal) === g2s4Norm(it.ans);
+  const v = g2s4Norm(rawVal);
+  if(!v) return false;
+  const list = Array.isArray(it.ans) ? it.ans : [it.ans];
+  return list.some(x => g2s4Norm(x) === v);
+}
+
+function g2s4ScoreSec(sec){
+  const items = g2s4SecItems(sec);
+  const am = g2s4AnsMap();
+  let ok = 0;
+  items.forEach(it=>{ if(g2s4CheckRaw(it, am[it.id])) ok++; });
+  return { ok, total: items.length };
+}
+
+function g2s4WritingScore(){
+  const r = g2s4RubricMap();
+  const sum = (r.content||0)+(r.creativity||0)+(r.structure||0)+(r.style||0)+(r.grammar||0);
+  return { sum, score10: Math.round((sum/5)*10)/10 };
+}
+
+function g2s4TotalScore(){
+  const g = g2s4GradedMap();
+  const v = g.V ? g2s4ScoreSec('V').ok : 0;
+  const gr = g.G ? g2s4ScoreSec('G').ok : 0;
+  const rd = g.R ? g2s4ScoreSec('R').ok : 0;
+  const w = g2s4WritingScore().score10;
+  const tot = Math.round((v + gr + rd + w)*10)/10;
+  return { v, g:gr, r:rd, w, tot, pct: Math.round((tot/40)*100) };
+}
+
+function g2s4EnterRetry(){
+  const ids = [];
+  ['V','G','R'].forEach(sec=>{
+    if(!g2s4IsSecGraded(sec)) return;
+    const am = g2s4AnsMap();
+    g2s4SecItems(sec).forEach(it=>{ if(!g2s4CheckRaw(it, am[it.id])) ids.push(it.id); });
+  });
+  G2S4.redoIds = ids;
+  G2S4.redoAns = {};
+  G2S4.retry = ids.length > 0;
+  if(!G2S4.retry){
+    G2S4.filter = false;
+    toast('채점된 영역에서 틀린 문제가 없어요! 🎉');
+  }else if(G2S4.tab==='RES' || G2S4.tab==='W'){
+    G2S4.tab = 'V';
+  }
+}
+
+function g2s4HomeCard(){
+  const s = g2s4Cur();
+  const sc = g2s4TotalScore();
+  const any = g2s4AnyGraded();
+  const line = any
+    ? ('현재 점수 '+sc.tot+'/40 ('+sc.pct+'%) · V '+sc.v+' / G '+sc.g+' / R '+sc.r+' / W '+sc.w)
+    : '실제 시험 복습 + 실전 모의고사 1회 (4영역 40점)';
+  return '<div class="g2card" data-act="g2s4Open" role="button" tabindex="0">'+
+    '<div class="g2card-i">🎯</div>'+
+    '<div class="g2card-t">'+
+      '<span class="g2card-k">NEW · G2 S4 실제 시험지 40점 포맷</span>'+
+      '<b>G2 S4 세션 테스트 복습 &amp; 모의고사</b>'+
+      '<span>Vocabulary 10 · Grammar 10 · Reading 10 · Writing 10</span>'+
+      '<span class="g2card-p">'+line+'</span>'+
+    '</div>'+
+    '<span class="g2card-go">열기 →</span>'+
+  '</div>';
+}
+
+function g2s4ShowExp(sec, id){
+  if(G2S4.retry && G2S4.redoIds.indexOf(id)>=0) return false;
+  return g2s4IsSecGraded(sec);
+}
+
+function g2s4RenderFill(sec, it){
+  const show = g2s4ShowExp(sec, it.id);
+  const val = g2s4GetAns(it.id);
+  const ok = show ? g2s4CheckRaw(it, g2s4AnsMap()[it.id]) : null;
+  const cls = show ? (ok ? 'ok' : 'bad') : '';
+  return '<div class="g2-q '+cls+'">'+
+    (it.group ? '<div class="g2-q-note">'+esc(it.group)+'</div>' : '')+
+    '<div class="g2-q-stem">'+esc(it.stem || it.def)+'</div>'+
+    '<input class="g2-inp" type="text" placeholder="답을 입력하세요" value="'+esc(val)+'" data-g2id="'+it.id+'" oninput="g2s4OnInp(this)">'+
+    (show ? '<div class="g2-exp"><b>'+(ok?'정답 ✓':'오답 ✕')+'</b> · '+esc(it.exp)+'</div>' : '')+
+  '</div>';
+}
+
+function g2s4RenderMcq(sec, it){
+  const show = g2s4ShowExp(sec, it.id);
+  const val = g2s4GetAns(it.id);
+  const ok = show ? g2s4CheckRaw(it, g2s4AnsMap()[it.id]) : null;
+  const cls = show ? (ok ? 'ok' : 'bad') : '';
+  return '<div class="g2-q '+cls+'">'+
+    (it.group ? '<div class="g2-q-note">'+esc(it.group)+'</div>' : '')+
+    '<div class="g2-q-stem">'+esc(it.stem)+'</div>'+
+    '<div class="g2-opts">'+it.opts.map(o=>{
+      let ocls = (val===o.v) ? 'on' : '';
+      if(show){
+        if(o.v===it.ans) ocls += ' ok';
+        else if(val===o.v) ocls += ' bad';
+      }
+      return '<button class="g2-opt '+ocls+'" data-act="g2s4Pick" data-id="'+it.id+'" data-val="'+o.v+'">'+esc(o.t)+'</button>';
+    }).join('')+'</div>'+
+    (show ? '<div class="g2-exp"><b>'+(ok?'정답 ✓':'오답 ✕')+'</b> · '+esc(it.exp)+'</div>' : '')+
+  '</div>';
+}
+
+function g2s4RenderTF2(sec, it){
+  const show = g2s4ShowExp(sec, it.id);
+  const val = g2s4GetAns(it.id) || {};
+  const ok = show ? g2s4CheckRaw(it, g2s4AnsMap()[it.id]) : null;
+  const cls = show ? (ok ? 'ok' : 'bad') : '';
+  return '<div class="g2-q '+cls+'">'+
+    '<div class="g2-q-stem">'+esc(it.stem)+'</div>'+
+    '<div class="g2-tfrow">'+it.items.map(sub=>{
+      const sv = val[sub.k] || '';
+      return '<div class="g2-tfitem"><div style="font-size:13px;font-weight:700">'+esc(sub.text)+'</div>'+
+        '<div class="g2-tfbtns">'+['TRUE','FALSE'].map(tf=>{
+          return '<button class="g2-tfbtn '+(sv===tf?'on':'')+'" data-act="g2s4TF" data-id="'+it.id+'" data-sub="'+sub.k+'" data-val="'+tf+'">'+tf+'</button>';
+        }).join('')+'</div></div>';
+    }).join('')+'</div>'+
+    (show ? '<div class="g2-exp"><b>'+(ok?'정답 ✓':'오답 ✕')+'</b> · '+esc(it.exp)+'</div>' : '')+
+  '</div>';
+}
+
+function g2s4FilterList(sec, list){
+  if(!G2S4.retry) return list;
+  return list.filter(it => G2S4.redoIds.indexOf(it.id)>=0);
+}
+
+function g2s4ViewV(){
+  const s = g2s4Cur();
+  const aList = g2s4FilterList('V', s.vocabA);
+  const bList = g2s4FilterList('V', s.vocabB);
+  let out = '';
+  if(aList.length){
+    out += '<div class="g2-wb"><div class="g2-wb-t">Section A · Word Bank (영영 뜻에 맞는 단어 5개 고르기)</div><div class="g2-wb-list">'+
+      s.vocabA_bank.map(w=>'<span class="g2-wb-chip">'+esc(w)+'</span>').join('')+'</div></div>';
+    out += aList.map(it=>g2s4RenderFill('V', it)).join('');
+  }
+  if(bList.length){
+    out += '<div class="g2-wb"><div class="g2-wb-t">Section B · Word Bank (빈칸 + 시제/수 어형 변형 주의!)</div><div class="g2-wb-list">'+
+      s.vocabB_bank.map(w=>'<span class="g2-wb-chip">'+esc(w)+'</span>').join('')+'</div></div>';
+    out += bList.map(it=>g2s4RenderFill('V', it)).join('');
+  }
+  if(!out) out = '<div class="empty">이 영역에서 다시 풀 오답이 없어요.</div>';
+  return out;
+}
+
+function g2s4ViewG(){
+  const s = g2s4Cur();
+  const list = g2s4FilterList('G', s.grammar);
+  if(!list.length) return '<div class="empty">이 영역에서 다시 풀 오답이 없어요.</div>';
+  return list.map(it => it.type==='mcq' ? g2s4RenderMcq('G', it) : g2s4RenderFill('G', it)).join('');
+}
+
+function g2s4RenderPassage(p, qs){
+  const list = g2s4FilterList('R', qs);
+  if(!list.length) return '';
+  return '<div class="g2-passage"><h3>'+esc(p.title)+'</h3>'+
+    p.paragraphs.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>'+
+    list.map(it => it.type==='tf2' ? g2s4RenderTF2('R', it) : g2s4RenderMcq('R', it)).join('');
+}
+
+function g2s4ViewR(){
+  const s = g2s4Cur();
+  const out = g2s4RenderPassage(s.reading1, s.reading1.qs) + g2s4RenderPassage(s.reading2, s.reading2.qs);
+  return out || '<div class="empty">이 영역에서 다시 풀 오답이 없어요.</div>';
+}
+
+function g2s4ViewW(){
+  const s = g2s4Cur();
+  const w = g2s4WritingMap();
+  const rb = g2s4RubricMap();
+  const ws = g2s4WritingScore();
+  const fields = [
+    ['Introduction — Hook', 'hook', '질문이나 흥미로운 문장으로 시작'],
+    ['Introduction — Background 1', 'bg1', '주제에 대한 배경 설명 1'],
+    ['Introduction — Background 2', 'bg2', '배경 설명 2'],
+    ['Introduction — Background 3', 'bg3', '배경 설명 3'],
+    ['Introduction — Thesis (핵심 주장)', 'thesis', '질문에 대한 내 답을 한 문장으로'],
+    ['Body — Topic Sentence', 'topic', '본론 문단의 중심 문장'],
+    ['Body — Explanation A', 'expA', '이유/단계 설명 A'],
+    ['Body — Explanation B', 'expB', '이유/단계 설명 B'],
+    ['Body — Explanation C', 'expC', '이유/단계 설명 C'],
+    ['Body — Example', 'ex', '구체적인 예시 (For example, ...)'],
+    ['Body — Conclusion Sentence', 'conc', '본론 정리 문장'],
+    ['Conclusion — Summary', 'sum', 'In summary, ...'],
+    ['Conclusion — Final Thought', 'fin', '마지막 생각 덧붙이기'],
+    ['Conclusion — Closer', 'closer', '마무리 한 문장']
+  ];
+  const rKeys = [
+    ['content','Content (질문과 맞는 내용)'],
+    ['creativity','Creativity (참신함)'],
+    ['structure','Structure (3문단 구조)'],
+    ['style','Style (문장 흐름)'],
+    ['grammar','Grammar (문법·철자)']
+  ];
+  return '<div class="g2-wbox">'+
+    '<h3>✍️ Writing · 3-Paragraph Essay</h3>'+
+    '<div style="font-size:14.5px;font-weight:900;color:#b83914;margin-bottom:6px">Q. '+esc(s.writing.prompt)+'</div>'+
+    '<div class="g2-exp" style="margin-top:0;margin-bottom:10px">'+esc(s.writing.feedback)+'</div>'+
+    '<div style="font-size:12.5px;font-weight:800;color:#1d2b45;margin-bottom:4px">쓰기 전 확인 체크리스트</div>'+
+    '<ul style="margin:0 0 8px;padding-left:18px;font-size:12.5px;color:#41506b;line-height:1.55">'+
+      s.writing.checklist.map(c=>'<li>'+esc(c)+'</li>').join('')+
+    '</ul>'+
+  '</div>'+
+  '<div class="g2-wbox"><h3>에세이 플래너 직접 써보기</h3>'+
+    fields.map(f=>'<label class="g2-wlabel">'+esc(f[0])+'</label>'+
+      '<textarea class="g2-wta" data-wkey="'+f[1]+'" placeholder="'+esc(f[2])+'" oninput="g2s4OnW(this)">'+esc(w[f[1]]||'')+'</textarea>').join('')+
+  '</div>'+
+  '<div class="g2-wbox"><h3>선생님 루브릭 자가 채점 (50점 만점 ÷ 5 = '+ws.score10+'/10점)</h3>'+
+    rKeys.map(rk=>{
+      const cur = rb[rk[0]] || 0;
+      return '<div class="g2-rubric-row"><span>'+esc(rk[1])+'</span><div class="g2-rubric-btns">'+
+        [2,4,5,6,7,8,9,10].map(n=>'<button class="g2-rbtn '+(cur===n?'on':'')+'" data-act="g2s4Rubric" data-rk="'+rk[0]+'" data-val="'+n+'">'+n+'</button>').join('')+
+      '</div></div>';
+    }).join('')+
+  '</div>'+
+  '<details class="g2-wbox"><summary style="cursor:pointer;font-weight:900;font-size:13.5px;color:#173d7a">💡 모범 에세이 예시 펼쳐 보기</summary>'+
+    '<div style="margin-top:10px;font-size:13px;line-height:1.62;color:#223049">'+
+      '<p><b>[Introduction]</b> '+esc(s.writing.sample.hook+' '+s.writing.sample.bg1+' '+s.writing.sample.bg2+' '+s.writing.sample.bg3+' '+s.writing.sample.thesis)+'</p>'+
+      '<p><b>[Body]</b> '+esc(s.writing.sample.topic+' '+s.writing.sample.expA+' '+s.writing.sample.expB+' '+s.writing.sample.expC+' '+s.writing.sample.ex+' '+s.writing.sample.conc)+'</p>'+
+      '<p><b>[Conclusion]</b> '+esc(s.writing.sample.sum+' '+s.writing.sample.fin+' '+s.writing.sample.closer)+'</p>'+
+    '</div>'+
+  '</details>';
+}
+
+function g2s4ViewRes(){
+  const sc = g2s4TotalScore();
+  const g = g2s4GradedMap();
+  return '<div class="card">'+
+    '<h2 style="margin:0 0 4px">📊 G2 S4 총점 요약</h2>'+
+    '<p class="sub">4영역 40점 만점 기준 (Writing은 루브릭 점수 반영)</p>'+
+    '<div style="font-size:28px;font-weight:900;color:#173d7a;margin:8px 0">'+sc.tot+' / 40 <span style="font-size:16px;color:#526179">('+sc.pct+'%)</span></div>'+
+    '<div class="g2-scoregrid">'+
+      '<div class="g2-scbox"><b>Vocabulary (10)</b><span>'+(g.V?sc.v:'미채점')+'</span></div>'+
+      '<div class="g2-scbox"><b>Grammar (10)</b><span>'+(g.G?sc.g:'미채점')+'</span></div>'+
+      '<div class="g2-scbox"><b>Reading (10)</b><span>'+(g.R?sc.r:'미채점')+'</span></div>'+
+      '<div class="g2-scbox"><b>Writing (10)</b><span>'+sc.w+'</span></div>'+
+    '</div>'+
+  '</div>';
+}
+
+function viewG2S4(){
+  const s = g2s4Cur();
+  const g = g2s4GradedMap();
+  const tabs = [
+    {v:'V', t:'Vocabulary (10)'},
+    {v:'G', t:'Grammar (10)'},
+    {v:'R', t:'Reading (10)'},
+    {v:'W', t:'Writing (10)'},
+    {v:'RES', t:'총점 결과'}
+  ];
+  const canGrade = (G2S4.tab==='V'||G2S4.tab==='G'||G2S4.tab==='R');
+  const head = '<div class="s4head card">'+
+    '<span class="s4badge">'+esc(s.badge)+'</span>'+
+    '<div class="s4toprow"><h1 class="headline">'+esc(s.title)+'</h1></div>'+
+    '<p class="sub">'+esc(s.sub)+'</p>'+
+    '<div class="g2-setswitch">'+
+      '<button class="g2-setbtn '+(G2S4.setId==='real'?'on':'')+'" data-act="g2s4Set" data-val="real"><b>① 실제 시험 오답 복습</b><span>2026-12-16 시험지 그대로</span></button>'+
+      '<button class="g2-setbtn '+(G2S4.setId==='mock1'?'on':'')+'" data-act="g2s4Set" data-val="mock1"><b>② 실전 모의고사 1회</b><span>동일 포맷 새 지문·새 문제</span></button>'+
+    '</div>'+
+    '<div class="s4tabs">'+tabs.map(t=>'<button class="'+(G2S4.tab===t.v?'on':'')+'" data-act="g2s4Tab" data-val="'+t.v+'">'+t.t+'</button>').join('')+'</div>'+
+    '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:nowrap">'+
+      (canGrade ? '<button class="btn primary small" data-act="g2s4Grade" style="flex:1">'+(g[G2S4.tab]?'다시 채점하기':'이 영역 채점하기')+'</button>' : '')+
+      (g2s4AnyGraded() ? '<button class="btn small '+(G2S4.filter?'pink':'ghost')+'" data-act="g2s4Filter">'+(G2S4.retry?'다시 푸는 중':'틀린 문제만')+'</button>' : '')+
+      '<button class="btn small ghost" data-act="g2s4Reset">초기화</button>'+
+    '</div>'+
+    (G2S4.retry ? '<div class="sub" style="margin-top:8px;font-weight:800;color:#a3620b">틀린 문제만 다시 푸는 중 — 새로 답하고 <b>채점하기</b>를 누르기 전에는 정답·해설이 보이지 않아요.</div>' : '')+
+  '</div>';
+
+  let body = '';
+  if(G2S4.tab==='G') body = g2s4ViewG();
+  else if(G2S4.tab==='R') body = g2s4ViewR();
+  else if(G2S4.tab==='W') body = g2s4ViewW();
+  else if(G2S4.tab==='RES') body = g2s4ViewRes();
+  else body = g2s4ViewV();
+
+  return head + body;
+}
+
+window.g2s4OnInp = function(el){ g2s4SetAns(el.dataset.g2id, el.value); };
+window.g2s4OnW = function(el){ g2s4WritingMap()[el.dataset.wkey] = el.value; g2s4SaveSoon(); };
+
 function viewS4(){
   if(S4.tab==='R' && !s4AnyGraded()) S4.tab = 'A';
   const p = s4Progress();
@@ -3695,6 +4309,7 @@ function render(){
   else if(r.name==='manage') html = viewManage();
   else if(r.name==='set') html = viewSet(r.id);
   else if(r.name==='s4') html = viewS4();
+  else if(r.name==='g2s4') html = viewG2S4();
   else if(r.name==='tp') html = viewTP();
   else html = viewHome();
 
@@ -3706,7 +4321,7 @@ function render(){
 
 function viewTabbar(){
   const cur = S.route.name;
-  const map = {home:'home', exam:'exam', examRun:'exam', result:'exam', practice:'practice', practiceRun:'practice', practiceDone:'practice', wrong:'wrong', manage:'manage', set:'manage', s4:'exam', tp:'exam'};
+  const map = {home:'home', exam:'exam', examRun:'exam', result:'exam', practice:'practice', practiceRun:'practice', practiceDone:'practice', wrong:'wrong', manage:'manage', set:'manage', s4:'exam', g2s4:'exam', tp:'exam'};
   const active = map[cur] || 'home';
   const wcount = wrongbook.length;
   return '<nav class="tabbar">' + TABS.map(t=>{
@@ -3784,7 +4399,7 @@ function viewHome(){
     '<div style="height:14px"></div>'+
     '<button class="btn block" data-act="quickExam" style="background:#fff;color:var(--blue-d);border:0">📝 실전 모의고사 바로 시작</button>'+
   '</section>'+
-  (isRyan ? (tpHomeCard()+s4HomeCard()) : s4HomeCard())+
+  (isRyan ? (tpHomeCard()+s4HomeCard()) : (g2s4HomeCard()+s4HomeCard()))+
 
   '<div class="tiles" style="margin-bottom:6px">'+
     '<button class="tile" data-act="tab" data-tab="practice" data-mode="spelling"><span class="ico">🔊</span><b>스펠링 받아쓰기</b><span>발음만 듣고 철자 연습</span></button>'+
@@ -5573,6 +6188,58 @@ const ACT = {
       saveDB(); savePrefs(); render(); toast('복원했어요.');
     }, true);
   },
+  
+  g2s4Open(){ route({name:'g2s4'}); },
+  g2s4Set(el){ G2S4.setId = el.dataset.val==='mock1'?'mock1':'real'; G2S4.retry=false; G2S4.filter=false; G2S4.redoIds=[]; G2S4.redoAns={}; g2s4SaveNow(); render(); window.scrollTo(0,0); },
+  g2s4Tab(el){ G2S4.tab = el.dataset.val || 'V'; g2s4SaveSoon(); render(); window.scrollTo(0,0); },
+  g2s4Pick(el){ g2s4SetAns(el.dataset.id, el.dataset.val); render(); },
+  g2s4TF(el){
+    const cur = Object.assign({}, g2s4GetAns(el.dataset.id) || {});
+    cur[el.dataset.sub] = el.dataset.val;
+    g2s4SetAns(el.dataset.id, cur);
+    render();
+  },
+  g2s4Rubric(el){
+    g2s4RubricMap()[el.dataset.rk] = Number(el.dataset.val)||0;
+    g2s4SaveNow();
+    render();
+  },
+  g2s4Grade(){
+    const sec = G2S4.tab;
+    if(['V','G','R'].indexOf(sec)<0) return;
+    if(G2S4.retry){
+      G2S4.redoIds.forEach(id=>{
+        const v = G2S4.redoAns[id];
+        if(v!==undefined && v!==null && v!=='') g2s4AnsMap()[id] = v;
+      });
+      G2S4.retry = false; G2S4.filter = false; G2S4.redoIds = []; G2S4.redoAns = {};
+    }
+    g2s4GradedMap()[sec] = true;
+    g2s4SaveNow();
+    render();
+    const sc = g2s4ScoreSec(sec);
+    toast(sec+' 영역: '+sc.ok+' / '+sc.total+'점');
+  },
+  g2s4Filter(){
+    G2S4.filter = !G2S4.filter;
+    if(G2S4.filter) g2s4EnterRetry();
+    else { G2S4.retry=false; G2S4.redoIds=[]; G2S4.redoAns={}; }
+    g2s4SaveNow();
+    render();
+  },
+  g2s4Reset(){
+    confirmModal('G2 S4 초기화', '현재 선택한 세트의 답안과 채점 기록을 초기화할까요?', '초기화', function(){
+      delete G2S4.ans[G2S4.setId];
+      delete G2S4.graded[G2S4.setId];
+      delete G2S4.rubric[G2S4.setId];
+      delete G2S4.writing[G2S4.setId];
+      G2S4.retry=false; G2S4.filter=false; G2S4.redoIds=[]; G2S4.redoAns={};
+      g2s4SaveNow();
+      render();
+      toast('초기화했어요.');
+    }, true);
+  },
+
   s4Open(){ if(S4.tab==='R' && !s4AnyGraded()) S4.tab='A'; route({name:'s4'}); },
   s4Tab(el){ S4.tab = el.dataset.val || 'A'; s4SaveSoon(); render(); window.scrollTo(0,0); },
   s4Filter(){
