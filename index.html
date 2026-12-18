@@ -572,10 +572,10 @@ function W(word, pos, def, example, ko, emoji, conj){
 
 /* 빌드에 새 기본 세트를 넣을 때마다 이 번호를 올립니다.
    기존 기기(저장된 단어장이 있는 태블릿·폰)에도 새 세트가 한 번만 반영됩니다. */
-const BUILTIN_REV = 3;
+const BUILTIN_REV = 4;
 /* 이번 개정에서 새로 들어온 세트 id — 기존 기기에는 이 세트만 추가합니다.
    (예전에 사용자가 지운 다른 세트가 되살아나지 않도록) */
-const BUILTIN_NEW_IDS = { 2:['set_wk10'], 3:['set_wk11'] };
+const BUILTIN_NEW_IDS = { 2:['set_wk10'], 3:['set_wk11'], 4:['set_wk12'] };
 
 /* 윤서(Ryan) 기본 세트 개정 번호 — 윤서 쪽에 새 세트를 넣을 때마다 올립니다.
    (윤아·윤서는 저장 키와 기본 세트가 따로라 개정 번호도 따로 둡니다) */
@@ -584,6 +584,56 @@ const RYAN_BUILTIN_NEW_IDS = { 1:['set_ryan_4_10'] };
 
 /* ---------- 윤아(Grace) 기본 세트 ---------- */
 function seedDB(){
+  /* 2026-12-18 추가 — Session 4 Week 12 (2026-12-18 실제 시험 · page 08~09) */
+  const wk12 = {
+    id:'set_wk12',
+    isNew:true,
+    name:'Session 4 Week 12 (TWINKLE VOCABULARY 4-12)',
+    note:'2026-12-18 실제 시험 · 10단어 · Definition & Sentence',
+    words:[
+      W("function","Noun","the purpose of something",
+        "The function of a pencil sharpener is to make a pencil sharp again.",
+        "기능, 역할","⚙️",
+        ["The ____ (function) of a pencil sharpener is to make a pencil sharp again.","function"]),
+      W("either","Adverb","this or that",
+        "You can take either the bus or the subway to get to school.",
+        "둘 중 하나, 어느 쪽이든","🔀",
+        ["We could ____ (either) get a drink, or have ice cream.","either"]),
+      W("altitude","Noun","how high something is",
+        "The airplane climbed to a high altitude, and the houses below looked like tiny dots.",
+        "고도, 높이","✈️",
+        ["The airplane climbed to a high ____ (altitude), and the houses below looked like tiny dots.","altitude"]),
+      W("responsible","Adjective","being in charge of something",
+        "My older sister is responsible for feeding our dog every morning.",
+        "책임이 있는, 담당하는","🧑‍💼",
+        ["My older sister is ____ (responsible) for feeding our dog every morning.","responsible"]),
+      W("reside","Verb","to live somewhere",
+        "Penguins reside in very cold places like Antarctica.",
+        "거주하다, 살다","🐧",
+        ["Penguins ____ (reside) in very cold places like Antarctica.","reside"]),
+      W("conversation","Noun","a time when people are talking, a talk",
+        "My friends and I were having a conversation about cats this morning. We talked for hours.",
+        "대화, 이야기","💬",
+        ["My friends and I were having a ____ (conversation) about cats this morning.","conversation"]),
+      W("jungle","Noun","an area of land with lots of trees",
+        "Lots of wild animals, like monkeys and tigers, live in the jungle.",
+        "정글, 밀림","🌴",
+        ["Lots of wild animals, like monkeys and tigers, live in the ____ (jungle).","jungle"]),
+      W("judge","Verb","to say how good or bad something is",
+        "The teacher judged the science fair projects and chose the most creative one.",
+        "판단하다, 평가하다","⚖️",
+        ["The teacher ____ (judge) the science fair projects and chose the most creative one.","judged"]),
+      W("punish","Verb","to make someone suffer for their bad behavior",
+        "The thief was punished for stealing, and had to go to jail.",
+        "벌주다, 처벌하다","🚨",
+        ["The thief was ____ (punish) for stealing, and had to go to jail.","punished"]),
+      W("demand","Verb","to ask for something forcefully",
+        "The angry customers demanded their money back for the broken toy.",
+        "요구하다, 강력히 청구하다","🗣️",
+        ['"Give me that phone!" ____ (demand) the teacher.',"demanded"])
+    ]
+  };
+
   /* 2026-12-13 추가 — TWINKLE VOCABULARY 4-11 (p.118 · 다음 주 시험 대비 10단어) */
   const wk11 = {
     id:'set_wk11',
@@ -788,7 +838,7 @@ function seedDB(){
     ]
   };
 
-  return { v:2, rev:BUILTIN_REV, sets:[wk11, wk10, wk9, wk7a, wk7b] };
+  return { v:2, rev:BUILTIN_REV, sets:[wk12, wk11, wk10, wk9, wk7a, wk7b] };
 }
 
 /* ---------- 윤서(Ryan) 기본 2세트 ---------- */
@@ -2966,6 +3016,1552 @@ function viewG2S4(){
 window.g2s4OnInp = function(el){ g2s4SetAns(el.dataset.g2id, el.value); };
 window.g2s4OnW = function(el){ g2s4WritingMap()[el.dataset.wkey] = el.value; g2s4SaveSoon(); };
 
+
+/* =====================================================================
+   윤서(Ryan) G4 S4 실전 세션 테스트 (4영역 40점 포맷)
+   - 세트 1: G4 S4 실제 시험 오답 복습 (2026-12-18 Ryan 32.2/40 · 80.5%)
+   - 세트 2: G4 S4형 실전 모의고사 1회 (새 지문·새 문제 40점)
+   ===================================================================== */
+const G4S4_KEY = 'twinkle.ryan.g4s4.v1';
+
+const G4S4_SETS = {
+ "real": {
+  "id": "real",
+  "badge": "2026-12-18 실제 시험 복습 · 40점",
+  "title": "G4 S4 실제 시험 오답 복습",
+  "sub": "Fiction Session Test · Ryan (실제 점수 32.2/40 · 80.5%)",
+  "vocabA_bank": [
+   "defect",
+   "pursue",
+   "irritation",
+   "abundant",
+   "composure",
+   "hysterical",
+   "boost",
+   "vice",
+   "deem",
+   "meander"
+  ],
+  "vocabA": [
+   {
+    "id": "va1",
+    "def": "1. the state of feeling annoyed, impatient, or slightly angry",
+    "ans": [
+     "irritation"
+    ],
+    "exp": "irritation = 짜증, 불쾌감 (윤서 정답 ✓)"
+   },
+   {
+    "id": "va2",
+    "def": "2. a fault or problem with someone or something",
+    "ans": [
+     "defect"
+    ],
+    "exp": "defect = 결함, 문제 (윤서 정답 ✓)"
+   },
+   {
+    "id": "va3",
+    "def": "3. to decide; to judge",
+    "ans": [
+     "deem"
+    ],
+    "exp": "deem = ~라고 여기다, 판단하다 (윤서 정답 ✓)"
+   },
+   {
+    "id": "va4",
+    "def": "4. to lift someone or something by pushing from below",
+    "ans": [
+     "boost"
+    ],
+    "exp": "boost = 밀어 올리다, 높이다 (윤서 정답 ✓)"
+   },
+   {
+    "id": "va5",
+    "def": "5. to walk slowly without any clear direction",
+    "ans": [
+     "meander"
+    ],
+    "exp": "meander = 정처 없이 거닐다 (윤서 정답 ✓)"
+   }
+  ],
+  "vocabB_bank": [
+   "vague",
+   "forewarn",
+   "vacate",
+   "elaborate",
+   "berate",
+   "skeptical",
+   "embark",
+   "empower",
+   "ultimately",
+   "apparel"
+  ],
+  "vocabB": [
+   {
+    "id": "vb1",
+    "stem": "1. My teacher's praise and encouragement ______ me to begin writing my own novel. I'm almost done, and I'm so grateful to him.",
+    "ans": [
+     "empowered"
+    ],
+    "exp": "정답: empowered. 과거 시제(encouraged)에 맞춰 empowered (윤서 정답 ✓)"
+   },
+   {
+    "id": "vb2",
+    "stem": "2. After many discussions, the team ______ decided to cancel the project completely. It just wasn't going to work out.",
+    "ans": [
+     "ultimately"
+    ],
+    "exp": "정답: ultimately (결국, 궁극적으로) (윤서 정답 ✓)"
+   },
+   {
+    "id": "vb3",
+    "stem": "3. My older sister always ______ me harshly when I make even the smallest mistake. It's impossible to please her!",
+    "ans": [
+     "berates"
+    ],
+    "exp": "정답: berates. 주어 My older sister(3인칭 단수) + always(습관) → -s를 붙여 berates! (윤서 정답 ✓)"
+   },
+   {
+    "id": "vb4",
+    "stem": "4. The designer decided to open his own store selling ______ that he had created in fashion school.",
+    "ans": [
+     "apparel"
+    ],
+    "exp": "정답: apparel (의류) (윤서 정답 ✓)"
+   },
+   {
+    "id": "vb5",
+    "stem": "5. \"We are ______ on an amazing adventure!\" said the explorer to her teammates before they set off.",
+    "ans": [
+     "embarking"
+    ],
+    "exp": "정답: embarking. be동사 are 뒤 현재분사 embarking — embark on (~에 착수하다, 떠나다). (이번 오답: skeptical, -1)"
+   }
+  ],
+  "grammar": [
+   {
+    "id": "g1",
+    "type": "fill",
+    "group": "1-2. future continuous / future perfect (미래진행 vs 미래완료)",
+    "stem": "1. This time next week, I ______ in the ocean. I can't wait! (swim)",
+    "ans": [
+     "will be swimming"
+    ],
+    "exp": "정답: will be swimming. 다음 주 이맘때 그 시점에 진행 중인 모습 → 미래진행형 will be + -ing. (이번 오답: will have been swimmed)"
+   },
+   {
+    "id": "g2",
+    "type": "fill",
+    "group": "1-2. future continuous / future perfect (미래진행 vs 미래완료)",
+    "stem": "2. We're late. The movie ______ by the time we get there. (start)",
+    "ans": [
+     "will have started"
+    ],
+    "exp": "정답: will have started. 우리가 도착할 때쯤 이미 시작되어 있는 상태 → 미래완료 will have + p.p. (윤서 정답 ✓)"
+   },
+   {
+    "id": "g3",
+    "type": "mcq",
+    "group": "3-4. can vs could",
+    "stem": "3. My grandmother ( can / could ) climb Bukhansan more quickly when she was younger.",
+    "opts": [
+     {
+      "v": "can",
+      "t": "can"
+     },
+     {
+      "v": "could",
+      "t": "could"
+     }
+    ],
+    "ans": "could",
+    "exp": "정답: could. when she was younger(과거)라서 과거형 could (윤서 정답 ✓)"
+   },
+   {
+    "id": "g4",
+    "type": "mcq",
+    "group": "3-4. can vs could",
+    "stem": "4. Dan ( can / could ) speak five languages. He works for an international company.",
+    "opts": [
+     {
+      "v": "can",
+      "t": "can"
+     },
+     {
+      "v": "could",
+      "t": "could"
+     }
+    ],
+    "ans": "can",
+    "exp": "정답: can. 지금 그가 일하는 회사 이야기라 현재형 can! (윤서 정답 ✓)"
+   },
+   {
+    "id": "g5",
+    "type": "fill",
+    "group": "5-6. must have / must not have",
+    "stem": "5. I lost my phone! (I / drop / my phone)",
+    "ans": [
+     "I must have dropped my phone"
+    ],
+    "exp": "정답: I must have dropped my phone. drop의 과거형은 자음 하나를 더해 dropped! (이번 오답: droped 철자, -0.5)"
+   },
+   {
+    "id": "g6",
+    "type": "fill",
+    "group": "5-6. must have / must not have",
+    "stem": "6. Joe's room is messy. (he / clean / his room)",
+    "ans": [
+     "He must not have cleaned his room"
+    ],
+    "exp": "정답: He must not have cleaned his room. (윤서 정답 ✓)"
+   },
+   {
+    "id": "g7",
+    "type": "mcq",
+    "group": "7-8. time clause present tense (시간부사절 현재시제)",
+    "stem": "7. Jamie wants to be an astronaut when ( he'll grow up / he grows up ).",
+    "opts": [
+     {
+      "v": "he'll grow up",
+      "t": "he'll grow up"
+     },
+     {
+      "v": "he grows up",
+      "t": "he grows up"
+     }
+    ],
+    "ans": "he grows up",
+    "exp": "정답: he grows up. when(시간부사절) 안에서는 미래를 현재시제로 표현해요! (윤서 정답 ✓)"
+   },
+   {
+    "id": "g8",
+    "type": "mcq",
+    "group": "7-8. time clause present tense (시간부사절 현재시제)",
+    "stem": "8. You will feel better after ( you've taken / you'll take ) some medicine.",
+    "opts": [
+     {
+      "v": "you've taken",
+      "t": "you've taken"
+     },
+     {
+      "v": "you'll take",
+      "t": "you'll take"
+     }
+    ],
+    "ans": "you've taken",
+    "exp": "정답: you've taken. after(시간부사절)에서는 미래완료를 현재완료로! (윤서 정답 ✓)"
+   },
+   {
+    "id": "g9",
+    "type": "fill",
+    "group": "9-10. modal verbs Word Bank (should have, have to, must, might, should)",
+    "stem": "9. I ______ be going to Hawaii next summer. I just need to make sure I have time.",
+    "ans": [
+     "might"
+    ],
+    "exp": "정답: might (~할지도 모른다). I just need to make sure I have time이라고 했으니 might! (윤서 정답 ✓)"
+   },
+   {
+    "id": "g10",
+    "type": "fill",
+    "group": "9-10. modal verbs Word Bank (should have, have to, must, might, should)",
+    "stem": "10. You went to bed very late last night. You ______ gone to bed earlier.",
+    "ans": [
+     "should have"
+    ],
+    "exp": "정답: should have. 어젯밤 늦게 잤으니 더 일찍 잤어야 했다는 후회 → should have + p.p. (이번 오답: must)"
+   }
+  ],
+  "reading1": {
+   "title": "READING PASSAGE 1 — Iceland: Where Nature Shapes Culture",
+   "paragraphs": [
+    "Iceland is an island in the North Atlantic known for its volcanoes, glaciers, and dramatic scenery. Heat from deep underground warms water beneath the land. This geothermal energy helps create hot springs and geysers, and it is also used to heat many homes and swimming pools. Iceland's natural environment shapes both its landscapes and parts of daily life.",
+    "One familiar sight in the countryside is the Icelandic horse. It is smaller than many other horse breeds, so visitors sometimes call it a pony, but Icelanders call it a horse. Icelandic horses are strong and sure-footed, which helps them travel over rough ground. They are also known for a special way of moving called the tölt. This smooth, four-beat gait can make a ride feel steady, even over uneven trails.",
+    "Iceland is also famous for geysers—hot springs that sometimes shoot water and steam into the air. In the Haukadalur valley, the geyser Strokkur erupts regularly. Before an eruption, hot water bubbles as pressure builds underground. [1] Then water and steam burst upward in a sudden column. The eruptions are exciting to watch, but the water and nearby ground can be dangerously hot, so visitors should stay on marked paths.",
+    "A cultural practice closely connected to geothermal energy is visiting public swimming pools. [2] Many Icelandic towns have outdoor pools and hot tubs where people swim, relax, and chat, even when the weather is cold. [3] In this way, public pools and tubs are not only places to exercise and recover; they are community gathering spots for people of different ages.",
+    "Swimming pool culture is an important part of Icelandic life and is passed from one generation to the next. Children may learn to swim and follow pool customs with their families, while adults meet friends and unwind. [4] In 2025, UNESCO added Iceland's swimming-pool culture to its Intangible Cultural Heritage list. This recognition celebrates a living tradition shared by communities, not just a building or object.",
+    "Icelandic horses, erupting geysers, and warm public pools show different ways people experience the island. The horse's special gait is an adaptation for riding, geysers reveal the power of heat beneath the ground, and pools bring people together. Combined, they offer a distinctive look at how nature and culture connect in Iceland."
+   ],
+   "qs": [
+    {
+     "id": "r1_1",
+     "type": "mcq",
+     "stem": "1. Which of the following is the best title for the passage?",
+     "opts": [
+      {
+       "v": "A",
+       "t": "A. Iceland's Hidden Treasures"
+      },
+      {
+       "v": "B",
+       "t": "B. A Brief Look into Icelandic History"
+      },
+      {
+       "v": "C",
+       "t": "C. Iceland: Where Nature Shapes Culture"
+      },
+      {
+       "v": "D",
+       "t": "D. Icelandic Wildlife"
+      }
+     ],
+     "ans": "C",
+     "exp": "정답: C. 지열·간헐천·온천 수영장이 자연과 문화를 어떻게 잇는지 보여 주는 글 (윤서 정답 ✓)"
+    },
+    {
+     "id": "r1_2",
+     "type": "mcq",
+     "stem": "2. All of the following are mentioned in the passage about Icelandic horses EXCEPT:",
+     "opts": [
+      {
+       "v": "A",
+       "t": "A. Their particular food requirements."
+      },
+      {
+       "v": "B",
+       "t": "B. Their ability over rough terrain."
+      },
+      {
+       "v": "C",
+       "t": "C. Their size compared with other horse breeds."
+      },
+      {
+       "v": "D",
+       "t": "D. How it feels to ride an Icelandic horse."
+      }
+     ],
+     "ans": "A",
+     "exp": "정답: A. 먹이(사료)에 대한 내용은 본문에 없어요. 크기(C)·험한 지형(B)·타는 느낌(D)은 2문단에 있어요. (윤서 정답 ✓)"
+    },
+    {
+     "id": "r1_3",
+     "type": "mcq",
+     "stem": "3. Where in the passage should the following sentence be inserted?  'In hot tubs, friends and neighbors might talk about everyday life or discuss big ideas.'",
+     "opts": [
+      {
+       "v": "A",
+       "t": "A. [1]"
+      },
+      {
+       "v": "B",
+       "t": "B. [2]"
+      },
+      {
+       "v": "C",
+       "t": "C. [3]"
+      },
+      {
+       "v": "D",
+       "t": "D. [4]"
+      }
+     ],
+     "ans": "C",
+     "exp": "정답: C [3]. 온수 욕조에서 사람들이 이야기를 나눈다는 문장은 \"In this way, public pools and tubs are... community gathering spots\" 바로 앞 [3]에 들어가야 자연스러워요. (윤서 정답 ✓)"
+    },
+    {
+     "id": "r1_4",
+     "type": "mcq",
+     "stem": "4. What can you infer about the Intangible Cultural Heritage list from the passage?",
+     "opts": [
+      {
+       "v": "A",
+       "t": "A. It doesn't include many traditions from Iceland specifically."
+      },
+      {
+       "v": "B",
+       "t": "B. It focuses on cultural traditions, rather than places to visit."
+      },
+      {
+       "v": "C",
+       "t": "C. It includes many water-based cultural practices, including swimming pool culture."
+      },
+      {
+       "v": "D",
+       "t": "D. It mostly deals with artistic and musical traditions, but includes some other customs."
+      }
+     ],
+     "ans": "B",
+     "exp": "정답: B. \"a living tradition shared by communities, not just a building or object\"에서 문화 전통을 다루는 목록임을 추론할 수 있어요. (이번 오답: C)"
+    },
+    {
+     "id": "r1_5",
+     "type": "mcq",
+     "stem": "5. Which of the following questions CANNOT be answered by reading the passage?",
+     "opts": [
+      {
+       "v": "A",
+       "t": "A. What happens before a geyser erupts?"
+      },
+      {
+       "v": "B",
+       "t": "B. What kinds of people use pools and hot tubs in Iceland?"
+      },
+      {
+       "v": "C",
+       "t": "C. What is the name of the Icelandic horse's special gait?"
+      },
+      {
+       "v": "D",
+       "t": "D. How many geysers can be found in Haukadalur valley?"
+      }
+     ],
+     "ans": "D",
+     "exp": "정답: D. Haukadalur 계곡의 간헐천 개수는 본문에 나오지 않아요. (윤서 정답 ✓)"
+    }
+   ]
+  },
+  "reading2": {
+   "title": "READING PASSAGE 2 — Evan and the Applause Jar",
+   "paragraphs": [
+    "Evan had never been the most popular boy at school. At lunch, his classmates talked over him. In group projects, they forgot to ask his opinion. He felt invisible. His only friend, Milo, was no consolation. Evan was embarrassed by Milo's enthusiasm in class, the way he smiled showing too many teeth, and the way he hooted like a howling monkey every time he heard a joke, even if it wasn't funny.",
+    "One rainy afternoon, Evan ducked into a tiny store he had never seen before. Shelves crowded the walls, stacked with clocks, bottles, and dusty toys. Behind the counter sat a woman wearing bright green glasses.",
+    "\"You look like someone who wants to be noticed,\" she said. Evan blinked – she was right. The woman placed a small glass jar on the counter. Inside it, golden specks swirled like fireflies.",
+    "\"This is an applause jar. Whisper your wish into it, and people will admire you,\" she said, prying the jar open.",
+    "Evan hesitated, but then he thought of all the times he felt irrelevant, and how bored he was of eating lunch with Milo. He leaned toward the jar and whispered, \"I wish everyone liked me.\" A golden spark flashed. The jar's lid snapped shut.",
+    "The next morning, his classmates waved when he entered school. At lunch, some boys saved him a seat. Not just any boys – Evan was sitting with the most popular kids in his grade. Not only that, but they were laughing hysterically at every joke he told! Evan felt like a king. He'd finally made it.",
+    "Wherever Evan went, people followed. At school, a crowd trailed him down the hall, cheering whenever he turned around. It was fun at first, but not so fun the tenth time. Evan began to feel a cold sweat running down his back. When he tried to sit alone, students squeezed around his table. He could feel their wide eyes locked on him, waiting for his every word. After class, several followed him all the way home, calling his name and peering through the windows. Evan could barely hear himself think. He hid under his blanket, sick with regret.",
+    "The kids outside the window shouted Evan's name late into the night. After three hours of trying and failing to sleep, Evan burst through his door, pushed past his admirers, and bolted to the strange store.",
+    "\"How do I stop it?\" Evan yelled as he rushed through the door, which had been lying open as though waiting for his return.",
+    "\"An applause jar collects attention,\" the woman replied, \"but attention isn't the same as affection. You must return what you took.\" She held the jar out in front of Evan's nose, and he lunged towards it.",
+    "He opened the jar and cried, \"I don't want you all to pretend. I want everything to go back to normal!\"",
+    "Evan woke up in bed. Was it all a dream? He peered out the window, but there was no one in sight. He entered the classroom that morning apprehensively. A jolt of fear shot down his spine as a pair of wide eyes and a huge smile appeared before him.",
+    "\"Hey Evan! Wanna play cards?\" Milo said happily. Evan looked around, and saw that no one else was paying any attention to them. He threw his arms around Milo, never as happy to see him as he was in that moment."
+   ],
+   "qs": [
+    {
+     "id": "r2_1",
+     "type": "mcq",
+     "stem": "1. Which of the following is closest in meaning to \"irrelevant\"?",
+     "opts": [
+      {
+       "v": "A",
+       "t": "A. Thoughtful"
+      },
+      {
+       "v": "B",
+       "t": "B. Insignificant"
+      },
+      {
+       "v": "C",
+       "t": "C. Dynamic"
+      },
+      {
+       "v": "D",
+       "t": "D. Romantic"
+      }
+     ],
+     "ans": "B",
+     "exp": "정답: B. irrelevant = 중요하지 않은, 별 볼 일 없는(insignificant). (윤서 정답 ✓)"
+    },
+    {
+     "id": "r2_2",
+     "type": "mcq",
+     "stem": "2. Why did the author include the sentence, \"Evan began to feel a cold sweat running down his back.\"?",
+     "opts": [
+      {
+       "v": "A",
+       "t": "A. To demonstrate how hot Evan's school was at this time of day."
+      },
+      {
+       "v": "B",
+       "t": "B. To show how closely his classmates are sitting around him."
+      },
+      {
+       "v": "C",
+       "t": "C. To demonstrate how disappointed Evan is that his wish didn't come true."
+      },
+      {
+       "v": "D",
+       "t": "D. To show how uncomfortable Evan is with his classmates' behavior."
+      }
+     ],
+     "ans": "D",
+     "exp": "정답: D. 7문단 — 관심이 쏠리자 불편해하고 후회하는 에반의 마음을 보여 줘요. (윤서 정답 ✓)"
+    },
+    {
+     "id": "r2_3",
+     "type": "mcq",
+     "stem": "3. All of the following happened in the story EXCEPT:",
+     "opts": [
+      {
+       "v": "A",
+       "t": "A. Evan accidentally injured a classmate on his way to the store."
+      },
+      {
+       "v": "B",
+       "t": "B. Evan was followed home by several classmates."
+      },
+      {
+       "v": "C",
+       "t": "C. Evan was invited to sit with the popular boys at lunch."
+      },
+      {
+       "v": "D",
+       "t": "D. Evan initially felt ashamed of his friend, Milo."
+      }
+     ],
+     "ans": "A",
+     "exp": "정답: A. 에반이 친구를 다치게 했다는 내용은 없어요. (윤서 정답 ✓)"
+    },
+    {
+     "id": "r2_4",
+     "type": "tf2",
+     "stem": "4. Circle TRUE or FALSE:",
+     "items": [
+      {
+       "k": "a",
+       "text": "A. Evan had visited this store many times in the past.",
+       "ans": "FALSE"
+      },
+      {
+       "k": "b",
+       "text": "B. Evan did not immediately regret making the wish.",
+       "ans": "TRUE"
+      }
+     ],
+     "exp": "정답: A=FALSE (2문단: \"a tiny store he had never seen before\" — 처음 간 가게), B=TRUE (6문단에서 인기를 즐기다가 7문단에서야 후회해요). (이번 오답: B=FALSE, -0.5)"
+    },
+    {
+     "id": "r2_5",
+     "type": "mcq",
+     "stem": "5. What can we infer from the ending of the story?",
+     "opts": [
+      {
+       "v": "A",
+       "t": "A. Evan will probably never play with Milo again."
+      },
+      {
+       "v": "B",
+       "t": "B. Evan will probably sit with the popular boys again."
+      },
+      {
+       "v": "C",
+       "t": "C. Evan is now more grateful for his friendship with Milo."
+      },
+      {
+       "v": "D",
+       "t": "D. Evan feels even worse now about how he is treated at school."
+      }
+     ],
+     "ans": "C",
+     "exp": "정답: C. 끝에서 에반은 밀로를 꼭 껴안으며 그 어느 때보다 기뻐해요 — 우정의 소중함을 깨달았어요. (윤서 정답 ✓)"
+    }
+   ]
+  },
+  "writing": {
+   "prompt": "How can kids make the world a better place?",
+   "feedback": "이번 시험 선생님 루브릭: Content 7 · Creativity 8 · Structure 8 · Style 7 · Grammar 6 = 36/50 → 7.2/10\n선생님 피드백: \"great creative and thoughtful arguments\" · \"love the idea that children can motivate their parents to work harder and improve their lives\" · \"well organized with interesting examples\" · \"continue working on grammatical accuracy, word choice, and explaining the connections between your examples and arguments in greater detail\"\n→ 내용·독창성·구성은 좋은 점수를 받았고, 문법 정확성·단어 선택·예시와 주장의 연결 설명을 더 다듬으면 좋아요.",
+   "checklist": [
+    "Introduction: Hook으로 시작해 Background 3문장 + Thesis(내 주장)를 한 문장으로 썼나?",
+    "Body 1: Topic Sentence → Explanation A·B·C → Example → Conclusion Sentence 순서로 썼나?",
+    "Body 2: Topic Sentence → Explanation A·B·C → Example → Conclusion Sentence로 두 번째 근거를 뒀나?",
+    "Conclusion: To summarize로 핵심을 다시 말하고 Final Thought·Closer로 끝맺었나?",
+    "Example이 Topic Sentence의 주장과 어떻게 연결되는지 더 자세히 설명했나? (선생님 피드백)",
+    "문법·철자: because 뒤에는 절, because of 뒤에는 명사 / 동명사 주어 + 단수 동사 / 자음+y → -ies 확인했나?"
+   ],
+   "corrections": [
+    {
+     "wrong": "give parents 'joy'",
+     "right": "bring joy",
+     "why": "'기쁨을 주다'는 bring joy가 자연스러워요."
+    },
+    {
+     "wrong": "because ... by giving",
+     "right": "because ... 또는 by giving ..., 하나만",
+     "why": "이유 접속사 because와 수단 by giving(~함으로써)이 겹쳐 쓰였어요."
+    },
+    {
+     "wrong": "laughed so much and overwhelmingly",
+     "right": "laughed so much / laughed overwhelmingly",
+     "why": "overwhelmingly는 '압도적으로'라는 뜻의 부사라 앞의 so much와 겹치고 어색해요."
+    },
+    {
+     "wrong": "try to sucseed",
+     "right": "try to succeed",
+     "why": "succeed 철자를 확인하세요 (suc-ceed)."
+    },
+    {
+     "wrong": "had 'bravery'",
+     "right": "felt bravery",
+     "why": "용기를 '느끼다'는 felt bravery가 자연스러워요."
+    },
+    {
+     "wrong": "their sons and daughters",
+     "right": "her sons and daughters",
+     "why": "앞의 their mom은 한 사람(엄마)이라 her로 받아야 해요."
+    },
+    {
+     "wrong": "difficultys",
+     "right": "difficulties",
+     "why": "자음 + y로 끝나는 명사는 y를 i로 바꿔 -ies를 붙여요."
+    },
+    {
+     "wrong": "make world a better place",
+     "right": "make the world a better place",
+     "why": "world 앞에 정관사 the가 빠졌어요."
+    },
+    {
+     "wrong": "In condusion",
+     "right": "In conclusion",
+     "why": "결론 문단은 In conclusion, ...으로 시작해요."
+    },
+    {
+     "wrong": "parents and kids could live happy",
+     "right": "could live happily",
+     "why": "동사 live를 꾸미는 말은 부사 happily예요."
+    },
+    {
+     "wrong": "Additionally (반복)",
+     "right": "다른 연결어로 바꾸기",
+     "why": "선생님이 'repetitive'라고 표시했어요 — 비슷한 연결어가 반복됐어요."
+    }
+   ],
+   "sample": {
+    "hook": "Have you ever wondered how young people can change the world around them?",
+    "bg1": "Many people think that only adults can solve big problems.",
+    "bg2": "However, kids have energy, kindness, and creative ideas every day.",
+    "bg3": "Small actions at home, at school, and in the neighborhood can add up to a big difference.",
+    "thesis": "Kids can make the world a better place by bringing joy to others and by giving their parents courage.",
+    "b1_topic": "First, kids can bring joy to their family and community by doing small, cheerful things.",
+    "b1_expA": "When kids laugh and play, their parents and neighbors smile and feel happier.",
+    "b1_expB": "Kind actions, such as helping with chores or visiting an elderly neighbor, spread that happiness to more people.",
+    "b1_expC": "Joy is contagious, so one cheerful act can brighten a whole day for everyone around you.",
+    "b1_ex": "For example, a child who sings silly songs while washing dishes can make the whole family laugh after a long day.",
+    "b1_conc": "In short, simple acts of fun and kindness let kids share joy with the people around them.",
+    "b2_topic": "Second, kids can give their parents courage by working hard and dreaming big.",
+    "b2_expA": "When children try their best, their parents feel encouraged to work harder too.",
+    "b2_expB": "A child who studies diligently and helps at home shows parents that their effort is worthwhile.",
+    "b2_expC": "This courage can spread to the whole community, because hopeful families help build a stronger country.",
+    "b2_ex": "For example, when a child cheerfully says, \"You can do it!\" to a tired parent, the parent may find the strength to keep going.",
+    "b2_conc": "Therefore, kids who stay positive and determined give their parents the courage to improve their lives.",
+    "sum": "In summary, kids can make the world a better place by bringing joy to others and by giving their parents courage.",
+    "fin": "These small but powerful actions can grow into a brighter future for everyone.",
+    "closer": "So the next time you smile, help someone, or try your best, remember that you are already changing the world."
+   }
+  }
+ },
+ "mock1": {
+  "id": "mock1",
+  "badge": "G4 S4 실전 모의고사 1회 · 40점",
+  "title": "G4 S4형 실전 모의고사 1회",
+  "sub": "실제 시험과 똑같은 4영역 40점 · 새 지문·새 문제",
+  "vocabA_bank": [
+   "investigate",
+   "fragile",
+   "remedy",
+   "glimpse",
+   "reluctant",
+   "anxious",
+   "stroll",
+   "tidy",
+   "vanish",
+   "polite"
+  ],
+  "vocabA": [
+   {
+    "id": "va1",
+    "def": "1. to look at something quickly and briefly",
+    "ans": [
+     "glimpse"
+    ],
+    "exp": "glimpse = 힐끗 보다, 잠깐 보다"
+   },
+   {
+    "id": "va2",
+    "def": "2. a cure or solution for a problem or illness",
+    "ans": [
+     "remedy"
+    ],
+    "exp": "remedy = 해결책, 치료법"
+   },
+   {
+    "id": "va3",
+    "def": "3. not willing or eager to do something",
+    "ans": [
+     "reluctant"
+    ],
+    "exp": "reluctant = 꺼리는, 내키지 않는"
+   },
+   {
+    "id": "va4",
+    "def": "4. to examine something carefully to find the truth",
+    "ans": [
+     "investigate"
+    ],
+    "exp": "investigate = 조사하다, 수사하다"
+   },
+   {
+    "id": "va5",
+    "def": "5. to disappear suddenly",
+    "ans": [
+     "vanish"
+    ],
+    "exp": "vanish = 갑자기 사라지다"
+   }
+  ],
+  "vocabB_bank": [
+   "ambitious",
+   "curious",
+   "admire",
+   "hesitate",
+   "assure",
+   "maintain",
+   "eager",
+   "exceed",
+   "familiar",
+   "approach"
+  ],
+  "vocabB": [
+   {
+    "id": "vb1",
+    "stem": "1. The ______ little boy asked his teacher a hundred questions about space.",
+    "ans": [
+     "curious"
+    ],
+    "exp": "정답: curious (호기심 많은)."
+   },
+   {
+    "id": "vb2",
+    "stem": "2. She ______ for a moment before answering the difficult question, and then she spoke clearly.",
+    "ans": [
+     "hesitated"
+    ],
+    "exp": "정답: hesitated. 뒤의 spoke(과거)에 맞춰 과거형 hesitated."
+   },
+   {
+    "id": "vb3",
+    "stem": "3. Our school ______ its old library every year so that the books stay safe and dry.",
+    "ans": [
+     "maintains"
+    ],
+    "exp": "정답: maintains. 주어 Our school(3인칭 단수) + every year(현재) → -s를 붙여 maintains!"
+   },
+   {
+    "id": "vb4",
+    "stem": "4. Everyone ______ the firefighter for saving the family from the fire.",
+    "ans": [
+     "admires"
+    ],
+    "exp": "정답: admires. Everyone은 단수 취급 + 현재 → admires!"
+   },
+   {
+    "id": "vb5",
+    "stem": "5. Because Mia studied hard all semester, her final score ______ even her parents' expectations!",
+    "ans": [
+     "exceeded"
+    ],
+    "exp": "정답: exceeded. studied(과거)에 맞춰 과거형 exceeded."
+   }
+  ],
+  "grammar": [
+   {
+    "id": "g1",
+    "type": "fill",
+    "group": "1-2. future continuous / future perfect (미래진행 vs 미래완료)",
+    "stem": "1. Don't call me at 8 tonight — I ______ my favorite show then. (watch)",
+    "ans": [
+     "will be watching"
+    ],
+    "exp": "정답: will be watching. 8시 그 시점에 보고 있는 중 → 미래진행 will be + -ing."
+   },
+   {
+    "id": "g2",
+    "type": "fill",
+    "group": "1-2. future continuous / future perfect (미래진행 vs 미래완료)",
+    "stem": "2. By the time school starts, we ______ this whole book. (read)",
+    "ans": [
+     "will have read"
+    ],
+    "exp": "정답: will have read. 개학할 때쯤 이미 다 읽은 상태 → 미래완료 will have + p.p."
+   },
+   {
+    "id": "g3",
+    "type": "mcq",
+    "group": "3-4. can vs could",
+    "stem": "3. My dad ( can / could ) swim very fast when he was in college, but he does not swim much now.",
+    "opts": [
+     {
+      "v": "can",
+      "t": "can"
+     },
+     {
+      "v": "could",
+      "t": "could"
+     }
+    ],
+    "ans": "could",
+    "exp": "정답: could. when he was in college(과거)라서 과거형 could."
+   },
+   {
+    "id": "g4",
+    "type": "mcq",
+    "group": "3-4. can vs could",
+    "stem": "4. My little brother ( can / could ) ride a bike already, just a week after he learned!",
+    "opts": [
+     {
+      "v": "can",
+      "t": "can"
+     },
+     {
+      "v": "could",
+      "t": "could"
+     }
+    ],
+    "ans": "can",
+    "exp": "정답: can. 지금 이미 탈 수 있다는 현재 이야기라 can!"
+   },
+   {
+    "id": "g5",
+    "type": "fill",
+    "group": "5-6. must have / must not have",
+    "stem": "5. The sidewalk is wet this morning! (it / rain / last night)",
+    "ans": [
+     "It must have rained last night"
+    ],
+    "exp": "정답: It must have rained last night. 어젯밤 비가 왔음이 틀림없어요 → must have + p.p."
+   },
+   {
+    "id": "g6",
+    "type": "fill",
+    "group": "5-6. must have / must not have",
+    "stem": "6. Lucy looks very tired today. (she / sleep / well last night)",
+    "ans": [
+     "She must not have slept well last night"
+    ],
+    "exp": "정답: She must not have slept well last night. 피곤해 보이니 어젯밤 푹 자지 못했음이 틀림없어요 → must not have + p.p."
+   },
+   {
+    "id": "g7",
+    "type": "mcq",
+    "group": "7-8. time clause present tense (시간부사절 현재시제)",
+    "stem": "7. I will call you as soon as ( I arrive / I will arrive ) at the airport.",
+    "opts": [
+     {
+      "v": "I arrive",
+      "t": "I arrive"
+     },
+     {
+      "v": "I will arrive",
+      "t": "I will arrive"
+     }
+    ],
+    "ans": "I arrive",
+    "exp": "정답: I arrive. as soon as(시간부사절) 안에서는 미래를 현재시제로!"
+   },
+   {
+    "id": "g8",
+    "type": "mcq",
+    "group": "7-8. time clause present tense (시간부사절 현재시제)",
+    "stem": "8. You can go outside after ( you have eaten / you will eat ) your lunch.",
+    "opts": [
+     {
+      "v": "you have eaten",
+      "t": "you have eaten"
+     },
+     {
+      "v": "you will eat",
+      "t": "you will eat"
+     }
+    ],
+    "ans": "you have eaten",
+    "exp": "정답: you have eaten. after(시간부사절)에서는 완료 의미를 현재완료로 표현해요."
+   },
+   {
+    "id": "g9",
+    "type": "fill",
+    "group": "9-10. modal verbs Word Bank (should have, have to, must, might, should)",
+    "stem": "9. I ______ visit my grandmother this weekend, but I am not sure yet.",
+    "ans": [
+     "might"
+    ],
+    "exp": "정답: might (~할지도 모른다). 확실하지 않다고 했으니 might!"
+   },
+   {
+    "id": "g10",
+    "type": "fill",
+    "group": "9-10. modal verbs Word Bank (should have, have to, must, might, should)",
+    "stem": "10. I failed the test. I ______ studied harder.",
+    "ans": [
+     "should have"
+    ],
+    "exp": "정답: should have. 공부를 더 했어야 했다는 후회 → should have + p.p."
+   }
+  ],
+  "reading1": {
+   "title": "READING PASSAGE 1 — The Busy World of Honeybees",
+   "paragraphs": [
+    "Honeybees are small insects, but they do some of the most important work on Earth. They visit flowers to collect nectar and pollen, and as they do, they carry pollen from one flower to another. This process, called pollination, helps plants make fruits and seeds. Without bees, many of the foods we eat would be much harder to grow.",
+    "A honeybee colony is a highly organized community. At its center is the queen, who lays thousands of eggs every day. Most of the other bees are female workers. Each worker has a job: some clean the hive, some feed the young, and some fly out to find food. Male bees, called drones, do not gather food; their main role is to mate with a new queen.",
+    "When a worker finds a large patch of flowers, she returns to the hive and performs a special \"waggle dance.\" The direction and length of the dance tell the other bees where the flowers are and how far away they are. [1] Scientists have studied this dance for many years and found that it is surprisingly accurate.",
+    "Bees also make honey, which they store in wax cells inside the hive. Honey is not just food for the bees; it is also their winter supply. In cold months, the bees gather in a tight ball around the queen and shiver their wings to keep the hive warm. They eat the stored honey for energy until spring returns. [2] Humans have collected honey for thousands of years, and today beekeepers keep hives in farms and gardens.",
+    "However, honeybees face serious problems today. Pesticides, diseases, and the loss of wild flowers have made it harder for them to survive. [3] Many scientists and farmers are now working to protect bees by planting more flowers and using fewer chemicals. [4] Schools and communities can help too, by growing bee-friendly gardens and teaching people how important these tiny insects are.",
+    "Honeybees may be small, but their work supports both nature and human farms. Protecting them means protecting the food we grow and the green world we share. Next time you see a bee on a flower, remember how much depends on that busy little insect."
+   ],
+   "qs": [
+    {
+     "id": "r1_1",
+     "type": "mcq",
+     "stem": "1. Which of the following is the best title for the passage?",
+     "opts": [
+      {
+       "v": "A",
+       "t": "A. How to Make Honey at Home"
+      },
+      {
+       "v": "B",
+       "t": "B. The Queen and Her Drones"
+      },
+      {
+       "v": "C",
+       "t": "C. Honeybees: Small Workers, Big Helpers"
+      },
+      {
+       "v": "D",
+       "t": "D. The Dangers of Pesticides"
+      }
+     ],
+     "ans": "C",
+     "exp": "정답: C. 꿀벌의 일과 사람이 꿀벌을 지켜야 하는 이유를 다룬 글이에요."
+    },
+    {
+     "id": "r1_2",
+     "type": "mcq",
+     "stem": "2. All of the following are true about honeybees EXCEPT:",
+     "opts": [
+      {
+       "v": "A",
+       "t": "A. Workers share the location of food by dancing."
+      },
+      {
+       "v": "B",
+       "t": "B. Drones' main job is to gather nectar and pollen."
+      },
+      {
+       "v": "C",
+       "t": "C. Bees eat stored honey for energy in winter."
+      },
+      {
+       "v": "D",
+       "t": "D. Pollination helps plants produce fruits and seeds."
+      }
+     ],
+     "ans": "B",
+     "exp": "정답: B. 2문단: 수컷 드론은 먹이를 모으지 않고 새 여왕과 짝짓기를 하는 역할이에요."
+    },
+    {
+     "id": "r1_3",
+     "type": "mcq",
+     "stem": "3. Where in the passage should the following sentence be inserted?  'When the dancers move in a straight line, they show the direction the flowers are in.'",
+     "opts": [
+      {
+       "v": "A",
+       "t": "A. [1]"
+      },
+      {
+       "v": "B",
+       "t": "B. [2]"
+      },
+      {
+       "v": "C",
+       "t": "C. [3]"
+      },
+      {
+       "v": "D",
+       "t": "D. [4]"
+      }
+     ],
+     "ans": "A",
+     "exp": "정답: A [1]. 춤의 방향과 길이를 설명한 바로 뒤, \"Scientists have studied this dance...\" 앞이 자연스러워요."
+    },
+    {
+     "id": "r1_4",
+     "type": "mcq",
+     "stem": "4. What can you infer from the passage about the future of honeybees?",
+     "opts": [
+      {
+       "v": "A",
+       "t": "A. Honeybees will disappear completely within a few years."
+      },
+      {
+       "v": "B",
+       "t": "B. People can help honeybees survive by making simple changes."
+      },
+      {
+       "v": "C",
+       "t": "C. Pesticides will soon make honey unnecessary."
+      },
+      {
+       "v": "D",
+       "t": "D. Bees will no longer need flowers if they have enough honey."
+      }
+     ],
+     "ans": "B",
+     "exp": "정답: B. 5문단: 더 많은 꽃을 심고 화학약품을 줄이며 꿀벌에게 좋은 정원을 가꾸면 사람도 꿀벌을 도울 수 있어요."
+    },
+    {
+     "id": "r1_5",
+     "type": "mcq",
+     "stem": "5. Which of the following is closest in meaning to \"accurate\" as it is used in the passage?",
+     "opts": [
+      {
+       "v": "A",
+       "t": "A. Fast"
+      },
+      {
+       "v": "B",
+       "t": "B. Correct"
+      },
+      {
+       "v": "C",
+       "t": "C. Difficult"
+      },
+      {
+       "v": "D",
+       "t": "D. Long"
+      }
+     ],
+     "ans": "B",
+     "exp": "정답: B. accurate = 정확한(correct)."
+    }
+   ]
+  },
+  "reading2": {
+   "title": "READING PASSAGE 2 — The Missing Violin Bow",
+   "paragraphs": [
+    "Clara had practiced the violin for three months for the winter concert. She knew every note of her piece by heart. On the morning of the concert, she opened her case and froze. Her bow was missing. Without it, she could not play a single note.",
+    "She searched her bedroom, the living room, and even under the sofa. Nothing. Her younger brother Austin found her sitting on the stairs with tears in her eyes. \"Don't worry,\" he said. \"I'll help you look.\"",
+    "Austin remembered that Clara had practiced in the backyard the night before. The two children ran outside and searched the damp grass. At first they found only fallen leaves. Then Austin spotted a flash of white near the rose bushes. There was the bow, lying in the dirt next to a sleeping cat.",
+    "Clara picked it up gently and wiped it clean. She was relieved, but there was a problem: a small crack had appeared near the tip of the bow. Clara felt her heart sink again. \"What do I do now?\" she whispered.",
+    "Austin had an idea. He brought her father's old repair kit and carefully wrapped the crack with a thin strip of tape. \"It may not look perfect, but I think it will work,\" he said. At the concert, Clara's hands trembled as she stepped on stage. When she drew the bow across the strings, the sound was clear and beautiful.",
+    "After the applause, Clara found Austin in the audience and gave him a huge hug. \"You saved the whole concert,\" she said. Austin grinned. \"You would have done the same for me.\" Clara kept the little piece of tape on her bow for years, as a reminder that her brother was always ready to help."
+   ],
+   "qs": [
+    {
+     "id": "r2_1",
+     "type": "mcq",
+     "stem": "1. Which of the following is closest in meaning to \"froze\" as it is used in the passage?",
+     "opts": [
+      {
+       "v": "A",
+       "t": "A. Got very cold"
+      },
+      {
+       "v": "B",
+       "t": "B. Could not move because of surprise"
+      },
+      {
+       "v": "C",
+       "t": "C. Became angry"
+      },
+      {
+       "v": "D",
+       "t": "D. Spoke loudly"
+      }
+     ],
+     "ans": "B",
+     "exp": "정답: B. 활이 사라진 것을 보고 놀라서 몸이 굳은 것(froze)이에요."
+    },
+    {
+     "id": "r2_2",
+     "type": "mcq",
+     "stem": "2. Why did Austin think the bow might be in the backyard?",
+     "opts": [
+      {
+       "v": "A",
+       "t": "A. Clara always kept her bow outside."
+      },
+      {
+       "v": "B",
+       "t": "B. Clara had practiced there the night before."
+      },
+      {
+       "v": "C",
+       "t": "C. The cat usually sleeps in the living room."
+      },
+      {
+       "v": "D",
+       "t": "D. Their father told him where it was."
+      }
+     ],
+     "ans": "B",
+     "exp": "정답: B. 3문단: \"Clara had practiced in the backyard the night before.\""
+    },
+    {
+     "id": "r2_3",
+     "type": "mcq",
+     "stem": "3. All of the following happened in the story EXCEPT:",
+     "opts": [
+      {
+       "v": "A",
+       "t": "A. Clara searched the living room."
+      },
+      {
+       "v": "B",
+       "t": "B. Austin found the bow near the rose bushes."
+      },
+      {
+       "v": "C",
+       "t": "C. Clara decided not to play in the concert."
+      },
+      {
+       "v": "D",
+       "t": "D. Austin repaired the crack in the bow."
+      }
+     ],
+     "ans": "C",
+     "exp": "정답: C. Clara는 공연에 나가 연주했어요. 나머지는 모두 본문에 나옵니다."
+    },
+    {
+     "id": "r2_4",
+     "type": "tf2",
+     "stem": "4. Circle TRUE or FALSE:",
+     "items": [
+      {
+       "k": "a",
+       "text": "A. The bow was damaged when Clara found it.",
+       "ans": "TRUE"
+      },
+      {
+       "k": "b",
+       "text": "B. Austin was angry that Clara lost her bow.",
+       "ans": "FALSE"
+      }
+     ],
+     "exp": "정답: A=TRUE (4문단: 활 끝 근처에 작은 crack), B=FALSE (Austin은 화내지 않고 도와줬어요)."
+    },
+    {
+     "id": "r2_5",
+     "type": "mcq",
+     "stem": "5. What can we infer from the ending of the story?",
+     "opts": [
+      {
+       "v": "A",
+       "t": "A. Clara will stop playing the violin."
+      },
+      {
+       "v": "B",
+       "t": "B. Austin wants to become a violinist too."
+      },
+      {
+       "v": "C",
+       "t": "C. Clara is thankful for her brother's help and kindness."
+      },
+      {
+       "v": "D",
+       "t": "D. The bow broke again during the concert."
+      }
+     ],
+     "ans": "C",
+     "exp": "정답: C. 공연 뒤 Austin에게 고맙다고 꼭 안아 줬고, 오랫동안 그 테이프를 간직했어요."
+    }
+   ]
+  },
+  "writing": {
+   "prompt": "What is one good way for students to spend their free time?",
+   "feedback": "질문은 \"학생이 여가 시간을 보내는 좋은 방법 하나(What is one good way...)\"예요. 4문단(Introduction · Body 1 · Body 2 · Conclusion)으로 쓰고, Body 1과 Body 2의 Topic Sentence가 서로 다른 두 가지 방법을 말한 뒤 각각 Explanation A·B·C와 Example로 설명하세요.",
+   "checklist": [
+    "Introduction: Hook + Background 3문장 + Thesis(내가 고른 방법)를 한 문장으로 썼나?",
+    "Body 1: Topic Sentence → Explanation A·B·C → Example → Conclusion Sentence 순서로 썼나?",
+    "Body 2: Topic Sentence → Explanation A·B·C → Example → Conclusion Sentence로 두 번째 방법을 설명했나?",
+    "Conclusion: To summarize로 두 방법을 다시 말하고 Final Thought·Closer로 끝맺었나?",
+    "Example이 Topic Sentence의 주장과 어떻게 연결되는지 설명했나?",
+    "문법·철자: 시간부사절 현재시제, 조동사 + have + p.p., 자음+y → -ies 확인했나?"
+   ],
+   "corrections": [],
+   "sample": {
+    "hook": "Have you ever finished a vacation and realized that you did nothing the whole time?",
+    "bg1": "School vacations give students a wonderful chance to rest and try new things.",
+    "bg2": "However, too much free time without a plan can make days feel boring or empty.",
+    "bg3": "Choosing one simple and healthy activity can turn a long break into a meaningful experience.",
+    "thesis": "The best way for students to spend their free time is to read books every day and join a group activity.",
+    "b1_topic": "First, reading books every day is a simple way for students to learn and relax.",
+    "b1_expA": "Reading improves vocabulary and imagination, and it helps students do better in school.",
+    "b1_expB": "Books also give readers new ideas and help them understand other people's lives.",
+    "b1_expC": "Reading even for twenty minutes a day builds a strong habit over time.",
+    "b1_ex": "For example, last winter I read one chapter before bed every night and finished three books.",
+    "b1_conc": "Therefore, daily reading is a smart way to enjoy free time while growing as a learner.",
+    "b2_topic": "Second, joining a group activity such as a sports team or a hobby club makes free time more fun.",
+    "b2_expA": "Team activities keep students healthy and teach them how to work with others.",
+    "b2_expB": "They also make it easier to meet new friends who share similar interests.",
+    "b2_expC": "When students spend time with friends in positive activities, they feel happier and more confident.",
+    "b2_ex": "For example, my cousin joined a swimming club during summer vacation and made two close friends.",
+    "b2_conc": "In short, group activities turn empty hours into healthy fun and lasting friendships.",
+    "sum": "In summary, students can make the most of free time by reading every day and joining a group activity.",
+    "fin": "Both habits are easy to start and can make a vacation brighter and more rewarding.",
+    "closer": "So pick up a book and try a new club — your free time is a chance to grow and have fun."
+   }
+  }
+ }
+};
+
+let G4S4 = {
+  setId: 'real',
+  tab: 'V', // V, G, R, W, RES
+  ans: {},  // { [setId]: { [qid]: val } }
+  graded: {}, // { [setId]: { V:bool, G:bool, R:bool } }
+  rubric: {}, // { [setId]: { content:n, creativity:n, structure:n, style:n, grammar:n } }
+  writing: {}, // { [setId]: { hook, bg1, ... } }
+  filter: false,
+  retry: false,
+  redoIds: [],
+  redoAns: {}
+};
+
+function g4s4Load(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(G4S4_KEY) || 'null');
+    if(raw && typeof raw==='object'){
+      G4S4.setId = (raw.setId==='mock1') ? 'mock1' : 'real';
+      G4S4.tab = (['V','G','R','W','RES'].indexOf(raw.tab)>=0) ? raw.tab : 'V';
+      G4S4.ans = raw.ans || {};
+      G4S4.graded = raw.graded || {};
+      G4S4.rubric = raw.rubric || {};
+      G4S4.writing = raw.writing || {};
+      G4S4.filter = !!raw.filter;
+    }
+  }catch(e){}
+}
+g4s4Load();
+let g4s4Timer = null;
+function g4s4SaveNow(){ try{ localStorage.setItem(G4S4_KEY, JSON.stringify({setId:G4S4.setId,tab:G4S4.tab,ans:G4S4.ans,graded:G4S4.graded,rubric:G4S4.rubric,writing:G4S4.writing,filter:G4S4.filter})); }catch(e){} }
+function g4s4SaveSoon(){ clearTimeout(g4s4Timer); g4s4Timer = setTimeout(g4s4SaveNow, 250); }
+function g4s4Cur(){ return G4S4_SETS[G4S4.setId] || G4S4_SETS.real; }
+function g4s4AnsMap(sid){ sid=sid||G4S4.setId; if(!G4S4.ans[sid]) G4S4.ans[sid]={}; return G4S4.ans[sid]; }
+function g4s4GradedMap(sid){ sid=sid||G4S4.setId; if(!G4S4.graded[sid]) G4S4.graded[sid]={V:false,G:false,R:false}; return G4S4.graded[sid]; }
+function g4s4RubricMap(sid){ sid=sid||G4S4.setId; if(!G4S4.rubric[sid]) G4S4.rubric[sid]={content:0,creativity:0,structure:0,style:0,grammar:0}; return G4S4.rubric[sid]; }
+function g4s4WritingMap(sid){ sid=sid||G4S4.setId; if(!G4S4.writing[sid]) G4S4.writing[sid]={}; return G4S4.writing[sid]; }
+
+function g4s4Norm(s){ return String(s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!?]+$/,'').replace(/^["'“”]+|["'“”]+$/g,'').trim(); }
+function g4s4IsSecGraded(sec){ const g=g4s4GradedMap(); return !!g[sec]; }
+function g4s4AnyGraded(){ const g=g4s4GradedMap(); return !!(g.V||g.G||g.R); }
+
+function g4s4GetAns(qid){
+  if(G4S4.retry && G4S4.redoIds.indexOf(qid)>=0) return G4S4.redoAns[qid] || '';
+  return g4s4AnsMap()[qid] || '';
+}
+function g4s4SetAns(qid, val){
+  if(G4S4.retry && G4S4.redoIds.indexOf(qid)>=0){
+    G4S4.redoAns[qid] = val;
+  }else{
+    g4s4AnsMap()[qid] = val;
+  }
+  g4s4SaveSoon();
+}
+
+function g4s4SecItems(sec){
+  const s = g4s4Cur();
+  if(sec==='V') return s.vocabA.concat(s.vocabB);
+  if(sec==='G') return s.grammar;
+  if(sec==='R') return s.reading1.qs.concat(s.reading2.qs);
+  return [];
+}
+
+function g4s4CheckRaw(it, rawVal){
+  if(it.type==='tf2'){
+    const a = g4s4Norm(rawVal && rawVal.a);
+    const b = g4s4Norm(rawVal && rawVal.b);
+    return a===g4s4Norm(it.items[0].ans) && b===g4s4Norm(it.items[1].ans);
+  }
+  if(it.type==='mcq') return g4s4Norm(rawVal) === g4s4Norm(it.ans);
+  const v = g4s4Norm(rawVal);
+  if(!v) return false;
+  const list = Array.isArray(it.ans) ? it.ans : [it.ans];
+  return list.some(x => g4s4Norm(x) === v);
+}
+
+function g4s4ScoreSec(sec){
+  const items = g4s4SecItems(sec);
+  const am = g4s4AnsMap();
+  let ok = 0;
+  items.forEach(it=>{ if(g4s4CheckRaw(it, am[it.id])) ok++; });
+  return { ok, total: items.length };
+}
+
+function g4s4WritingScore(){
+  const r = g4s4RubricMap();
+  const sum = (r.content||0)+(r.creativity||0)+(r.structure||0)+(r.style||0)+(r.grammar||0);
+  return { sum, score10: Math.round((sum/5)*10)/10 };
+}
+
+function g4s4TotalScore(){
+  const g = g4s4GradedMap();
+  const v = g.V ? g4s4ScoreSec('V').ok : 0;
+  const gr = g.G ? g4s4ScoreSec('G').ok : 0;
+  const rd = g.R ? g4s4ScoreSec('R').ok : 0;
+  const w = g4s4WritingScore().score10;
+  const tot = Math.round((v + gr + rd + w)*10)/10;
+  return { v, g:gr, r:rd, w, tot, pct: Math.round((tot/40)*100) };
+}
+
+function g4s4EnterRetry(){
+  const ids = [];
+  ['V','G','R'].forEach(sec=>{
+    if(!g4s4IsSecGraded(sec)) return;
+    const am = g4s4AnsMap();
+    g4s4SecItems(sec).forEach(it=>{ if(!g4s4CheckRaw(it, am[it.id])) ids.push(it.id); });
+  });
+  G4S4.redoIds = ids;
+  G4S4.redoAns = {};
+  G4S4.retry = ids.length > 0;
+  if(!G4S4.retry){
+    G4S4.filter = false;
+    toast('채점된 영역에서 틀린 문제가 없어요! 🎉');
+  }else if(G4S4.tab==='RES' || G4S4.tab==='W'){
+    G4S4.tab = 'V';
+  }
+}
+
+function g4s4HomeCard(){
+  const s = g4s4Cur();
+  const sc = g4s4TotalScore();
+  const any = g4s4AnyGraded();
+  const line = any
+    ? ('현재 점수 '+sc.tot+'/40 ('+sc.pct+'%) · V '+sc.v+' / G '+sc.g+' / R '+sc.r+' / W '+sc.w)
+    : 'G4 S4 실제 시험 복습 + 실전 모의고사 1회 (4영역 40점)';
+  return '<div class="g2card" data-act="g4s4Open" role="button" tabindex="0">'+
+    '<div class="g2card-i">🎯</div>'+
+    '<div class="g2card-t">'+
+      '<span class="g2card-k">NEW · G4 S4 실제 시험지 40점 포맷</span>'+
+      '<b>G4 S4 세션 테스트 복습 &amp; 모의고사</b>'+
+      '<span>Vocabulary 10 · Grammar 10 · Reading 10 · Writing 10</span>'+
+      '<span class="g2card-p">'+line+'</span>'+
+    '</div>'+
+    '<span class="g2card-go">열기 →</span>'+
+  '</div>';
+}
+
+function g4s4ShowExp(sec, id){
+  if(G4S4.retry && G4S4.redoIds.indexOf(id)>=0) return false;
+  return g4s4IsSecGraded(sec);
+}
+
+function g4s4RenderFill(sec, it){
+  const show = g4s4ShowExp(sec, it.id);
+  const val = g4s4GetAns(it.id);
+  const ok = show ? g4s4CheckRaw(it, g4s4AnsMap()[it.id]) : null;
+  const cls = show ? (ok ? 'ok' : 'bad') : '';
+  return '<div class="g2-q '+cls+'">'+
+    (it.group ? '<div class="g2-q-note">'+esc(it.group)+'</div>' : '')+
+    '<div class="g2-q-stem">'+esc(it.stem || it.def)+'</div>'+
+    '<input class="g2-inp" type="text" placeholder="답을 입력하세요" value="'+esc(val)+'" data-g2id="'+it.id+'" oninput="g4s4OnInp(this)">'+
+    (show ? '<div class="g2-exp"><b>'+(ok?'정답 ✓':'오답 ✕')+'</b> · '+esc(it.exp)+'</div>' : '')+
+  '</div>';
+}
+
+function g4s4RenderMcq(sec, it){
+  const show = g4s4ShowExp(sec, it.id);
+  const val = g4s4GetAns(it.id);
+  const ok = show ? g4s4CheckRaw(it, g4s4AnsMap()[it.id]) : null;
+  const cls = show ? (ok ? 'ok' : 'bad') : '';
+  return '<div class="g2-q '+cls+'">'+
+    (it.group ? '<div class="g2-q-note">'+esc(it.group)+'</div>' : '')+
+    '<div class="g2-q-stem">'+esc(it.stem)+'</div>'+
+    '<div class="g2-opts">'+it.opts.map(o=>{
+      let ocls = (val===o.v) ? 'on' : '';
+      if(show){
+        if(o.v===it.ans) ocls += ' ok';
+        else if(val===o.v) ocls += ' bad';
+      }
+      return '<button class="g2-opt '+ocls+'" data-act="g4s4Pick" data-id="'+it.id+'" data-val="'+o.v+'">'+esc(o.t)+'</button>';
+    }).join('')+'</div>'+
+    (show ? '<div class="g2-exp"><b>'+(ok?'정답 ✓':'오답 ✕')+'</b> · '+esc(it.exp)+'</div>' : '')+
+  '</div>';
+}
+
+function g4s4RenderTF2(sec, it){
+  const show = g4s4ShowExp(sec, it.id);
+  const val = g4s4GetAns(it.id) || {};
+  const ok = show ? g4s4CheckRaw(it, g4s4AnsMap()[it.id]) : null;
+  const cls = show ? (ok ? 'ok' : 'bad') : '';
+  return '<div class="g2-q '+cls+'">'+
+    '<div class="g2-q-stem">'+esc(it.stem)+'</div>'+
+    '<div class="g2-tfrow">'+it.items.map(sub=>{
+      const sv = val[sub.k] || '';
+      return '<div class="g2-tfitem"><div style="font-size:13px;font-weight:700">'+esc(sub.text)+'</div>'+
+        '<div class="g2-tfbtns">'+['TRUE','FALSE'].map(tf=>{
+          return '<button class="g2-tfbtn '+(sv===tf?'on':'')+'" data-act="g4s4TF" data-id="'+it.id+'" data-sub="'+sub.k+'" data-val="'+tf+'">'+tf+'</button>';
+        }).join('')+'</div></div>';
+    }).join('')+'</div>'+
+    (show ? '<div class="g2-exp"><b>'+(ok?'정답 ✓':'오답 ✕')+'</b> · '+esc(it.exp)+'</div>' : '')+
+  '</div>';
+}
+
+function g4s4FilterList(sec, list){
+  if(!G4S4.retry) return list;
+  return list.filter(it => G4S4.redoIds.indexOf(it.id)>=0);
+}
+
+function g4s4ViewV(){
+  const s = g4s4Cur();
+  const aList = g4s4FilterList('V', s.vocabA);
+  const bList = g4s4FilterList('V', s.vocabB);
+  let out = '';
+  if(aList.length){
+    out += '<div class="g2-wb"><div class="g2-wb-t">Section A · Word Bank (영영 뜻에 맞는 단어 5개 고르기)</div><div class="g2-wb-list">'+
+      s.vocabA_bank.map(w=>'<span class="g2-wb-chip">'+esc(w)+'</span>').join('')+'</div></div>';
+    out += aList.map(it=>g4s4RenderFill('V', it)).join('');
+  }
+  if(bList.length){
+    out += '<div class="g2-wb"><div class="g2-wb-t">Section B · Word Bank (빈칸 + 시제/수 어형 변형 주의!)</div><div class="g2-wb-list">'+
+      s.vocabB_bank.map(w=>'<span class="g2-wb-chip">'+esc(w)+'</span>').join('')+'</div></div>';
+    out += bList.map(it=>g4s4RenderFill('V', it)).join('');
+  }
+  if(!out) out = '<div class="empty">이 영역에서 다시 풀 오답이 없어요.</div>';
+  return out;
+}
+
+function g4s4ViewG(){
+  const s = g4s4Cur();
+  const list = g4s4FilterList('G', s.grammar);
+  if(!list.length) return '<div class="empty">이 영역에서 다시 풀 오답이 없어요.</div>';
+  return list.map(it => it.type==='mcq' ? g4s4RenderMcq('G', it) : g4s4RenderFill('G', it)).join('');
+}
+
+function g4s4RenderPassage(p, qs){
+  const list = g4s4FilterList('R', qs);
+  if(!list.length) return '';
+  return '<div class="g2-passage"><h3>'+esc(p.title)+'</h3>'+
+    p.paragraphs.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>'+
+    list.map(it => it.type==='tf2' ? g4s4RenderTF2('R', it) : g4s4RenderMcq('R', it)).join('');
+}
+
+function g4s4ViewR(){
+  const s = g4s4Cur();
+  const out = g4s4RenderPassage(s.reading1, s.reading1.qs) + g4s4RenderPassage(s.reading2, s.reading2.qs);
+  return out || '<div class="empty">이 영역에서 다시 풀 오답이 없어요.</div>';
+}
+
+function g4s4ViewW(){
+  const s = g4s4Cur();
+  const w = g4s4WritingMap();
+  const rb = g4s4RubricMap();
+  const ws = g4s4WritingScore();
+  const fields = [
+    ['Introduction — Hook', 'hook', '질문이나 흥미로운 문장으로 시작'],
+    ['Introduction — Background 1', 'bg1', '주제에 대한 배경 설명 1'],
+    ['Introduction — Background 2', 'bg2', '배경 설명 2'],
+    ['Introduction — Background 3', 'bg3', '배경 설명 3'],
+    ['Introduction — Thesis (핵심 주장)', 'thesis', '질문에 대한 내 답을 한 문장으로'],
+    ['Body 1 — Topic Sentence', 'b1_topic', '첫 번째 본론 문단의 중심 문장'],
+    ['Body 1 — Explanation A', 'b1_expA', '이유/단계 설명 A'],
+    ['Body 1 — Explanation B', 'b1_expB', '이유/단계 설명 B'],
+    ['Body 1 — Explanation C', 'b1_expC', '이유/단계 설명 C'],
+    ['Body 1 — Example', 'b1_ex', '구체적인 예시 (For example, ...)'],
+    ['Body 1 — Conclusion Sentence', 'b1_conc', '첫 번째 본론 정리 문장'],
+    ['Body 2 — Topic Sentence', 'b2_topic', '두 번째 본론 문단의 중심 문장'],
+    ['Body 2 — Explanation A', 'b2_expA', '이유/단계 설명 A'],
+    ['Body 2 — Explanation B', 'b2_expB', '이유/단계 설명 B'],
+    ['Body 2 — Explanation C', 'b2_expC', '이유/단계 설명 C'],
+    ['Body 2 — Example', 'b2_ex', '구체적인 예시 (For example, ...)'],
+    ['Body 2 — Conclusion Sentence', 'b2_conc', '두 번째 본론 정리 문장'],
+    ['Conclusion — Summary', 'sum', 'To summarize, ...'],
+    ['Conclusion — Final Thought', 'fin', '마지막 생각 덧붙이기'],
+    ['Conclusion — Closer', 'closer', '마무리 한 문장']
+  ];
+  const rKeys = [
+    ['content','Content (질문과 맞는 내용)'],
+    ['creativity','Creativity (참신함)'],
+    ['structure','Structure (4문단 구조)'],
+    ['style','Style (문장 흐름)'],
+    ['grammar','Grammar (문법·철자)']
+  ];
+  const sm = s.writing.sample;
+  const corr = (s.writing.corrections && s.writing.corrections.length)
+    ? '<div class="g2-wbox"><h3>✏️ 이번 에세이 교정 포인트</h3>'+
+      s.writing.corrections.map(c=>'<div style="padding:8px 0;border-bottom:1px solid #edf1f7">'+
+        '<div style="font-size:13px"><b style="color:#c0392b">'+esc(c.wrong)+'</b> → <b style="color:#1f8a4c">'+esc(c.right)+'</b></div>'+
+        '<div style="font-size:12px;color:#5b6b82;margin-top:2px;line-height:1.45">'+esc(c.why)+'</div>'+
+      '</div>').join('')+'</div>'
+    : '';
+  return '<div class="g2-wbox">'+
+    '<h3>✍️ Writing · 4-Paragraph Essay</h3>'+
+    '<div style="font-size:14.5px;font-weight:900;color:#b83914;margin-bottom:6px">Q. '+esc(s.writing.prompt)+'</div>'+
+    '<div class="g2-exp" style="margin-top:0;margin-bottom:10px">'+esc(s.writing.feedback).replace(/\n/g,'<br>')+'</div>'+
+    '<div style="font-size:12.5px;font-weight:800;color:#1d2b45;margin-bottom:4px">쓰기 전 확인 체크리스트</div>'+
+    '<ul style="margin:0 0 8px;padding-left:18px;font-size:12.5px;color:#41506b;line-height:1.55">'+
+      s.writing.checklist.map(c=>'<li>'+esc(c)+'</li>').join('')+
+    '</ul>'+
+  '</div>'+
+  corr+
+  '<div class="g2-wbox"><h3>에세이 플래너 직접 써보기 (4문단)</h3>'+
+    fields.map(f=>'<label class="g2-wlabel">'+esc(f[0])+'</label>'+
+      '<textarea class="g2-wta" data-wkey="'+f[1]+'" placeholder="'+esc(f[2])+'" oninput="g4s4OnW(this)">'+esc(w[f[1]]||'')+'</textarea>').join('')+
+  '</div>'+
+  '<div class="g2-wbox"><h3>선생님 루브릭 자가 채점 (50점 만점 ÷ 5 = '+ws.score10+'/10점)</h3>'+
+    rKeys.map(rk=>{
+      const cur = rb[rk[0]] || 0;
+      return '<div class="g2-rubric-row"><span>'+esc(rk[1])+'</span><div class="g2-rubric-btns">'+
+        [2,4,5,6,7,8,9,10].map(n=>'<button class="g2-rbtn '+(cur===n?'on':'')+'" data-act="g4s4Rubric" data-rk="'+rk[0]+'" data-val="'+n+'">'+n+'</button>').join('')+
+      '</div></div>';
+    }).join('')+
+  '</div>'+
+  '<details class="g2-wbox"><summary style="cursor:pointer;font-weight:900;font-size:13.5px;color:#173d7a">💡 모범 에세이 예시 펼쳐 보기</summary>'+
+    '<div style="margin-top:10px;font-size:13px;line-height:1.62;color:#223049">'+
+      '<p><b>[Introduction]</b> '+esc([sm.hook,sm.bg1,sm.bg2,sm.bg3,sm.thesis].join(' '))+'</p>'+
+      '<p><b>[Body 1]</b> '+esc([sm.b1_topic,sm.b1_expA,sm.b1_expB,sm.b1_expC,sm.b1_ex,sm.b1_conc].join(' '))+'</p>'+
+      '<p><b>[Body 2]</b> '+esc([sm.b2_topic,sm.b2_expA,sm.b2_expB,sm.b2_expC,sm.b2_ex,sm.b2_conc].join(' '))+'</p>'+
+      '<p><b>[Conclusion]</b> '+esc([sm.sum,sm.fin,sm.closer].join(' '))+'</p>'+
+    '</div>'+
+  '</details>';
+}
+
+function g4s4ViewRes(){
+  const sc = g4s4TotalScore();
+  const g = g4s4GradedMap();
+  return '<div class="card">'+
+    '<h2 style="margin:0 0 4px">📊 G4 S4 총점 요약</h2>'+
+    '<p class="sub">4영역 40점 만점 기준 (Writing은 루브릭 점수 반영)</p>'+
+    '<div style="font-size:28px;font-weight:900;color:#173d7a;margin:8px 0">'+sc.tot+' / 40 <span style="font-size:16px;color:#526179">('+sc.pct+'%)</span></div>'+
+    '<div class="g2-scoregrid">'+
+      '<div class="g2-scbox"><b>Vocabulary (10)</b><span>'+(g.V?sc.v:'미채점')+'</span></div>'+
+      '<div class="g2-scbox"><b>Grammar (10)</b><span>'+(g.G?sc.g:'미채점')+'</span></div>'+
+      '<div class="g2-scbox"><b>Reading (10)</b><span>'+(g.R?sc.r:'미채점')+'</span></div>'+
+      '<div class="g2-scbox"><b>Writing (10)</b><span>'+sc.w+'</span></div>'+
+    '</div>'+
+  '</div>';
+}
+
+function viewG4S4(){
+  const s = g4s4Cur();
+  const g = g4s4GradedMap();
+  const tabs = [
+    {v:'V', t:'Vocabulary (10)'},
+    {v:'G', t:'Grammar (10)'},
+    {v:'R', t:'Reading (10)'},
+    {v:'W', t:'Writing (10)'},
+    {v:'RES', t:'총점 결과'}
+  ];
+  const canGrade = (G4S4.tab==='V'||G4S4.tab==='G'||G4S4.tab==='R');
+  const head = '<div class="s4head card">'+
+    '<span class="s4badge">'+esc(s.badge)+'</span>'+
+    '<div class="s4toprow"><h1 class="headline">'+esc(s.title)+'</h1></div>'+
+    '<p class="sub">'+esc(s.sub)+'</p>'+
+    '<div class="g2-setswitch">'+
+      '<button class="g2-setbtn '+(G4S4.setId==='real'?'on':'')+'" data-act="g4s4Set" data-val="real"><b>① 실제 시험 오답 복습</b><span>2026-12-18 시험지 그대로</span></button>'+
+      '<button class="g2-setbtn '+(G4S4.setId==='mock1'?'on':'')+'" data-act="g4s4Set" data-val="mock1"><b>② 실전 모의고사 1회</b><span>동일 포맷 새 지문·새 문제</span></button>'+
+    '</div>'+
+    '<div class="s4tabs">'+tabs.map(t=>'<button class="'+(G4S4.tab===t.v?'on':'')+'" data-act="g4s4Tab" data-val="'+t.v+'">'+t.t+'</button>').join('')+'</div>'+
+    '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:nowrap">'+
+      (canGrade ? '<button class="btn primary small" data-act="g4s4Grade" style="flex:1">'+(g[G4S4.tab]?'다시 채점하기':'이 영역 채점하기')+'</button>' : '')+
+      (g4s4AnyGraded() ? '<button class="btn small '+(G4S4.filter?'pink':'ghost')+'" data-act="g4s4Filter">'+(G4S4.retry?'다시 푸는 중':'틀린 문제만')+'</button>' : '')+
+      '<button class="btn small ghost" data-act="g4s4Reset">초기화</button>'+
+    '</div>'+
+    (G4S4.retry ? '<div class="sub" style="margin-top:8px;font-weight:800;color:#a3620b">틀린 문제만 다시 푸는 중 — 새로 답하고 <b>채점하기</b>를 누르기 전에는 정답·해설이 보이지 않아요.</div>' : '')+
+  '</div>';
+
+  let body = '';
+  if(G4S4.tab==='G') body = g4s4ViewG();
+  else if(G4S4.tab==='R') body = g4s4ViewR();
+  else if(G4S4.tab==='W') body = g4s4ViewW();
+  else if(G4S4.tab==='RES') body = g4s4ViewRes();
+  else body = g4s4ViewV();
+
+  return head + body;
+}
+
+window.g4s4OnInp = function(el){ g4s4SetAns(el.dataset.g2id, el.value); };
+window.g4s4OnW = function(el){ g4s4WritingMap()[el.dataset.wkey] = el.value; g4s4SaveSoon(); };
+
 function viewS4(){
   if(S4.tab==='R' && !s4AnyGraded()) S4.tab = 'A';
   const p = s4Progress();
@@ -4310,6 +5906,7 @@ function render(){
   else if(r.name==='set') html = viewSet(r.id);
   else if(r.name==='s4') html = viewS4();
   else if(r.name==='g2s4') html = viewG2S4();
+  else if(r.name==='g4s4') html = viewG4S4();
   else if(r.name==='tp') html = viewTP();
   else html = viewHome();
 
@@ -4321,7 +5918,7 @@ function render(){
 
 function viewTabbar(){
   const cur = S.route.name;
-  const map = {home:'home', exam:'exam', examRun:'exam', result:'exam', practice:'practice', practiceRun:'practice', practiceDone:'practice', wrong:'wrong', manage:'manage', set:'manage', s4:'exam', g2s4:'exam', tp:'exam'};
+  const map = {home:'home', exam:'exam', examRun:'exam', result:'exam', practice:'practice', practiceRun:'practice', practiceDone:'practice', wrong:'wrong', manage:'manage', set:'manage', s4:'exam', g2s4:'exam', g4s4:'exam', tp:'exam'};
   const active = map[cur] || 'home';
   const wcount = wrongbook.length;
   return '<nav class="tabbar">' + TABS.map(t=>{
@@ -4399,7 +5996,7 @@ function viewHome(){
     '<div style="height:14px"></div>'+
     '<button class="btn block" data-act="quickExam" style="background:#fff;color:var(--blue-d);border:0">📝 실전 모의고사 바로 시작</button>'+
   '</section>'+
-  (isRyan ? (tpHomeCard()+s4HomeCard()) : (g2s4HomeCard()+s4HomeCard()))+
+  (isRyan ? (g4s4HomeCard()+tpHomeCard()+s4HomeCard()) : (g2s4HomeCard()+s4HomeCard()))+
 
   '<div class="tiles" style="margin-bottom:6px">'+
     '<button class="tile" data-act="tab" data-tab="practice" data-mode="spelling"><span class="ico">🔊</span><b>스펠링 받아쓰기</b><span>발음만 듣고 철자 연습</span></button>'+
@@ -6034,7 +7631,7 @@ function settingsModal(){
     '음성: '+(Speech.ok?'지원됨 (en-US)':'이 브라우저는 음성을 지원하지 않아요')+'<br>'+
     '자동 저장: '+(STORAGE_OK?'켜짐 (이 기기 브라우저에 저장)':'차단됨 — Chrome·Safari로 열어 주세요')+'<br>'+
     '저장 위치: '+esc(K.data)+'<br>'+
-    '<span style="font-size:11.5px;opacity:.8">앱 버전: 2026-12-10 · 윤아 4-10 + 윤서 세션4 Extra Practice v5</span></div>'+
+    '<span style="font-size:11.5px;opacity:.8">앱 버전: 2026-12-18 · 윤아 Week 12 + 윤서 G4 S4 v1</span></div>'+
     '<div style="height:14px"></div>'+
     '<button class="btn primary block" data-act="closeModal">닫기</button>');
 }
@@ -6235,6 +7832,57 @@ const ACT = {
       delete G2S4.writing[G2S4.setId];
       G2S4.retry=false; G2S4.filter=false; G2S4.redoIds=[]; G2S4.redoAns={};
       g2s4SaveNow();
+      render();
+      toast('초기화했어요.');
+    }, true);
+  },
+
+  g4s4Open(){ route({name:'g4s4'}); },
+  g4s4Set(el){ G4S4.setId = el.dataset.val==='mock1'?'mock1':'real'; G4S4.retry=false; G4S4.filter=false; G4S4.redoIds=[]; G4S4.redoAns={}; g4s4SaveNow(); render(); window.scrollTo(0,0); },
+  g4s4Tab(el){ G4S4.tab = el.dataset.val || 'V'; g4s4SaveSoon(); render(); window.scrollTo(0,0); },
+  g4s4Pick(el){ g4s4SetAns(el.dataset.id, el.dataset.val); render(); },
+  g4s4TF(el){
+    const cur = Object.assign({}, g4s4GetAns(el.dataset.id) || {});
+    cur[el.dataset.sub] = el.dataset.val;
+    g4s4SetAns(el.dataset.id, cur);
+    render();
+  },
+  g4s4Rubric(el){
+    g4s4RubricMap()[el.dataset.rk] = Number(el.dataset.val)||0;
+    g4s4SaveNow();
+    render();
+  },
+  g4s4Grade(){
+    const sec = G4S4.tab;
+    if(['V','G','R'].indexOf(sec)<0) return;
+    if(G4S4.retry){
+      G4S4.redoIds.forEach(id=>{
+        const v = G4S4.redoAns[id];
+        if(v!==undefined && v!==null && v!=='') g4s4AnsMap()[id] = v;
+      });
+      G4S4.retry = false; G4S4.filter = false; G4S4.redoIds = []; G4S4.redoAns = {};
+    }
+    g4s4GradedMap()[sec] = true;
+    g4s4SaveNow();
+    render();
+    const sc = g4s4ScoreSec(sec);
+    toast(sec+' 영역: '+sc.ok+' / '+sc.total+'점');
+  },
+  g4s4Filter(){
+    G4S4.filter = !G4S4.filter;
+    if(G4S4.filter) g4s4EnterRetry();
+    else { G4S4.retry=false; G4S4.redoIds=[]; G4S4.redoAns={}; }
+    g4s4SaveNow();
+    render();
+  },
+  g4s4Reset(){
+    confirmModal('G4 S4 초기화', '현재 선택한 세트의 답안과 채점 기록을 초기화할까요?', '초기화', function(){
+      delete G4S4.ans[G4S4.setId];
+      delete G4S4.graded[G4S4.setId];
+      delete G4S4.rubric[G4S4.setId];
+      delete G4S4.writing[G4S4.setId];
+      G4S4.retry=false; G4S4.filter=false; G4S4.redoIds=[]; G4S4.redoAns={};
+      g4s4SaveNow();
       render();
       toast('초기화했어요.');
     }, true);
